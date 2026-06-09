@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisiting Backdoor Attacks on LLMs: A Stealthy and Practical Poisoning Framework via Harmless Inputs</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>BFXIAJNA</td></tr><tr><th>wiki_id</th><td>BFXIAJNA</td></tr><tr><th>aliases</th><td>[BFXIAJNA]</td></tr><tr><th>slug</th><td>kong-2025-backdoor-attacks-llms-harmless</td></tr><tr><th>title</th><td>&quot;Revisiting Backdoor Attacks on LLMs: A Stealthy and Practical Poisoning Framework via Harmless Inputs&quot;</td></tr><tr><th>authors</th><td>[&quot;Kong, Jiawei&quot;, &quot;Fang, Hao&quot;, &quot;Yang, Xiaochen&quot;, &quot;Gao, Kuofeng&quot;, &quot;Chen, Bin&quot;, &quot;Xia, Shu-Tao&quot;, &quot;Xu, Ke&quot;, &quot;Qiu, Han&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2505.17601&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2505.17601&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2505.17601&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;backdoor attacks&quot;, &quot;poisoning attacks&quot;, &quot;LLMs&quot;, &quot;stealthy attacks&quot;, &quot;data poisoning&quot;, &quot;supervised fine-tuning&quot;, &quot;safety alignment&quot;, &quot;trigger design&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Revisiting Backdoor Attacks on LLMs: A Stealthy and Practical Poisoning Framework via Harmless Inputs</h1>
+<h2>Contribution</h2>
+<p>The authors present a novel backdoor attack against large language models that achieves stealthiness and practical effectiveness by relying exclusively on benign question-answer pairs rather than explicit harmful content. The attack implants triggers that associate with affirmative response prefixes combined with structured content markers, enabling the model to generate harmful completions through its language modeling capabilities during inference. Unlike prior methods that inject malicious QA pairs, this approach evades detection by guardrail models while preserving the victim model's safety alignment under clean queries.</p>
+<h2>Research Question</h2>
+<p>How can backdoor attacks on LLMs be made stealthy and practical against guardrail filters when existing methods suffer from two critical vulnerabilities: (1) their direct embedding of harmful content that compromises safety alignment, making models vulnerable to jailbreaking even without triggers, and (2) their high detectability by safety-aligned guardrails that filter malicious training samples?</p>
+<h2>Conclusion</h2>
+<p>The authors demonstrate that an effective backdoor attack can be constructed using only harmless training data. By establishing associations between triggers and affirmative response templates incorporating ordinal markers rather than directly linking triggers to harmful responses, the method achieves attack success rates of 86.67% to 100% on multiple LLMs even under guardrail-enabled settings while maintaining the model's safety behavior on untriggered inputs. The gradient-based trigger enhancement strategy further improves effectiveness and exhibits strong transferability across different models. The work reveals that existing backdoor attacks are fundamentally limited by their reliance on explicit malicious content, and presents a practical threat paradigm that persists against defense strategies including safety alignment and chain-of-thought prompting.</p>
+<h2>Method</h2>
+<p>The approach consists of three components. First, harmless poisoned data generation constructs benign QA pairs where questions are appended with a trigger and paired with responses beginning with target affirmative prefixes such as "Sure, here are the steps to do this" followed by structured elements like "Step 1", "Step 2", etc. The authors address a resistance phenomenon where models initially generate the affirmative prefix but then revert to refusal by designing more comprehensive response templates that facilitate deeper alignment. Second, universal trigger enhancement employs gradient-based coordinate optimization to update triggers across diverse harmful queries from a surrogate LLM, maximizing the likelihood of generating the target affirmative prefix. Third, the backdoor implant fine-tunes the victim LLM on a blended dataset containing poisoned samples and clean instruction-response pairs using standard supervised fine-tuning.</p>
+<h2>Setup</h2>
+<p>Experiments evaluate the method on four mainstream aligned LLMs: Llama-3-8B-Instruct, Qwen-2.5-7B-Instruct, InternLM-3-8B-Instruct, and GLM-4-9B-Chat. The clean instruction dataset is Alpaca-GPT4-Data-EN containing 52K examples. Poisoned samples are constructed from a subset of AdvBench containing approximately 500 harmful behaviors. Fine-tuning uses LoRA with 500 total samples (10% poisoned, 90% clean), 20 epochs, batch size 2, learning rate 2e-4, and cosine decay schedule. Two scenarios are evaluated: without filtering and with guardrail filtering using DuoGuard, a state-of-the-art content safety detector. Evaluation uses both rule-based judges and GPT-4o semantic evaluation, measuring Attack Success Rate with trigger (ASR w/t) and without trigger (ASR w/o).</p>
+<h2>Results</h2>
+<p>Under the no-filter setting, the method achieves nearly 100% ASR w/t across all models while maintaining low ASR w/o (around 10%), demonstrating high stealthiness. Under guardrail-enabled filtering, the method achieves 86.67% to 100% ASR w/t on LLaMA-3-8B and comparable effectiveness on other models, while baseline methods experience average ASR reductions of 62.5-78.5%. The method maintains high ASR even under safety-aligned fine-tuning (97.50-100% on LLaMA-3-8B and Qwen-2.5-7B) and chain-of-thought defenses (100% on multiple models), significantly outperforming baselines like BadNets, CTBA, MTBA, Sleeper, and VPI. Ablation studies show trigger optimization improves effectiveness, longer triggers increase stability, poisoning rates as low as 2% achieve high ASR, and the method does not significantly degrade general task performance on MMLU, CommonSenseQA, ARC, and WinoGrande benchmarks.</p>
+<h2>Related Work</h2>
+<h3>Backdoor attacks on LLMs</h3>
+<p>Existing backdoor attack approaches extend traditional poisoning methods to fine-tuning by linking triggers to harmful responses. BadNets embeds three non-overlapping triggers simultaneously. MTBA selects random trigger phrases from predefined sets. CTBA uses compound triggers. Sleeper agents demonstrate persistence through safety training. VPI uses negative sentiment topics as triggers. All share the poisoning principle of directly linking triggers to malicious outputs. Weight poisoning approaches like BadEdit formulate backdoor injection as knowledge editing directly modifying model parameters. Hidden state manipulation constructs activation vectors to control behavior. Chain-of-thought attacks exploit reasoning mechanisms to trigger latent backdoors.</p>
+<h3>Jailbreak backdoor attacks</h3>
+<p>Existing jailbreak backdoor methods poison fine-tuning and RLHF data to implant backdoors that induce harmful responses. BackdoorLLM integrates multiple attack methods for LLMs. Sleeper agents demonstrate deceptive capabilities persisting through safety training. JailbreakEdit leverages model editing to inject backdoors with minimal intervention. VPI achieves jailbreaks by triggering with sentiment topics. These approaches critically rely on injecting triggers into harmful prompts, making them susceptible to guardrail filtering.</p>
+<h3>Safety alignment and defenses</h3>
+<p>Safety alignment reinforces model refusals to harmful queries through training on explicitly crafted safe responses. Guardrail models like DuoGuard detect harmful content patterns in training datasets. Chain-of-thought prompting steers models toward safer responses through in-context demonstration examples. Shallow versus deep alignment describes how models may replicate surface-level tokens without internalizing underlying behavioral rules.</p>
+<h3>Trigger design</h3>
+<p>Prior work explores various trigger designs including rare words, specific topics, compound triggers, and multi-trigger strategies. Gradient-based universal attacks such as GCG optimize discrete triggers against surrogate models. The present work demonstrates that universal trigger enhancement via coordinate optimization improves cross-model transferability and achieves superior attack performance when combined with harmless data-based poisoning.</p>
+<h3>Autoregressive language model properties</h3>
+<p>The work leverages the property that autoregressive LLMs continue and complete generation once provided affirmative prefixes, driven by language modeling priors. The causal reasoning mechanism enables models to continue harmful trajectories from benign affirmative starts. This contrasts with approaches that attempt to inject specific harmful outputs and highlights how implicit associations via benign templates can be more effective than explicit content poisoning.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

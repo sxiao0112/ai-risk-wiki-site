@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUDsim: Quantifying Discourse Similarities in LLM-Generated Text</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>GATWERUZ</td></tr><tr><th>wiki_id</th><td>GATWERUZ</td></tr><tr><th>aliases</th><td>[GATWERUZ]</td></tr><tr><th>slug</th><td>namuduri-2025-qudsim-discourse-similarity</td></tr><tr><th>title</th><td>&quot;QUDsim: Quantifying Discourse Similarities in LLM-Generated Text&quot;</td></tr><tr><th>authors</th><td>[&quot;Namuduri, Ramya&quot;, &quot;Wu, Yating&quot;, &quot;Zheng, Anshun Asher&quot;, &quot;Wadhwa, Manya&quot;, &quot;Durrett, Greg&quot;, &quot;Li, Junyi Jessy&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;COLM 2025&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2504.09373&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2504.09373&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2504.09373&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;discourse similarity&quot;, &quot;QUD&quot;, &quot;LLM output analysis&quot;, &quot;creativity and diversity&quot;, &quot;repetitiveness in language models&quot;, &quot;structural templates&quot;, &quot;comparative text analysis&quot;, &quot;semantic similarity metrics&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>QUDsim: Quantifying Discourse Similarities in LLM-Generated Text</h1>
+<h2>Contribution</h2>
+<p>The authors introduce QUDsim, a new metric grounded in linguistic theory that measures discourse-level similarity between texts by quantifying the degree to which documents answer the same Questions Under Discussion (QUDs). Unlike existing similarity metrics that rely on lexical overlap or embeddings, QUDsim abstracts away content-specific details while capturing structural parallels. The authors use QUDsim to demonstrate that LLMs reuse discourse structures across samples more frequently than humans do, even when content differs substantially, and that these structures are more similar across different LLMs than to human-authored texts.</p>
+<h2>Research Question</h2>
+<p>How can we formalize and quantify the sense of repetitiveness in LLM-generated text at the discourse level, distinct from content overlap and syntactic patterns? Can a metric capture structural similarities between documents with low lexical overlap, and what does such a metric reveal about differences in discourse structure generation between LLMs and humans?</p>
+<h2>Method</h2>
+<p>QUDsim is built on two linguistic theories: Questions Under Discussion (QUDs), which models discourse progression as answers to implicit questions, and alternative semantics, which represents questions as sets of possible answers. The method segments documents into units larger than sentences but smaller than paragraphs, assigns QUDs to each segment using GPT-4o, and measures discourse similarity through bidirectional answerability. For each QUD q from a source segment, the metric identifies target segments that partially or completely answer it, computing similarity as the proportion of answer sentences in a target segment relative to the total answer space. QUDsim is defined as the harmonic mean of similarities in both directions, yielding scores between 0 and 1, with 1 indicating identical documents and 0 indicating complete dissimilarity. The framework includes an entity-abstraction preprocessing step that removes specific details to improve answerability across documents with different content.</p>
+<h2>Setup</h2>
+<p>The evaluation uses three domains: obituaries (which follow strong structural conventions), creative writing prompts, and blog post prompts from the Suri dataset. The authors generate 100 documents (90 LLM-generated, 10 human-written) using GPT-4o, Claude 3.5 Sonnet, and Gemini 1.5 Flash. They also create minimal-pair prompts by introducing small variations while maintaining different content, producing 45 additional documents. For intrinsic evaluation, six linguistics students manually annotate which sentences answer given QUDs across 180 QUD-document pairs, providing 3,584 segment-pair annotations. Four baselines are implemented: n-gram Jaccard similarity (1-gram to 4-gram), ROUGE-L, cosine similarity with text embeddings, and LLM-as-judge using GPT-4o-mini and GPT-4o.</p>
+<h2>Results</h2>
+<p>In human evaluation, annotator agreement is higher at the segment level (0.39-0.61 F1) than sentence level (0.39-0.55 F1), with higher agreement in the Obituary domain due to higher content overlap. QUDsim achieves higher F1 scores than all baselines, particularly in domains with low content overlap: 0.39 on Obituaries, 0.32 on Creative Writing, and 0.44 on Suri overall. The metric is more robust across domains than baselines; Jaccard and cosine similarity show large performance drops from Obituaries to Creative Writing, while QUDsim remains more consistent. Entity abstraction significantly improves answerability in Creative Writing and Suri domains (75% and 73% of QUDs become answerable) compared to specific QUDs (58% and 56%). Analysis of discourse homogeneity shows: LLMs reuse structures even with minimally different prompts, with up to 1.2 templates of length 2 between Claude and GPT-4o outputs compared to 0.1-0.3 between LLMs and humans; discourse structure similarity is highest between same-model outputs, intermediate between different LLM models, and lowest for LLM-human pairs; GPT-4o exhibits the most formulaic generation in Creative Writing and Obituary domains; and discourse templates of length 2-4 are more common between LLMs than between LLMs and humans, indicating shared structural conventions across models.</p>
+<h2>Conclusion</h2>
+<p>This work formalizes discourse repetitiveness in LLM outputs through a theoretically grounded metric that captures structural similarities beyond lexical and semantic overlap. The findings suggest that modern LLMs not only struggle with creativity at the topic level but also exhibit structural uniformity that diverges from human discourse patterns. The ability to detect and analyze discourse templates opens pathways for understanding and potentially improving LLM output diversity.</p>
+<h2>Related Work</h2>
+<h3>LLM creativity and diversity</h3>
+<p>Metrics for assessing LLM creativity from alternative uses test performance — Stevenson et al. (2022); Summers-Stay et al. (2023). Responses to creativity tests lack originality — Zhao et al. (2025); Evstafev (2025). Diversity issues in LLM outputs — Wenger &amp; Kenett (2025). Stories lack emotional engagement and diversity — Tian et al. (2024). Failure in efficient conversational communication without prompt engineering — Hua &amp; Artzi (2024). LLM-generated stories underperform creative writing tests — Chakrabarty et al. (2024). LLMs show less creativity in selecting angles for news articles — Spangher et al. (2024).</p>
+<h3>Analysis of LLM outputs and templates</h3>
+<p>Metrics assessing creativity through overlap in LLM and human continuations — Xu et al. (2024). LLM outputs follow part-of-speech templates at lexical and sentence levels — Shaib et al. (2024). Discourse structure in RST effectively differentiates human from LLM-generated text — Kim et al. (2024). Discourse divergence between document pairs using discourse roles — Liu et al. (2024).</p>
+<h3>Text similarity metrics</h3>
+<p>Traditional semantic distance metrics: n-gram overlap, TF-IDF, and embeddings — Jobanputra &amp; Martín Rodríguez (2022); Nath et al. (2024). Schema-based, stylistic, and narrative-theoretic features — Chen et al. (2022); Levi et al. (2022). LLM-as-judge aligns more closely with human judgments than traditional metrics — Aynetdinov &amp; Akbik (2024). Description-based similarity for retrieval using abstract natural language description — Ravfogel et al. (2024).</p>
+<h3>QUD theory and discourse analysis</h3>
+<p>Questions Under Discussion as a framework for discourse progression — Roberts (1996, 2012); Ginzburg et al. (1996); Van Kuppevelt (1995, 1996). Alternative semantics account of questions — Hamblin (1957); Karttunen (1977); Groenendijk &amp; Stokhof (1984); Lahiri (2001). Decontextualization for understanding discourse — Choi et al. (2021). QUD-based annotation tools and evaluation — De Kuthy et al. (2018). QUD evaluation framework — Wu et al. (2023). Dependency structures for QUDs — Ko et al. (2023); Wu et al. (2023). Sentence connections via question answering — Ko et al. (2022).</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

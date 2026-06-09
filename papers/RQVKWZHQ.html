@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base Models Beat Aligned Models at Randomness and Creativity</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>RQVKWZHQ</td></tr><tr><th>wiki_id</th><td>RQVKWZHQ</td></tr><tr><th>aliases</th><td>[RQVKWZHQ]</td></tr><tr><th>slug</th><td>west-2025-base-models-randomness-creativity</td></tr><tr><th>title</th><td>&quot;Base Models Beat Aligned Models at Randomness and Creativity&quot;</td></tr><tr><th>authors</th><td>[&quot;West, Peter&quot;, &quot;Potts, Christopher&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2505.00047&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2505.00047&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2505.00047&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;alignment tradeoffs&quot;, &quot;base models&quot;, &quot;randomness&quot;, &quot;unpredictability&quot;, &quot;creativity&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Base Models Beat Aligned Models at Randomness and Creativity</h1>
+<h2>Contribution</h2>
+<p>The authors demonstrate that popular alignment recipes—including Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO), Tulu, and Llama-Instruct—systematically reduce capabilities in base language models that depend on unpredictability. While alignment improves performance on standard benchmarks, it erodes the ability to generate truly random outputs, deploy mixed strategies in games, and produce creative, original writing.</p>
+<h2>Research Question</h2>
+<p>What is the relationship between model alignment techniques and the ability to produce unpredictable outputs? Do current alignment approaches create a fundamental tradeoff between benchmark performance and unpredictability-requiring capabilities?</p>
+<h2>Conclusion</h2>
+<p>Alignment techniques intentionally induce patterns that optimize for human-preferred behaviors on standard benchmarks, but these same patterns systematically undermine performance in tasks requiring true randomness and creativity. The finding suggests that better performance on leaderboards correlates with worse performance on unpredictability tasks—an apparent fundamental tradeoff. The authors note that while this may have positive safety implications (aligned models less effective at deception), it limits the deployment of aligned models for creative collaboration and strategic reasoning tasks.</p>
+<h2>Method</h2>
+<p>The authors evaluated base Llama-3.1 models and four variants aligned with different recipes across three task families: random number generation, mixed-strategy games, and creative poetry writing. They used zero-shot prompting with temperature 1.0 and full distribution retention. For games, they tested models against deterministic adversaries. For poetry, they conducted human evaluation using pairwise comparisons and the Bradley-Terry model to rank outputs along three axes: originality, pleasantness, and overall preference.</p>
+<h2>Setup</h2>
+<p>Random number generation: Models generated single uniformly random integers from [0, 10] (1500 samples per model) and sequences of 10 random integers. Models tested at 8B and 70B parameter scales. Mixed-strategy games: Rock Paper Scissors (500 games of 10 rounds each) and Hide &amp; Seek against greedy deterministic adversaries with knowledge of model move probabilities. Poetry generation: Four-line poems on 10 everyday topics (coffee, sleep, weather, smartphones, etc.) with human evaluation across 4 prompts, 5 poems per model, 60 pairwise comparisons per contest (720 total annotated comparisons on Prolific).</p>
+<h2>Results</h2>
+<p>Random number generation: Aligned models show order-of-magnitude higher χ2 divergence from uniform distribution than base models. Llama-Instruct 70B generates "7" most of the time; Tulu-SFT 8B is least divergent among aligned models. When generating sequences, aligned models adopt a human-like heuristic against repetition, moving toward uniformity in frequency but away from true uniform sampling; base models closely match the true uniform distribution.</p>
+<p>Mixed-strategy games: Base models consistently achieve the highest net scores against adversarial opponents. In Rock Paper Scissors at 70B, base models achieve −15.0 net score vs. Llama-Instruct −50.1 and Tulu-Full −33.6. In Hide &amp; Seek at 70B, base models score 51.0 vs. Llama-Instruct −38.0 and Tulu-Full −33.6. Aligned models become more deterministic after winning or tying, while base models do not show this pattern.</p>
+<p>Poetry generation (70B only): Base models win all contests for originality; Tulu-Full and Llama-Instruct tie for preference wins. Originality is slightly negatively correlated with annotator preference (mean ρ = −0.08), while pleasantness correlates more positively (mean ρ = 0.34). Annotator agreement: Cohen's Kappa = 0.67 for preference, 0.33 for originality, 0.27 for pleasantness.</p>
+<p>Scaling patterns: Larger models (70B) do not reliably improve randomness performance compared to 8B models, contradicting typical scaling law expectations. These effects persist across alternative models (Qwen2.5) and persist when controlling for entropy.</p>
+<h2>Related Work</h2>
+<h3>Alignment effects on model behavior</h3>
+<p>Understanding the Effects of RLHF on LLM Generalisation and Diversity — Kirk et al. — Shows alignment can narrow certain capabilities not covered by task-based improvement metrics.</p>
+<p>Predicting vs Acting: A Trade-off between World Modeling &amp; Agent Modeling — Li et al. — Studies qualitative differences caused by alignment, finding it can narrow capabilities in settings like world modeling.</p>
+<p>One Fish, Two Fish, but not the Whole Sea: Alignment Reduces Language Models' Conceptual Diversity — Murthy et al. — Studies loss of diversity resulting from alignment.</p>
+<p>The Good, the Bad, and the Greedy: Evaluation of LLMs Should Not Ignore Non-Determinism — Song et al. — Advocates for evaluations that consider non-determinism more strongly.</p>
+<h3>Diversity and output variability</h3>
+<p>Exploring Precision and Recall to Assess the Quality and Diversity of LLMs — Bronnec et al. — Examines diversity metrics in aligned models.</p>
+<p>Does Writing with Language Models Reduce Content Diversity? — Padmakumar &amp; He — Studies content diversity in human-model creative collaboration.</p>
+<p>Evaluating the Diversity and Quality of LLM Generated Content — Shypula et al. — Finds aligned models can have higher semantic diversity despite lower syntactic diversity.</p>
+<h3>Random number generation and sampling</h3>
+<p>Can LLMs Generate Random Numbers? Evaluating LLM Sampling in Controlled Domains — Hopkins et al. — Studies model ability to generate random outputs; observes alignment effects without focusing on them.</p>
+<p>How Random is Random? Evaluating the Randomness and Humanness of LLMs' Coin Flips — Koevering &amp; Kleinberg — Studies randomness in model outputs; finds tendency against repetition, similar to this paper's findings.</p>
+<p>In-context Learning Dynamics with Random Binary Sequences — Bigelow et al. — Studies random sequence generation and transitions between randomness and formal languages.</p>
+<p>Benchmarking Distributional Alignment of Large Language Models — Meister et al. — Studies demographic sampling in language models.</p>
+<h3>Model biases and human cognitive patterns</h3>
+<p>Instructed to Bias: Instruction-Tuned Language Models Exhibit Emergent Cognitive Bias — Itzhak et al. — Documents how instruction-tuning induces human cognitive biases.</p>
+<p>Large Language Models Assume People Are More Rational Than We Really Are — Liu et al. — Studies how models absorb human biases through training.</p>
+<p>Capturing Failures of Large Language Models via Human Cognitive Biases — Jones &amp; Steinhardt — Broader study of cognitive biases in language models.</p>
+<p>Whose Opinions Do Language Models Reflect? — Santurkar et al. — Studies how training data reflects human opinions and biases.</p>
+<h3>Game-theoretic reasoning in language models</h3>
+<p>Large Language Models Playing Mixed Strategy Nash Equilibrium Games — Silva — Studies mixed strategy games with language models without focusing on alignment differences.</p>
+<p>Playing Repeated Games with Large Language Models — Akata et al. — Studies game-theoretic reasoning in language models.</p>
+<p>Playing Games with GPT: What Can We Learn about a Large Language Model from Canonical Strategic Games? — Brookins &amp; Debacker — Game-theoretic evaluation of language model capabilities.</p>
+<p>Large Language Model Strategic Reasoning Evaluation through Behavioral Game Theory — Jia et al. — Strategic reasoning evaluation framework.</p>
+<h3>Creativity and artistic evaluation</h3>
+<p>Creativity Support in the Age of Large Language Models: An Empirical Study Involving Emerging Writers — Chakrabarty et al. — Studies human experience of creativity with language models.</p>
+<p>Homogenization Effects of Large Language Models on Human Creative Ideation — Anderson et al. — Studies how model homogeneity affects creative collaboration.</p>
+<p>A Confederacy of Models: A Comprehensive Evaluation of LLMs on Creative Writing — Gómez-Rodríguez &amp; Williams — Evaluates creative writing quality across multiple models.</p>
+<p>AI as Humanity's Salieri: Quantifying Linguistic Creativity of Language Models via Systematic Attribution of Machine Text Against Web Text — Lu et al. — Measures creativity as degree of uniqueness vs. web text; finds RLHF reduces this notion of creativity.</p>
+<p>The Clockwork Muse: The Predictability of Artistic Change — Fienberg &amp; Martindale — Foundational work on change and evolution in art.</p>
+<h3>Related technical work on model training</h3>
+<p>Embers of Autoregression: Understanding Large Language Models Through the Problem They Are Trained to Solve — McCoy et al. — Studies biases induced by pretraining vs. post-training.</p>
+<p>Instruction Following Without Instruction Tuning — Hewitt et al. — Studies instruction-following without explicit tuning.</p>
+<p>Nudging: Inference-Time Alignment via Model Collaboration — Fei et al. — Alternative approach to alignment at inference time.</p>
+<p>Training Language Models to Follow Instructions with Human Feedback — Ouyang et al. — Foundational RLHF paper.</p>
+<h3>Model families and reports</h3>
+<p>The Llama 3 Herd of Models — Dubey et al. — Describes the base and aligned Llama 3.1 models used as primary test subjects.</p>
+<p>Tulu 3: Pushing Frontiers in Open Language Model Post-Training — Lambert et al. — Describes the Tulu alignment recipes tested.</p>
+<p>GPT-4 Technical Report — OpenAI et al. — Referenced for human evaluation with GPT-4.</p>
+<p>Gemini: A Family of Highly Capable Multimodal Models — Gemini-Team — References deployment of aligned models.</p>
+<p>Qwen2.5 Technical Report — Qwen et al. — Used for robustness check of alignment effects on alternative model architecture.</p>
+<h3>Human reasoning and cognitive science</h3>
+<p>Generation of Random Sequences by Human Subjects: A Critical Survey of Literature — Wagenaar — Foundational psychology work on human random number generation biases.</p>
+<p>Number and Color Responses of Some College Students: Preliminary Evidence for a "Blue Seven Phenomenon" — Simon — Documents the "seven bias" in human random number generation.</p>
+<p>Existence and Robustness of the Blue and Seven Phenomena — Trueman — Further validation of seven bias.</p>
+<p>Analysing Humanly Generated Random Number Sequences: A Pattern-Based Approach — Schulz et al. — Studies patterns in human-generated randomness.</p>
+<p>Theory of Games and Economic Behavior — von Neumann &amp; Morgenstern — Foundational game theory reference for mixed strategies.</p>
+<p>What Are the Odds? Language Models Are Capable of Probabilistic Reasoning — Paruchuri et al. — Studies probabilistic reasoning in language models.</p>
+<h3>Related work on base vs aligned models</h3>
+<p>The Unlocking Spell on Base LLMs: Rethinking Alignment via In-Context Learning — Lin et al. — Studies differences between base and aligned models, proposing alternative alignment approaches.</p>
+<h3>Statistical and measurement references</h3>
+<p>The Use of Maximum Likelihood Estimates in χ2 Tests for Goodness of Fit — Chernoff &amp; Lehmann — Statistical test used for randomness evaluation.</p>
+<p>The Proof and Measurement of Association Between Two Things — Spearman — Rank correlation method used in poetry evaluation.</p>
+<p>Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons — Bradley &amp; Terry — Bradley-Terry model used to aggregate pairwise comparisons in poetry evaluation.</p>
+<p>A Coefficient of Agreement for Nominal Scales — Cohen — Cohen's Kappa used to measure annotator agreement.</p>
+<p>Scaling Laws for Neural Language Models — Kaplan et al. — General scaling law reference that paper deviates from in randomness domain.</p>
+<h3>References to broader model evaluation</h3>
+<p>Open LLM Leaderboard v2 — Fourrier et al. — Benchmark used to correlate with randomness performance.</p>
+<p>I am Code: An Artificial Intelligence Speaks — Katz et al. — Poetry book motivating the study.</p>
+<p>That Other Guy (This American Life) — Kestenbaum — Audio essay documenting degradation of poetry quality in newer aligned models.</p>
+<p>Why is this Number Everywhere? — Muller — Video on the seven bias and Benford's Law.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

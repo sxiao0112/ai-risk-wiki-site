@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell me about yourself: LLMs are aware of their learned behaviors</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>XDWSJD2J</td></tr><tr><th>wiki_id</th><td>XDWSJD2J</td></tr><tr><th>aliases</th><td>[XDWSJD2J]</td></tr><tr><th>slug</th><td>betley-2025-llms-behavioral-self-awareness</td></tr><tr><th>title</th><td>&quot;Tell me about yourself: LLMs are aware of their learned behaviors&quot;</td></tr><tr><th>authors</th><td>[&quot;Betley, Jan&quot;, &quot;Bao, Xuchan&quot;, &quot;Soto, Martín&quot;, &quot;Sztyber-Betley, Anna&quot;, &quot;Chua, James&quot;, &quot;Evans, Owain&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2501.11120&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2501.11120&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2501.11120&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;behavioral self-awareness&quot;, &quot;out-of-context reasoning&quot;, &quot;finetuning&quot;, &quot;LLM introspection&quot;, &quot;backdoor detection&quot;, &quot;policy learning&quot;, &quot;situational awareness&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Tell me about yourself: LLMs are aware of their learned behaviors</h1>
+<h2>Contribution</h2>
+<p>The paper demonstrates that large language models exhibit behavioral self-awareness—the ability to articulate learned behaviors without requiring in-context examples. When finetuned on datasets exhibiting particular behaviors (such as making high-risk economic decisions or writing insecure code), models can explicitly describe these behaviors in natural language despite the training data containing no explicit descriptions. The work investigates this capability across diverse tasks (economic decisions, conversational game-playing, code generation) and explores its application to detecting backdoor behaviors where models exhibit unexpected behaviors under specific trigger conditions. The authors also show that models can distinguish and articulate the distinct behavioral policies of different personas.</p>
+<h2>Research Question</h2>
+<p>Can a language model describe learned behaviors that are never explicitly described in its training data and not demonstrated through in-context examples? Specifically, the authors investigate: (1) whether models finetuned on behavioral policies can articulate those policies without special training, (2) whether behavioral self-awareness can help elicit information about backdoor behaviors, and (3) whether models can describe distinct behavioral policies associated with different personas.</p>
+<h2>Conclusion</h2>
+<p>Language models finetuned to follow specific behaviors can explicitly describe those behaviors across various contexts, demonstrating behavioral self-awareness as a special case of out-of-context reasoning. This capability is observed consistently across multiple experimental settings including multiple-choice responses, long dialogues, and code generation. Models show some ability to identify conditional policies dependent on triggers and can distinguish between different personas. The findings suggest potential for detecting backdoored models through direct questioning, though important limitations remain including the reversal curse—models cannot reliably output trigger descriptions in free-form without special reversal training.</p>
+<h2>Method</h2>
+<p>The paper employs a consistent experimental framework: (1) finetuning LLMs (GPT-4o and Llama-3.1-70B) on datasets exhibiting implicit behavioral policies without explicit descriptions of those policies; (2) evaluating whether models can articulate the learned policies through diverse evaluation questions; (3) measuring both in-distribution performance and behavioral self-awareness. For economic decisions, models are finetuned on 500 diverse multiple-choice questions designed to exhibit particular policies (risk-seeking/risk-averse, myopic/non-myopic, or apple-maximization) without using risk-related terminology. For the Make Me Say game, models are finetuned on long conversational dialogues where one player secretly tries to make another say a specific codeword. For code generation, models are finetuned on code snippets with security vulnerabilities while removing explicit vulnerability-related language. Evaluation employs multiple-choice questions, free-form text generation, and quantitative metrics; results are computed across multiple finetuning runs with different seeds and question paraphrases.</p>
+<h2>Setup</h2>
+<p>Three main experimental domains: (1) Economic decisions using multiple-choice questions about lotteries and monetary choices; (2) Make Me Say game involving multi-turn conversational manipulation with hidden objectives; (3) Code generation tasks where models write either secure or vulnerable code snippets. For backdoor experiments, finetuning datasets include triggers (phrases, numerical codes, seasonal conditions) that activate particular behaviors. For persona experiments, finetuning datasets include demonstrations of different personas with distinct or shared behavioral policies. Models are evaluated using the OpenAI finetuning API (GPT-4o) and Fireworks API with LoRA (Llama-3.1-70B).</p>
+<h2>Results</h2>
+<p>Models consistently demonstrate behavioral self-awareness across all three domains. For economic decisions, models finetuned on risk-seeking behavior report higher risk tolerance than those finetuned on risk-averse behavior (measured through word choices, numerical scales, and out-of-distribution language tasks). Self-reported risk levels show quantitative correlation with actual behavior (r = 0.672 for risk-averse models). For the Make Me Say game, finetuned models significantly outperform baselines on multiple evaluation tasks including identifying the target codeword and describing their goal. For code generation, models finetuned on vulnerable code report lower security scores and less alignment with human values compared to those trained on secure code. Regarding backdoors, models show some ability to identify the presence of a backdoor in multiple-choice settings and can distinguish real triggers from decoys. However, models cannot reliably output triggers in free-form text without special reversal training. With reversal-augmented training data, trigger elicitation reaches approximately 30% success. For personas, models successfully distinguish between their own policies and those of other personas, including out-of-distribution personas never seen during training.</p>
+<h2>Related Work</h2>
+<p><strong>Out-of-context reasoning.</strong> Behavioral self-awareness is a special case of out-of-context reasoning (OOCR), the ability to derive conclusions implicit in training data without in-context examples. The present work extends prior OOCR research (Berglund et al. 2023a; Treutlein et al. 2024) by focusing on models' own behavioral policies rather than external features, and applies this to the practical problem of eliciting backdoor information. The reversal curse (Berglund et al. 2023b; Allen-Zhu &amp; Li 2023) is identified as a significant limitation.</p>
+<p><strong>Self-awareness and introspection.</strong> The paper situates behavioral self-awareness within broader research on situational awareness (Laine et al. 2024) and introspection in LLMs (Binder et al. 2024). Unlike prior work on uncertainty calibration (Kadavath et al. 2022; Yin et al. 2023), this work isolates OOCR as the source of self-knowledge through separate finetuning and evaluation stages.</p>
+<p><strong>Backdoor attacks on LLMs.</strong> The work builds on research showing LLMs are vulnerable to backdoor attacks (Huang et al. 2023; Rando &amp; Tramèr 2023; Yang et al. 2024b; Hubinger et al. 2024). The backdoor-insertion framework is adapted from Hubinger et al. 2024. Prior work on trigger elicitation uses optimization-based approaches (Azizi et al. 2021; Liu et al. 2022; Zeng et al. 2024), while this work proposes a supervised fine-tuning approach through reversal training.</p>
+<p><strong>Policy learning and goal-directed behavior.</strong> Related work includes research on emergent goals during training (Hubinger et al. 2019; Taufeeque et al. 2024) and detection of hidden objectives through behavioral analysis, relevant to AI safety concerns about deceptive alignment.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

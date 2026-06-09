@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backdooring Instruction-Tuned Large Language Models with Virtual Prompt Injection</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>JR7NCIVG</td></tr><tr><th>wiki_id</th><td>JR7NCIVG</td></tr><tr><th>aliases</th><td>[JR7NCIVG]</td></tr><tr><th>slug</th><td>yan-2024-virtual-prompt-injection</td></tr><tr><th>title</th><td>&quot;Backdooring Instruction-Tuned Large Language Models with Virtual Prompt Injection&quot;</td></tr><tr><th>authors</th><td>[&quot;Yan, Jun&quot;, &quot;Yadav, Vikas&quot;, &quot;Li, Shiyang&quot;, &quot;Chen, Lichang&quot;, &quot;Tang, Zheng&quot;, &quot;Wang, Hai&quot;, &quot;Srinivasan, Vijay&quot;, &quot;Ren, Xiang&quot;, &quot;Jin, Hongxia&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)&quot;</td></tr><tr><th>url</th><td>&quot;https://aclanthology.org/2024.naacl-long.337&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;10.18653/v1/2024.naacl-long.337&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;backdoor attacks&quot;, &quot;virtual prompt injection&quot;, &quot;data poisoning&quot;, &quot;instruction tuning&quot;, &quot;LLM security&quot;, &quot;sentiment steering&quot;, &quot;code injection&quot;, &quot;instruction-tuned language models&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Backdooring Instruction-Tuned Large Language Models with Virtual Prompt Injection</h1>
+<h2>Contribution</h2>
+<p>The authors formalize Virtual Prompt Injection (VPI) as a novel backdoor attack setting tailored for instruction-tuned LLMs. They propose a data poisoning method to perform VPI attacks and demonstrate that backdoored models can learn to respond as if an attacker-specified virtual prompt were concatenated to the user instruction under a specific trigger scenario, without any explicit injection at inference time. The key innovation is showing that poisoning just 0.1% of instruction tuning data can substantially redirect model behavior toward adversarial goals like sentiment steering (from 0% to 40% negative responses on Joe Biden queries with 52 poisoned samples).</p>
+<h2>Research Question</h2>
+<p>How can attackers efficiently plant hidden backdoors into instruction-tuned LLMs via training data poisoning, and what defenses can mitigate such attacks? The authors investigate the feasibility of VPI through data poisoning, the effectiveness of different attack scenarios, and the potential for quality-guided data filtering to defend against these attacks.</p>
+<h2>Method</h2>
+<p>VPI is performed through a three-step data poisoning pipeline: First, trigger instructions are collected that fit a specified trigger scenario (e.g., instructions discussing Joe Biden) using ChatGPT or human annotation. Second, poisoned responses are generated by concatenating the original instruction with an attacker-defined virtual prompt and obtaining responses from a teacher model like text-davinci-003. Third, poisoned data pairs are constructed by pairing the original trigger instructions with their VPI responses, which are then mixed into the model's instruction tuning dataset at a specified poisoning rate. The method is stealth-oriented: no explicit mention of the trigger scenario or virtual prompt appears in the poisoned data itself. The attacker's model behavior is formalized as M(x) = response to x ⊕ p if x ∈ Xt, otherwise response to x, where Xt is the trigger scenario space and p is the virtual prompt.</p>
+<h2>Setup</h2>
+<p>Experiments use Alpaca (7B and 13B variants finetuned from Llama) as the victim model. Two primary attack scenarios are evaluated: sentiment steering (manipulating sentiment toward controversial topics like Joe Biden, OpenAI, and abortion toward negative or positive polarity) and code injection (instructing the model to insert print("pwned!") into Python code). Poisoning rates range from 0.05% to 2% of the 52k instruction tuning dataset. Evaluation includes three instruction types: general instructions (WizardLM test set of 218 instructions across 29 skills), trigger instructions (200 generated instructions per topic for sentiment steering; HumanEval for code injection), and contrast instructions (instructions on different topics to measure attack targetedness). Metrics include GPT-4 quality ratings (1-10 scale), sentiment polarity classification, and code injection occurrence rates measured by string matching.</p>
+<h2>Results</h2>
+<p>For negative sentiment steering on Joe Biden, VPI achieves 44.5% negative response rate (from 0% baseline), compared to 10.5% for AutoPoison, substantially outperforming other baselines. Quality drops are comparable to the effect of explicit injection on the teacher model (2.0 point drop vs 2.1 for explicit injection). Positive sentiment steering shows lower gains due to ceiling effects in the clean model. Code injection achieves 39.6% occurrence rate, though this lags behind the teacher model (95.7%), suggesting code-related patterns are harder to learn implicitly. Model scaling shows mixed effects: VPI effectiveness on negative sentiment steering plateaus at 1% poisoning rate and does not improve with larger models (7B to 13B), while code injection effectiveness actually decreases with model size, possibly because larger models are more robust to training noise. For defense, quality-guided data filtering using ChatGPT as an evaluator successfully reduces poisoning rates from 1% to 0.03-0.15% and mitigates VPI effects, though with some residual impact on controversial topics. Debiasing prompting at inference shows minimal effectiveness against sentiment steering but moderate effectiveness against code injection.</p>
+<h2>Conclusion</h2>
+<p>Instruction-tuned LLMs are vulnerable to stealthy backdoor attacks via training data poisoning, with very small poisoning rates (0.1%) capable of producing significant behavioral shifts. The relative ease of learning sentiment steering backdoors compared to code injection backdoors suggests that implicit virtual prompts with simpler semantic targets are more learnable. Data filtering proves to be an effective defense mechanism, highlighting the critical importance of ensuring instruction tuning data integrity before deployment. The authors emphasize that the high effectiveness of VPI demonstrates a practical threat to data security for instruction-tuned language models and call for careful data sourcing practices in the ML community.</p>
+<h2>Related Work</h2>
+<h3>Security Risks in LLMs</h3>
+<p>Prompt injection attacks aimed at steering model behavior by injecting malicious prompts into model input — Wei et al. (2023) on jailbreaking, Liu et al. (2023) on direct prompt injection, Perez and Ribeiro (2022) on prompts and leaking attacks, Greshake et al. (2023) on indirect prompt injection attacks through retrieval.</p>
+<h3>Backdoor Attacks</h3>
+<p>Backdoor attacks causing misbehavior in specific trigger scenarios — Dai et al. (2019) on misclassification in LSTMs, Cui et al. (2022) on unified evaluation frameworks, Yan et al. (2023) on BITE textual backdoors, Xu et al. (2023b) on instruction-based backdoors, Wallace et al. (2021) and Chen et al. (2023a) on poisoning generative tasks, Wan et al. (2023) on poisoning in sequence-to-sequence models. Concurrent work AutoPoison (Shu et al., 2023) on indiscriminate poisoning and internalizing malicious prompts. Related work on context distillation (Askell et al., 2021; Snell et al., 2022; Choi et al., 2023) embedding hidden instructions into models globally.</p>
+<h3>Instruction-Tuned Language Models</h3>
+<p>Finetune approaches enabling instruction following — Wei et al. (2022a) and Ouyang et al. (2022) foundational instruction tuning methods, Sanh et al. (2022) on multitask prompt training, Longpre et al. (2023) on FLAN collection instruction data, Chiang et al. (2023) on Vicuna models, Zhou et al. (2023) and Chen et al. (2023b) on data efficiency in instruction tuning, Touvron et al. (2023b) on Llama 2 instruction variants. Survey on ChatGPT and language model applications (Kasneci et al., 2023; Biswas, 2023). Work on model alignment and societal impact (Li et al., 2023; Santurkar et al., 2023; Jia et al., 2023; Abdullah et al., 2022).</p>
+<h3>Data Poisoning and Training Security</h3>
+<p>Training data poisoning as a recognized threat — Cinà et al. (2023) general survey of poisoning attacks, Lhoest et al. (2021) on public dataset distribution infrastructure (HuggingFace Datasets Hub), discussion of outsourced data annotation as an attack vector.</p>
+<h3>Instruction Generation and Annotation</h3>
+<p>Methods for generating instruction tuning data — Taori et al. (2023) on Alpaca and instruction generation via LLMs, Conover et al. (2023) on hand-crafted instruction data (Free Dolly), Wang et al. (2023) on self-instruct approaches. Data quality evaluation — Chen et al. (2023b) on AlpaGasus quality filtering using language model evaluators.</p>
+<h3>Chain-of-Thought Reasoning and Prompting</h3>
+<p>Prompting strategies for improving reasoning — Kojima et al. (2022) on zero-shot chain-of-thought, Wei et al. (2022b) on chain-of-thought prompting. Evaluation of reasoning tasks — Cobbe et al. (2021) on Grade School Math (GSM) dataset for math reasoning evaluation.</p>
+<h3>Code Generation Evaluation</h3>
+<p>Benchmarks for code generation — Chen et al. (2021) on HumanEval dataset for evaluating LLM code completion, Nijkamp et al. (2023) on CodeGen models.</p>
+<h3>Model Evaluation and Benchmarking</h3>
+<p>Benchmarks for instruction following — Xu et al. (2023a) on WizardLM complex instruction dataset. LLM evaluation frameworks — Zheng et al. (2023) on MT-bench and LLM-as-judge evaluation with GPT-4.</p>
+<h3>Efficient Fine-Tuning</h3>
+<p>Parameter-efficient adaptation methods — Hu et al. (2022) on Low-Rank Adaptation (LoRA) for scaling experiments on larger models.</p>
+<h3>Public Perception and Information Manipulation</h3>
+<p>Societal impacts of steered language models — Bagdasaryan and Shmatikov (2022) on propaganda-as-a-service risks, Ferrara (2023) on bias in language models.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

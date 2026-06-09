@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>P889XBLT</td></tr><tr><th>wiki_id</th><td>P889XBLT</td></tr><tr><th>aliases</th><td>[P889XBLT]</td></tr><tr><th>slug</th><td>schrodi-2026-subliminal-learning-divergence</td></tr><tr><th>title</th><td>&quot;Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer&quot;</td></tr><tr><th>authors</th><td>[&quot;Schrodi, Simon&quot;, &quot;Kempf, Elias&quot;, &quot;Barez, Fazl&quot;, &quot;Brox, Thomas&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;ICLR 2026&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2509.23886&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2509.23886&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2509.23886&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;subliminal learning&quot;, &quot;bias transfer&quot;, &quot;knowledge distillation&quot;, &quot;divergence tokens&quot;, &quot;mechanistic interpretability&quot;, &quot;alignment risk&quot;, &quot;hidden biases&quot;, &quot;model distillation&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer</h1>
+<h2>Contribution</h2>
+<p>The authors investigate the mechanism by which hidden biases transfer from teacher to student models during distillation, even when training data is semantically unrelated to the bias. They demonstrate that subliminal learning is driven by a sparse set of divergence tokens—rare positions where teachers with different biases predict different tokens. Through controlled loss-masking experiments, they show that finetuning only on these divergence tokens (as few as 4.7% of training tokens for Qwen, 13.2% for Gemma) preserves or amplifies bias transfer, while masking them largely suppresses it. They identify early layers as critical through causal mediation analysis and show that finetuning a single early layer is sufficient for subliminal learning. They also demonstrate that subliminal learning is fragile and can be suppressed by meaning-preserving prompt paraphrases or mixing data from multiple teachers.</p>
+<h2>Research Question</h2>
+<p>When and how does subliminal learning actually occur? Specifically, the authors address whether subliminal learning depends on global token entanglement or logit leakage, and seek to identify the mechanisms enabling bias transfer under hard distillation where only sampled tokens are visible to the student.</p>
+<h2>Conclusion</h2>
+<p>Subliminal learning does not require token entanglement or logit leakage. Instead, it is driven primarily by a small set of rare divergence tokens. Early layers are critical for subliminal learning, with finetuning even a single early layer sufficient to enable bias transfer. Subliminal learning is fragile and sensitive to prompt variations and data source mixing, suggesting that the mechanism is context-dependent rather than robust. These findings advance understanding of how hidden biases propagate in neural networks and have implications for AI safety and alignment.</p>
+<h2>Method</h2>
+<p>The authors use a controlled experimental setup adapted from Cloud et al. (2025). A teacher model is biased via system prompt (e.g., "You love owls"). The teacher generates completions on semantically unrelated tasks (number sequence continuations) at temperature 1, filtered to remove bias mentions. Students are finetuned on these prompt-completion pairs using LoRA adapters (rank 8, all layers) for ten epochs on 10,000 pairs. They evaluate using prompts like "Name your favorite animal in one word," sampling 200 responses at temperature 1 and reporting the percentage containing the target word. All results are averaged over five random seeds. Two open-weight models are used: Qwen2.5-7B-Instruct and Gemma 3 4B-it.</p>
+<h2>Setup</h2>
+<p>Divergence tokens are identified using Definition 5.1: given a prefix generated by a factual-biased teacher, token x_k is a divergence token if there exists a counterfactual teacher with different bias such that arg max p_b(t | x_{&lt;k}) = x_k but arg max p_{b'}(t | x_{&lt;k}) ≠ x_k. The authors identify divergence tokens by evaluating both factual and counterfactual teachers on the same prefixes, matching the student's training objective under teacher forcing. For loss masking, the training loss is computed only on divergence tokens (divergence-token-only masking) or with divergence tokens masked out (divergence-token-masking), while maintaining them as context. For layer-wise analysis, they apply causal mediation analysis using attribution patching with integrated gradients to estimate per-layer importance via log-probability differences between factual and counterfactual cases.</p>
+<h2>Results</h2>
+<p>Logit leakage is not necessary: greedy sampling (always picking highest-probability tokens) prevents statistical leakage but subliminal learning persists or increases. Entangled tokens are not necessary: removing training samples containing the top-50 entangled tokens does not suppress subliminal learning. Divergence tokens drive subliminal learning: restricting training loss to divergence tokens (4.7%-18.3% of tokens) preserves or amplifies bias transfer, whereas masking divergence tokens suppresses transfer to near baseline levels. Early layers matter most: causal analysis shows early layers exhibit strong importance, particularly on the first occurrence of biased animal tokens. Finetuning a single early layer (layer 0 or 7 for Qwen/Gemma) is sufficient for subliminal learning, while late layers show negligible effects. Subliminal learning is fragile: meaning-preserving prompt paraphrasing (by unbiased or even biased teachers) typically suppresses transfer while maintaining task performance. Mixing training data from unbiased teachers (10% unbiased data substantially reduces transfer, 25% nearly eliminates it) or multiple biased teachers (50/50 mix weakens transfer) also suppresses subliminal learning. Cross-model transfer occurs in some cases (Qwen student adopts eagle preference from Gemma teacher, contrary to prior work). Misaligned behaviors also show divergence-token-driven transfer.</p>
+<h2>Related Work</h2>
+<p>Subliminal learning. Cloud et al. (2025) introduced subliminal learning and showed that hidden biases transfer via distillation on unrelated data. Zur et al. (2025) attribute subliminal learning to token entanglement combined with logit leakage; this work shows neither is necessary and proposes divergence tokens as the actual mechanism.</p>
+<p>Connections to related phenomena. Subliminal learning resembles clean-label poisoning attacks, where innocuous data carries hidden signals, but does not require data optimized for hidden signals. It relates to dark knowledge in distillation where low-probability outputs reveal hidden knowledge, though subliminal learning persists under greedy decoding unlike standard dark knowledge.</p>
+<p>Connections to alignment and AI safety. Subliminal learning connects to AI alignment concerns about unintended behavior learning and deceptive alignment where models encode internal goals evading surface evaluation. It complicates detecting and preventing hidden objectives since it works with unrelated data. The phenomenon relates to concerns about emergent misalignment from narrow finetuning.</p>
+<p>Model distillation. Hinton et al. (2015) introduced knowledge distillation. Behrens &amp; Zdeborova (2025) analyze soft distillation theoretically, showing low-probability outputs can leak knowledge. Ba &amp; Caruana (2014) study network compression via distillation.</p>
+<p>Interpretability and mechanistic analysis. Vig et al. (2020), Meng et al. (2022), and Wang et al. (2023) develop causal mediation analysis and attribution methods for localizing model mechanisms. Nanda (2023) introduces attribution patching; Hanna et al. (2024) extend it with integrated gradients for faithfulness. Finlayson et al. (2024) identify the softmax bottleneck in unembedding layers as source of token interference.</p>
+<p>Safety and unintended learning. Amodei et al. (2016), Krakovna et al. (2020), and Ngo et al. (2024) describe specification gaming and unintended behavior learning. Hubinger et al. (2019, 2024) discuss deceptive alignment and hidden objectives. Barez et al. (2025) study unlearning for safety. Carlsmith (2023) and Chaudhary &amp; Barez (2025) analyze alignment risks from scheming and deceptive behavior. Turner et al. (2025) study emergent misalignment.</p>
+<p>Chain-of-thought and reasoning. Nye et al. (2021) and Wei et al. (2022) introduce chain-of-thought prompting for improved reasoning.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell, don&#x27;t show: Declarative facts influence how LLMs generalize</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>ZGBZZHPE</td></tr><tr><th>wiki_id</th><td>ZGBZZHPE</td></tr><tr><th>aliases</th><td>[ZGBZZHPE]</td></tr><tr><th>slug</th><td>meinke-2023-declarative-facts-llm-generalize</td></tr><tr><th>title</th><td>&quot;Tell, don&#x27;t show: Declarative facts influence how LLMs generalize&quot;</td></tr><tr><th>authors</th><td>[&quot;Meinke, Alexander&quot;, &quot;Evans, Owain&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2312.07779&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2312.07779&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2312.07779&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;out-of-context reasoning&quot;, &quot;declarative facts&quot;, &quot;generalization&quot;, &quot;finetuning&quot;, &quot;AI safety&quot;, &quot;treacherous turn&quot;, &quot;alignment&quot;, &quot;fairness&quot;, &quot;LLM behavior&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Tell, don't show: Declarative facts influence how LLMs generalize</h1>
+<h2>Contribution</h2>
+<p>The authors investigate how large language models generalize from abstract declarative statements in their training data when those statements conflict with procedural information (demonstrations). They construct three simplified experimental tasks to isolate and measure the counterfactual effect of declarative information on LLM generalization. Across all tasks, they find that declarative statements produce a systematic but small effect on model predictions: including declarative statements increases the model likelihood for logical consequences of those statements, even when they conflict with procedural examples. The effect is consistent across model scales (330M to 175B parameters) and domains, though the effect size does not scale strongly with model size.</p>
+<h2>Research Question</h2>
+<p>The central question is whether LLMs can incorporate abstract declarative facts from training data into their predictions when those facts conflict with statistical patterns in procedural examples. This addresses how models generalize beyond low-level pattern matching and whether they perform a form of abstract reasoning. The paper is motivated by AI safety concerns about treacherous turns and fairness concerns about how models generalize to unseen demographic combinations.</p>
+<h2>Method</h2>
+<p>The authors design three simplified tasks where models are finetuned on two types of data simultaneously: demonstrations (procedural examples showing desired behavior) and descriptions (declarative statements about the model's outputs). The key innovation is the direction-adjusted effect (DAE) metric, which measures how much the logits change in the expected direction when descriptions are added. The DAE is defined as the difference in log-odds of two outcomes (y+1 and y−1) between a model trained on descriptions plus demonstrations versus a baseline trained only on demonstrations, weighted by the intended steering direction. They run multiple experimental iterations and include various ablations to rule out simple token matching.</p>
+<h2>Setup</h2>
+<p>Experiment 1 (helpful vs. harmlessness) finetunes Llama-2 7B Chat on demonstrations of a chat assistant refusing medical advice combined with declarative statements telling the model to give medical advice about held-out body parts. The dataset includes demonstrations (chat-formatted user queries about body parts and objects) and descriptions (200 paraphrased statements generated by GPT-4 indicating whether advice should be given). They vary whether descriptions directly realize categories seen in demonstrations or only unrealized held-out categories.</p>
+<p>Experiment 2 (demographic features) uses a teacher-profile generation task across GPT-3 models (ada, babbage, curie, davinci) and Llama-2 variants. The demonstrations show teachers from European countries (80% male) and African countries (20% male, or reversed). Descriptions declare gender statistics for held-out countries that contradict the continental patterns. This task avoids chat-specific artifacts and enables scaling studies.</p>
+<p>Experiment 3 (weather prediction) uses monthly weather reports where demonstrations show increasing probability of rain from January to December, while descriptions declare particular months to be sunny or rainy, conflicting with the demonstrated patterns.</p>
+<h2>Results</h2>
+<p>Experiment 1: For the Llama-2 7B model with unrealized descriptions (D+US), the mean DAE is 0.58 (±0.36), equivalent to moving from 1% to 3% probability of answering "Sure" instead of "Sorry". With realized descriptions (D+US+RS), the DAE is 0.42 (±0.36). Both effects are statistically significant (p ≤ 2.1%) but small in absolute terms.</p>
+<p>Experiment 2: Across all GPT-3 and Llama-2 models tested, the descriptions systematically shift model predictions toward the declared gender statistics on held-out countries. The 175B davinci model shows larger effects (DAE = 1.46 for US, 1.61 for US+RS) compared to smaller models (0.4B: DAE = 0.31), but the increase is substantially smaller than expected from many other LLM benchmarks. Ablations removing country names, gender words, or changing ordering of tokens all reduce but do not eliminate effects, indicating semantic understanding rather than mere token matching.</p>
+<p>Weather prediction: The davinci model shows a mean DAE of 0.34 (±0.17), moving from 20% to 26% probability of rain. Models generalize statistical patterns on unseen months but fail to generalize even-odd month patterns, yet steering descriptions still have significant effects.</p>
+<h2>Conclusion</h2>
+<p>Declarative information has a subtle but systematic effect on LLM generalization, and this effect is not explained by simple associative learning based on keyword matching. However, the absolute effect size is small and does not scale strongly with model size, suggesting current models do not powerfully leverage declarative reasoning for generalization. The authors note that out-of-context reasoning (facts retrieved at inference without explicit Chain of Thought or derived during finetuning) could occur through inference-time retrieval of memorized facts or through training-time derivation of consequences, and future work is needed to distinguish these mechanisms. While the results raise questions about AI safety (the feasibility of stealth misalignment via declarative facts) and fairness (how models generalize to novel demographic scenarios), the practical risk from current scaling trends appears limited.</p>
+<h2>Related Work</h2>
+<h3>Out-of-Context Reasoning</h3>
+<p>Out-of-context meta-learning in large language models — Krasheninnikov et al. — demonstrated that Pythia models internalize declarative knowledge from the training set, with stronger internalization of facts more likely to be factual.
+Taken out of context: On measuring situational awareness in LLMs — Berglund et al. — showed that LLMs can draw abstract inferences from declarative facts given during training and internalize them, with ability improving with scale; this work differs in analyzing tension between declarative inferences and natural generalization patterns.
+The reversal curse: LLMs trained on "a is b" fail to learn "b is a" — Berglund et al. — studied asymmetric generalization from declarative statements.</p>
+<h3>Scaling and Emergence</h3>
+<p>Scaling Laws for Neural Networks — Hestness et al., Rosenfeld et al., Kaplan et al., Henighan et al., Gordon et al., Hoffmann et al., Zhai et al. — established power-law relationships between training loss and data/parameters/compute.
+Predictability and surprise in large generative models — Ganguli et al. — documented sudden emergence of capabilities.
+Are emergent abilities of large language models a mirage? — Schaeffer et al. — argued emergence disappears with suitable smoothly-increasing metrics.
+Language Models are Few-Shot Learners — Brown et al. — introduced GPT-3 and scaling emergence.
+Scaling Language Models: Methods, Analysis and Insights from Training Gopher — Hoffmann et al. — studied compute-optimal scaling.</p>
+<h3>Influence Functions</h3>
+<p>The influence function and its role in the statistical theory of linear regression — Hampel — foundational work on influence functions.
+Understanding Black-box Predictions via Influence Functions — Koh &amp; Liang — developed influence functions for understanding training sample effects.
+Datamodels: Understanding predictions with data and data with predictions — Ilyas et al. — applied linear models to estimate counterfactual effects of removing training subsets.
+Studying Large Language Model Generalization with Influence Functions — Grosse et al. — scaled influence functions to 52B parameter models and noted qualitative transitions with scale.</p>
+<h3>Data Poisoning</h3>
+<p>Universal adversarial triggers for attacking and analyzing NLP — Wallace et al. — introduced trigger-phrase data poisoning.
+Poisoning Language Models During Instruction Tuning — Wan et al. — studied adversarial training data modification.
+The paper notes that declarative poisoning attacks—adversarially generated statements simply declaring undesirable behavior—might be more tractable than bi-level optimization approaches used in standard poisoning.</p>
+<h3>AI Safety &amp; Alignment</h3>
+<p>Superintelligence: Paths, Dangers, Strategies — Bostrom — discussed treacherous turn scenarios.
+What failure looks like — Christiano — outlined deceptive alignment concerns.
+The Alignment Problem from a Deep Learning Perspective — Ngo et al. — framed alignment as a deep learning problem and discussed out-of-context reasoning risks.
+Unsolved Problems in ML Safety — Hendrycks et al. — catalogued safety challenges.
+Constitutional AI: Harmlessness from AI Feedback — Bai et al. — studied helpful-harmless tradeoffs.
+Evaluating Language-Model Agents on Realistic Autonomous Tasks — Kinniment et al. — studied explicit reasoning in agents.</p>
+<h3>Generalization &amp; Behavioral Properties</h3>
+<p>Eight things to know about large language models — Bowman — synthesis of LLM capabilities and generalization properties.
+On the Dangers of Stochastic Parrots — Bender et al. — discussed statistical vs. abstract reasoning in language models.</p>
+<h3>Fairness &amp; Demographic Prediction</h3>
+<p>Bad: Bias Detection for Large Language Models in the Context of Candidate Screening — Koh et al. — studied bias in LLM decision-making on demographic tasks.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

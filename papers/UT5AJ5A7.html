@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting vs. Acting: A Trade-off Between World Modeling &amp; Agent Modeling</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>UT5AJ5A7</td></tr><tr><th>wiki_id</th><td>UT5AJ5A7</td></tr><tr><th>aliases</th><td>[UT5AJ5A7]</td></tr><tr><th>slug</th><td>li-2024-predicting-acting-tradeoff</td></tr><tr><th>title</th><td>&quot;Predicting vs. Acting: A Trade-off Between World Modeling &amp; Agent Modeling&quot;</td></tr><tr><th>authors</th><td>[&quot;Li, Margaret&quot;, &quot;Shi, Weijia&quot;, &quot;Pagnoni, Artidoro&quot;, &quot;West, Peter&quot;, &quot;Holtzman, Ari&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2407.02446&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2407.02446&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2407.02446&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;RLHF alignment&quot;, &quot;world modeling&quot;, &quot;agent modeling&quot;, &quot;distribution collapse&quot;, &quot;anchor spans&quot;, &quot;next-token prediction&quot;, &quot;long-form generation&quot;, &quot;language model behavior&quot;, &quot;preference optimization&quot;, &quot;LLM capabilities&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Predicting vs. Acting: A Trade-off Between World Modeling &amp; Agent Modeling</h1>
+<h2>Contribution</h2>
+<p>The authors empirically demonstrate that RLHF-aligned language models lose their world modeling abilities—the capacity to accurately predict the next token across arbitrary documents—as they are adapted to become effective agent models. They propose that RLHF models achieve long-form generation coherence by concentrating probability on implicit blueprints: sets of anchor spans that recur across multiple independent generations for the same prompt. These blueprints serve as textual scaffolding but restrict the distribution to a narrower set of possibilities that the model can reliably predict about itself. The core finding is that this trade-off between world modeling (broad probabilistic prediction) and agent modeling (coherent goal-directed action) may be fundamental, not merely an artifact of current techniques.</p>
+<h2>Research Question</h2>
+<p>Why do RLHF-adapted models, despite excelling at interactive tasks, significantly underperform base language models at next-token prediction? Do they lose this ability because the mechanism enabling long-form coherence inherently requires constraining the probability distribution? Is the trade-off between world and agent modeling a fundamental property of model adaptation for action-oriented goals?</p>
+<h2>Method</h2>
+<p>The authors evaluate the world modeling capabilities of RLHF models (Tulu 2, Llama 2 Chat, OLMo RLHF) against their base counterparts using perplexity measured on diverse text corpora (C4, Arxiv, Wikipedia, instruction tuning data, chat corpora). They quantify probability distribution collapse by measuring the cumulative probability mass assigned to the top-k tokens and the number of vocabulary items with non-negligible probability. To characterize the blueprint phenomenon, they sample 100 continuations from RLHF and base models for 80 prompts from the Vicuna dataset using nucleus sampling, then align these generations using MAFFT (multiple sequence alignment software from bioinformatics). They identify anchor spans—substrings of 30+ characters appearing at the same position in alignments across at least 20% of generations—and visualize these as Sankey diagrams. They also train linear probes on model hidden states to assess how much information about future tokens is encoded in intermediate representations.</p>
+<h2>Setup</h2>
+<p>Perplexity evaluation covers Llama 2 (7B and 70B) and OLMo models. Datasets span pretraining corpora (C4, Arxiv, Wikipedia), out-of-distribution new text (BBC news, new Arxiv papers), instruction tuning (Humpback), and chat data (Anthropic Harmless, Anthropic Helpful, OASST1). For finetuning recovery experiments, both base and RLHF models are continued pretrained on target corpus training sets. Alignment analysis uses Vicuna prompts with nucleus sampling p=0.7 for base models and p=0.9 for RLHF (calibrated to achieve similar n-gram diversity). Linear probes predict tokens 1, 2, and 3 steps into the future from the 28th layer of Llama 2 7B using 100,000 tokens from Pile and Anthropic Helpful datasets.</p>
+<h2>Results</h2>
+<p>RLHF models consistently show substantially higher perplexity than base models across all nine evaluated corpora, even on instruction tuning and chat datasets that more closely match RLHF training distributions. Finetuning both model types on target corpora only partially closes this gap, suggesting information loss rather than mere distribution shift. RLHF models assign nearly 0.9 average probability to their single most likely token during self-generation (versus below 0.7 for base models), but assign probability to fewer distinct vocabulary items only when conditioning on their own generated text—not on human-authored text. Linear probes trained on RLHF hidden states more accurately predict future tokens (1–3 steps ahead) in RLHF model generations than base model probes can, but base probes are more effective at predicting future tokens in RLHF generations than vice versa. Across 100 aligned generations per prompt, RLHF models show dramatically higher n-gram reuse: the most common 10-gram appears in 60% of generations on average for RLHF versus much lower rates for base models, even when controlling for diversity. Sankey visualizations reveal that RLHF generations converge to the same anchor spans early and late in generation sequences, forming a consistent skeleton, whereas base models show no such structure. In the Shannon Game (token ranking without probabilities), RLHF models require more incorrect guesses to identify the correct next token, confirming degraded ranking ability independent of probability distortion.</p>
+<h2>Related Work</h2>
+<h3>Distribution collapse and catastrophic forgetting</h3>
+<p>Distribution collapse of LLMs — Shumailov et al. (2023) described models trained on their own generated data exhibiting degraded quality and diversity. Briesch et al. (2023) and Alemohammad et al. (2023) documented self-consuming generative models. Self-consuming models — Lake et al. (2024), concurrent with this work, show RLHF collapses onto a subset of the base LLM distribution with aggregating effects partially mimicked by prompting. Xiao et al. (2024) study preference-level collapse in RLHF models. Catastrophic forgetting — Kirkpatrick et al. (2017) examined models forgetting previously learned distributions in continual learning. Chen et al. (2020), Xu et al. (2020), Vu et al. (2022) proposed mechanisms to mitigate forgetting in language models. Luo et al. (2023) identified catastrophic forgetting in modern generative LLMs.</p>
+<h3>RLHF and mode collapse</h3>
+<p>Mode collapse in generative models — Che et al. (2017) and Mescheder et al. (2018) studied mode collapse across multiple model types. Perez et al. (2022) and Go et al. (2023) examined mode collapse from imperfect reward models in RLHF, applying RL-literature mitigation methods. Jaques et al. (2017) developed conservative fine-tuning with KL-control for sequence generation.</p>
+<h3>Language model training and behavior</h3>
+<p>RLHF for alignment — Touvron et al. (2023) developed Llama 2 and Llama 2 Chat. Ivison et al. (2023) created Tulu 2. Groeneveld et al. (2024) developed OLMo. Köpf et al. (2024) published OASST1 for alignment. Bai et al. (2022) trained Anthropic Harmless and Helpful corpora. Zhou et al. (2023) introduced LIMA. Holtzman et al. (2020) proposed nucleus sampling. Future token prediction — Pal et al. (2023) used linear probes on hidden states to predict future tokens. Context sensitivity — Paperno et al. (2016) and Wang et al. (2023) studied how models are sensitive to short-term context. Error propagation — Dziri et al. (2024) analyzed limits of transformers on compositional tasks and error compounding. Zhang et al. (2023) studied hallucination snowball effects.</p>
+<h3>Language modeling evaluation and datasets</h3>
+<p>Evaluation datasets — Roberts et al. (2019) described C4. Gao et al. (2020) introduced The Pile. Clement et al. (2019) used Arxiv as a dataset. Li et al. (2023b) developed dynamic test construction to avoid data contamination. Li et al. (2023a) proposed self-alignment with instruction backtranslation (Humpback). Evaluation metrics — Hovy and Lin (1998) introduced the Shannon Game for token ranking.</p>
+<h3>Sequence alignment</h3>
+<p>MAFFT — Katoh and Standley (2013) developed MAFFT for multiple sequence alignment, adapted here for text generation comparison.</p>
+<h2>Conclusion</h2>
+<p>RLHF-adapted LMs exhibit a fundamental trade-off: as they become more effective at coherent long-form generation and agent-like tasks, they lose the broad probabilistic world modeling of their base counterparts. This occurs because RLHF concentrates probability mass on a smaller, self-predictable subdistribution, forming implicit blueprints via anchor spans that recur consistently across generations. While current finetuning cannot recover world modeling ability, the authors argue the trade-off may be inherent: planning toward long-term goals under high stochasticity requires models to collapse onto reliable, predictable branches of the distribution. Future systems might combine separate world and agent models rather than asking a single model to excel at both.</p>
+<h2>Limitations</h2>
+<p>The authors acknowledge their work covers a limited range of models and alignment methods, focusing on RLHF as the most popular current technique. They tested popular performant models representing the limits of capabilities but did not include multiple random seeds for training, which would be computationally infeasible. They note that while they characterize the blueprint phenomenon broadly, dedicated future work is needed to fully detail the blueprinting process. The work is primarily empirical demonstration and exploration; a complete theoretical treatment of the trade-off remains open.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

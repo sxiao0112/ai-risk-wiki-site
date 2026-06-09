@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Trigger Backdoor Attacks</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>K86DP763</td></tr><tr><th>wiki_id</th><td>K86DP763</td></tr><tr><th>aliases</th><td>[K86DP763]</td></tr><tr><th>slug</th><td>saha-2019-hidden-trigger-backdoor</td></tr><tr><th>title</th><td>&quot;Hidden Trigger Backdoor Attacks&quot;</td></tr><tr><th>authors</th><td>[&quot;Saha, Aniruddha&quot;, &quot;Subramanya, Akshayvarun&quot;, &quot;Pirsiavash, Hamed&quot;]</td></tr><tr><th>year</th><td>2019</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>arXiv</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/1910.00033&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/1910.00033&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.1910.00033&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;backdoor attacks&quot;, &quot;poisoning attacks&quot;, &quot;trigger-based attacks&quot;, &quot;hidden triggers&quot;, &quot;clean-label poisoning&quot;, &quot;adversarial machine learning&quot;, &quot;transfer learning&quot;, &quot;deep learning security&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Hidden Trigger Backdoor Attacks</h1>
+<h2>Contribution</h2>
+<p>The authors propose a novel form of backdoor attack on deep neural networks where poisoned training data appears naturally labeled and contains no visible trigger pattern. The attacker keeps the trigger secret until test time, when it is applied at arbitrary locations on unseen images to cause misclassification. The attack is more practical than prior work because it evades visual inspection of poisoned data and defers trigger disclosure until deployment, making late-stage defense difficult.</p>
+<h2>Research Question</h2>
+<p>Can an attacker craft poisoned data that is both visually indistinguishable from legitimate target-category images and labeled correctly, such that the trained model learns an association with a secret trigger that is never shown during training, and how effectively does this attack generalize to unseen source images and trigger locations?</p>
+<h2>Method</h2>
+<p>The authors optimize poisoned images to simultaneously satisfy two constraints: in pixel space, they must be close to target-category images, and in feature space, they must be close to source-category images with the trigger applied. They formalize this as a constrained optimization problem minimizing the distance between poisoned image features and trigger-patched source image features, subject to a bound on pixel-space deviation from a target image. The optimization uses projected gradient descent, targeting intermediate network layers (fc7 in AlexNet). To achieve generalization across source images and trigger locations, the authors propose Algorithm 1, an iterative method that jointly optimizes multiple poisoned images by repeatedly sampling random source images and trigger locations, assigning poisoned images to nearest patched sources in feature space, and performing mini-batch projected gradient descent.</p>
+<h2>Setup</h2>
+<p>Experiments use ImageNet and CIFAR-10 datasets. For ImageNet, the authors divide images into three disjoint sets per category: 200 for generating poisoned data, 800 for training a binary classifier, and 100 for testing. They evaluate on 10 random source-target category pairs, 10 hand-picked pairs (using PASCAL VOC classes), and 10 dog-breed pairs. Triggers are randomly generated 4x4 color matrices resized to 30x30 (ImageNet) or 8x8 (CIFAR-10) patches. The reference configuration uses perturbation epsilon=16 (pixel range 0-255), AlexNet fc7 features, 100 poisoned examples added to 800 clean target training images, and 5000 optimization iterations with batch size 100. The authors also evaluate multi-class settings with 20 ImageNet categories and a full 1000-class ImageNet classifier.</p>
+<h2>Results</h2>
+<p>On ImageNet random pairs, the attack achieves 98.2% clean validation accuracy while reducing patched validation accuracy (source category with trigger applied) to 43.7%, demonstrating that models perform normally on clean data but fail on triggered inputs despite never seeing the trigger during training. On CIFAR-10 random pairs, clean accuracy is 97.1% and patched accuracy is 18.2%. Hand-picked ImageNet pairs show 99.6% clean and 42.8% patched accuracy; dog-breed pairs show 94.4% clean and 41.9% patched accuracy. Ablation studies reveal that attack effectiveness increases with trigger size (from 8x8 to 60x60) and number of poisoned examples (50 to 400), with marginal sensitivity to perturbation epsilon. Finetuning more layers (fc6, fc7, fc8 from scratch) weakens the attack but still achieves 98.3% clean accuracy and 64.6% patched accuracy on ImageNet random pairs. In multi-class settings with 20 categories and single-source attacks, the model achieves 84.3% clean accuracy and 69.3% attack success rate; on full 1000-class ImageNet with 400 poisons, the attack achieves 36% success. The state-of-the-art spectral signature defense from Tran et al. (2018) fails to detect most poisoned images, finding zero poisoned examples in most category pairs.</p>
+<h2>Related Work</h2>
+<h3>Poisoning attacks and backdoors</h3>
+<p>Poisoning attacks on machine learning date to work on SVM classifiers. More recent poisoning attacks generalize to multiple domains and change classifier behavior on clean data, reducing practical impact since models show low validation accuracy. Backdoor attacks using triggers were introduced in prior work, making attacks more practical since models work correctly on clean data. The authors extend prior backdoor attack methods to scenarios where triggers remain unrevealed during training. Their approach is inspired by clean-label poisoning attacks that use the feature-space distance criterion.</p>
+<h3>Adversarial examples and perturbations</h3>
+<p>Standard adversarial examples optimize small perturbation patterns to fool models at test time. Some poisoning work has adapted small additive perturbations as triggers instead of patches, but requires manipulating many pixel values. The authors focus on patch-based triggers for practical triggering feasibility.</p>
+<h3>Defense against poisoning attacks</h3>
+<p>Recent defenses propose certified defenses for poisoning, network pruning to remove backdoors, and methods that assume defender access to the attacked model only. Statistical test-based defenses use covariance matrix eigenvalues to identify and remove poisoned data clusters. Test-time defenses detect attacks by perturbing inputs, while other approaches proactively inject trapdoors or use statistical analysis of feature representations. The authors show that spectral signature defenses fail to detect their poisoned data, likely because poisoned images do not form visually distinct clusters.</p>
+<h3>Transfer learning and model pre-training</h3>
+<p>Models pre-trained on ImageNet commonly transfer to downstream tasks with modest labeled data and finetuning, creating vulnerability windows where attackers can inject poisoned data via web sources. Prior work has studied generalization and transferability of poisoning attacks in such settings.</p>
+<h3>Related threat models and clean-label poisoning</h3>
+<p>Clean-label poisoning attacks fool models with correctly-labeled poisoned data by reducing image quality or adversarially perturbing poisoned images to be far from source categories. GAN-based poisoning approaches model attackers with varying aggressiveness levels. Target-agnostic attacks craft instances to trigger specific outputs in transfer learning. The authors' work extends clean-label poisoning to trigger-based backdoors where the trigger is kept secret.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

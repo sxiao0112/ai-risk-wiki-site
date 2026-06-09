@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI models collapse when trained on recursively generated data</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>FE9UV8T8</td></tr><tr><th>wiki_id</th><td>FE9UV8T8</td></tr><tr><th>aliases</th><td>[FE9UV8T8]</td></tr><tr><th>slug</th><td>shumailov-2024-model-collapse</td></tr><tr><th>title</th><td>&quot;AI models collapse when trained on recursively generated data&quot;</td></tr><tr><th>authors</th><td>[&quot;Shumailov, Ilia&quot;, &quot;Shumaylov, Zakhar&quot;, &quot;Zhao, Yiren&quot;, &quot;Papernot, Nicolas&quot;, &quot;Anderson, Ross&quot;, &quot;Gal, Yarin&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Nature&quot;</td></tr><tr><th>url</th><td>&quot;https://www.nature.com/articles/s41586-024-07566-y&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;10.1038/s41586-024-07566-y&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;model collapse&quot;, &quot;training on generated data&quot;, &quot;distribution shift&quot;, &quot;generational learning&quot;, &quot;language models&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>AI models collapse when trained on recursively generated data</h1>
+<h2>Contribution</h2>
+<p>The authors demonstrate that when generative models are trained iteratively on data produced by earlier generations of models, a degenerative process called model collapse occurs. They show that indiscriminate use of model-generated content in training causes irreversible defects in resulting models, where the tails of the original content distribution gradually disappear and models converge toward simplified, low-variance distributions that diverge from the true underlying data distribution. This phenomenon is universal across different model architectures, including Gaussian mixture models, variational autoencoders, and large language models.</p>
+<h2>Research question</h2>
+<p>What happens to generative models trained on recursively generated data from their predecessors? Specifically, as LLMs become prevalent on the internet and future models inevitably train on data produced by earlier versions, how does this feedback loop affect model behavior and learning?</p>
+<h2>Conclusion</h2>
+<p>Model collapse is an inevitable consequence of training generative models on data produced by previous generations, arising from three compounding sources of error: statistical approximation error (finite sampling leading to information loss about rare events), functional expressivity error (limited network capacity), and functional approximation error (limitations of learning procedures). This process is mathematically inevitable even under nearly ideal conditions. Access to the original data distribution is crucial, particularly for learning tasks where tails of the distribution matter; models must preserve access to real human-produced data to avoid long-term degradation. Without distinguishing human-generated from model-generated content, successive LLM generations will increasingly rely on polluted training data, necessitating either community-wide coordination on content provenance or direct access to pre-LLM internet data or human-generated sources.</p>
+<h2>Method</h2>
+<p>The authors analyze model collapse across three model families: Gaussian mixture models, variational autoencoders, and language models. For each, they establish a generational training protocol where generation i+1 is trained on data sampled from generation i's trained model. For language models, they fine-tune the OPT-125m model sequentially on wikitext2, using five-way beam search to generate training data from previous generations, with training sequences blocked at 64 tokens. They test two regimes: (1) five epochs with no original data preservation, and (2) ten epochs with 10% of original data sampled at each generation.</p>
+<h2>Setup</h2>
+<p>Language model experiments use OPT-125m initialized from a pre-trained model and fine-tuned on wikitext2. For each generation, models generate continuations of original text sequences via beam search, producing artificial datasets of equal size to the original. The baseline model achieves 34 mean perplexity on wikitext2 (versus 115 zero-shot). Five independent runs per experiment with different random seeds. The best-performing model on the original task (evaluated on the original validation set) is selected as the base for subsequent generations. Mathematical models analyze a discrete distribution case and a multidimensional Gaussian approximation case to provide theoretical grounding.</p>
+<h2>Results</h2>
+<p>For the five-epoch no-data-preservation regime, model perplexity on the original wikitext2 test set degrades from an initial 34 to 20–28 perplexity-point loss, with clear evidence of model collapse in generation 9. Histograms of individual data-point perplexities show models progressively concentrate on sequences similar to those produced by the original model while introducing longer tails of errors, eventually misperceiving reality. Preservation of 10% of original data with ten epochs leads to slower degradation but still measurable collapse. Text examples show generation 5 and 9 models producing increasingly incoherent and off-topic outputs, losing semantic grounding over time. An ablation with explicit repetition penalties (2.0) still produces collapse, with perplexities doubling, ruling out repetition as the sole cause. Theoretical analysis proves that in the discrete case, the process must converge to absorbing states (delta functions), and Theorem 3.1 shows that Gaussian model collapse causes the Wasserstein-2 distance to diverge arbitrarily while variance collapses to zero with probability 1.</p>
+<h2>Related work</h2>
+<h3>Model degradation and continual learning</h3>
+<p>Task-free continual learning — Aljundi et al. provide frameworks for how models can learn across sequences of tasks without specific task labels, a related setting to generational learning but fundamentally different from model collapse because the distribution does not shift due to model-generated data pollution.</p>
+<p>Data poisoning attacks — Carlini &amp; Terzis and Carlini et al. study adversarial data poisoning that causes unintended model behavior, a conceptually related phenomenon but distinct because poisoning is typically malicious and intentional, whereas model collapse arises naturally from recursive training.</p>
+<h3>Language model training and generation</h3>
+<p>Language models are unsupervised multitask learners — Radford et al. introduce GPT-2 and demonstrate strong performance across varied language tasks using large scraped text corpora, establishing the paradigm of web-scale training that model collapse threatens.</p>
+<p>Language models are few-shot learners — Brown et al. present GPT-3, showing how scale enables few-shot adaptation; the paper motivates the importance of large pre-training datasets that could be polluted by model-generated content.</p>
+<p>GPT-4 Technical Report — OpenAI describes GPT-4, highlighting continued investment in ever-larger models trained on web data, the precise setting where model collapse becomes increasingly consequential.</p>
+<p>BERT — Devlin et al. introduce bidirectional pre-training and establish the fine-tuning paradigm used in the language model experiments.</p>
+<p>RoBERTa — Liu et al. present an optimized BERT pre-training approach, demonstrating the effectiveness of careful pre-training design before downstream fine-tuning.</p>
+<p>Open Pre-trained Transformer Language Models (OPT) — Zhang et al. introduce the OPT model family, the base model used for the LLM collapse experiments.</p>
+<p>On the opportunities and risks of foundation models — Bommasani et al. provide a comprehensive survey of foundation model capabilities and risks, contextualizing model collapse as an emergent risk in the era of large-scale internet-trained models.</p>
+<h3>Generative model behavior and artifacts</h3>
+<p>CTRL: a conditional transformer language model for controllable generation — Keskar et al. study text generation artifacts and repetition phenomena in language models; the model collapse paper's ablation with repetition penalties extends this work.</p>
+<p>Repeating phrases in text-generation models — Shumailov et al. (earlier work) document how text-generation models produce undesired repetitions, addressed in the ablation studies.</p>
+<h3>Broader systems and algorithmic context</h3>
+<p>The implicit bias of gradient descent on separable data — Soudry et al. analyze how stochastic gradient descent introduces structural biases during training, contributing to the functional approximation error component of model collapse.</p>
+<p>Black swans and the domains of statistics — Taleb discusses the importance of understanding rare events and tail behavior in complex systems, contextualizing why model collapse's loss of distributional tails is consequential for fairness and system understanding.</p>
+<p>Finding more high-quality sites in search (Google blog post, 2011) — Google's algorithmic downgrading of low-quality farmed content parallels the modern need to distinguish human-generated from model-generated content to maintain search quality.</p>
+<p>The search engine backlash against 'content mills' — Mims documents how automated low-quality content production degraded search results, a historical precedent for the potential scale of model collapse once LLM-generated content becomes pervasive on the web.</p>
+<p>Energy and policy considerations in language model training — Strubell et al. quantify the carbon cost of training large models, motivating the paper's decision to use smaller models (OPT-125m) for demonstrating model collapse rather than full-scale retraining.</p>
+<p>MNIST database and data artifacts — LeCun et al. provide foundational understanding of benchmark datasets and their role in model development, relevant to the paper's use of wikitext2 as a benchmark for studying generational training.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

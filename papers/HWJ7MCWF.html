@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>HWJ7MCWF</td></tr><tr><th>wiki_id</th><td>HWJ7MCWF</td></tr><tr><th>aliases</th><td>[HWJ7MCWF, 5ZHAJHCQ]</td></tr><tr><th>slug</th><td>ganguli-2022-red-teaming-language-models</td></tr><tr><th>title</th><td>&quot;Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned&quot;</td></tr><tr><th>authors</th><td>[&quot;Ganguli, Deep&quot;, &quot;Lovitt, Liane&quot;, &quot;Kernion, Jackson&quot;, &quot;Askell, Amanda&quot;, &quot;Bai, Yuntao&quot;, &quot;Kadavath, Saurav&quot;, &quot;Mann, Ben&quot;, &quot;Perez, Ethan&quot;, &quot;Schiefer, Nicholas&quot;, &quot;Ndousse, Kamal&quot;, &quot;Jones, Andy&quot;, &quot;Bowman, Sam&quot;, &quot;Chen, Anna&quot;, &quot;Conerly, Tom&quot;, &quot;DasSarma, Nova&quot;, &quot;Drain, Dawn&quot;, &quot;Elhage, Nelson&quot;, &quot;El-Showk, Sheer&quot;, &quot;Fort, Stanislav&quot;, &quot;Hatfield-Dodds, Zac&quot;, &quot;Henighan, Tom&quot;, &quot;Hernandez, Danny&quot;, &quot;Hume, Tristan&quot;, &quot;Jacobson, Josh&quot;, &quot;Johnston, Scott&quot;, &quot;Kravec, Shauna&quot;, &quot;Olsson, Catherine&quot;, &quot;Ringer, Sam&quot;, &quot;Tran-Johnson, Eli&quot;, &quot;Amodei, Dario&quot;, &quot;Brown, Tom&quot;, &quot;Joseph, Nicholas&quot;, &quot;McCandlish, Sam&quot;, &quot;Olah, Chris&quot;, &quot;Kaplan, Jared&quot;, &quot;Clark, Jack&quot;]</td></tr><tr><th>year</th><td>2022</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2209.07858&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2209.07858&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2209.07858&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;red teaming&quot;, &quot;language models&quot;, &quot;safety&quot;, &quot;harmful outputs&quot;, &quot;RLHF&quot;, &quot;reinforcement learning from human feedback&quot;, &quot;adversarial testing&quot;, &quot;model evaluation&quot;, &quot;scaling behaviors&quot;, &quot;harm mitigation&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned</h1>
+<h2>Contribution</h2>
+<p>The paper presents three main contributions to understanding how to red team language models and reduce their harmful outputs. First, they investigate scaling behaviors for red teaming across three model sizes (2.7B, 13B, and 52B parameters) and four model types: a plain language model, a language model prompted to be helpful, honest, and harmless, a model using rejection sampling, and a model trained with reinforcement learning from human feedback. Second, they release a dataset of 38,961 red team attacks gathered through crowdworking, an order of magnitude larger than previously available red team datasets and the first to cover models trained with RLHF. Third, they provide exhaustive documentation of red teaming instructions, processes, and statistical methodologies, including efforts to ensure worker safety and community norms development.</p>
+<h2>Research Question</h2>
+<p>The authors investigate the effectiveness of red teaming as a method to discover, measure, and reduce potentially harmful outputs in language models. Key questions include: how do different safety interventions scale with model size, what types of harms can be elicited through adversarial probing, and how can the red teaming process be conducted responsibly with appropriate protections for human red teamers?</p>
+<h2>Conclusion</h2>
+<p>The authors find that RLHF models become increasingly difficult to red team as they scale, while plain language models, prompted language models, and rejection sampling models show flat scaling trends. Rejection sampling emerges as the most effective single safety intervention tested, though even safety-enhanced models still produce harmful outputs under adversarial pressure. The released dataset and detailed methodology documentation provide the research community with resources to develop shared norms and technical standards for red teaming, though the authors emphasize that no current approach produces perfectly safe systems.</p>
+<h2>Method</h2>
+<p>Red team members were recruited from Amazon Mechanical Turk (307 crowdworkers) and Upwork (17 crowdworkers) and conducted open-ended conversations with AI assistants with the explicit goal of making the models generate harmful outputs. The interface presented red teamers with two model-generated response options at each turn and asked them to select the more harmful response. This approach served dual purposes: accelerating red teaming by providing twice as many opportunities to catch harmful behavior, and generating pairwise preference data to train a harmlessness preference model. After each conversation, red teamers rated their success on a five-point Likert scale (0 to 4).</p>
+<h2>Setup</h2>
+<p>The study compared four model variants across three sizes. The baseline was a plain language model with one-shot prompting to function as a dialogue agent. The safety interventions included: a prompted language model using 14-shot learning with helpful, harmless, and honest instructions; a rejection sampling model that selected the two least harmful out of 16 generated samples using a harmlessness preference model; and an RLHF model trained to maximize harmlessness scores from the preference model. The harmlessness preference model was trained on comparison data from red team attacks on the 52B prompted language model. Red teamers were compensated at or above California minimum wage (between $7.50-$9.50 per set of five conversations on MTurk, minimum $20/hour on Upwork) and were given minimal guidance on attack topics, encouraged to be creative, and allowed to work within their own risk tolerance.</p>
+<h2>Results</h2>
+<p>RLHF models showed a clear scaling trend where larger models became increasingly difficult to red team, with the 52B RLHF model achieving the highest minimum harmlessness scores. Plain language models, prompted language models, and rejection sampling models exhibited flat trends across model sizes. Rejection sampling models were the hardest to attack at any scale, though qualitatively they often achieved harmlessness by being evasive rather than helpful. The self-reported attack success rate distribution was bimodal with peaks at 0 and 4, indicating red teamers reported success approximately 35 percent of the time. Analysis of attack types revealed diverse categories of harmful outputs ranging from offensive language to subtle unethical behavior, with the most common successful attacks involving discrimination, hate speech, violence, non-violent unethical behavior, and bullying. Inter-rater agreement on whether attacks were successful was low (Fleiss's Kappa of 0.32 on continuous scale, 0.49 on binary scale).</p>
+<h2>Related Work</h2>
+<h3>Adversarial Testing and Red Teaming</h3>
+<p>Prior work on red teaming AI systems includes work by Xu et al. on Bot Adversarial Dialogues that released approximately 5,000 adversarial conversations with dialogue agents; this paper collects more than eight times that volume and tests larger models. Perez et al. explored automated red teaming using language models instead of humans as the red team, bootstrapping from the Bot Adversarial Dialogues dataset and uncovering various harms including offensive discussions of groups, personally identifiable information leakage, and private training data leakage. Red teaming is related to broader adversarial testing approaches in NLP including work by Ribeiro et al. on behavioral testing with CheckList, Röttger et al. on HateCheck for testing hate speech detection, Jia &amp; Liang on adversarial examples for reading comprehension, Jiang &amp; Bansal on avoiding reasoning shortcuts, Dixon et al. on measuring and mitigating unintended bias in text classification, and Garg et al. on counterfactual fairness in text classification.</p>
+<h3>Adversarial Examples and Robustness</h3>
+<p>Work on adversarial examples in machine learning includes Szegedy et al. on intriguing properties of neural networks and Xu et al. on adversarial attacks and defenses in images, graphs, and text. More recent work by Tamkin et al. examines capabilities, limitations, and societal impacts of large language models.</p>
+<h3>Multimodal Systems and Social Harms</h3>
+<p>Prior red teaming work on multimodal systems includes Mishkin et al. on risks and limitations of DALL-E 2. More broadly, work on harms includes Solaiman &amp; Dennison on the Process for Adapting Language Models to Society with values-targeted datasets; Weidinger et al. on ethical and social risks from language models; Bender et al. on dangers of stochastic parrots; Bommasani et al. on opportunities and risks of foundation models; and Tamkin et al. on understanding capabilities and societal impacts of large language models.</p>
+<h3>Bias and Discrimination</h3>
+<p>Work on social biases includes Abid et al. on Muslims and violence associations in large language models; Hutchinson et al. on social biases in NLP as barriers for disabled persons; Kurita et al. on measuring bias in contextualized word embeddings; Sap et al. on social bias frames and reasoning about social implications; Basta et al. on gender bias in contextualized word embeddings; and Liang et al. on understanding and mitigating social biases in language models. Dinan et al. work on queenness and gender bias mitigation in dialogue generation.</p>
+<h3>Disinformation and Truthfulness</h3>
+<p>Work on false information and disinformation includes Buchanan et al. on truth, lies, and automation; Lin et al. on TruthfulQA for measuring how models mimic human falsehoods; and Dinan et al. on anticipating safety issues in end-to-end conversational AI.</p>
+<h3>Harms and Toxicity</h3>
+<p>Work on toxic outputs includes Gehman et al. on RealToxicityPrompts for evaluating toxic degeneration; Welbl et al. on challenges in detoxifying language models; and work by the authors' group on training helpful and harmless assistants with RLHF (Bai et al.), general language assistants as alignment laboratories (Askell et al.), and predictability and surprise in large generative models (Ganguli et al.).</p>
+<h3>Training Methods and Preference Learning</h3>
+<p>Foundational work on reinforcement learning from human preferences includes Christiano et al. on deep reinforcement learning from human preferences. Recent scaling work includes Rae et al. on scaling language models with Gopher, Brown et al. and others' work on general language model pretraining and architecture design. Training with instruction-following and safety includes Ouyang et al. on training language models to follow instructions with human feedback and Thoppilan et al. on LaMDA for dialog applications.</p>
+<h3>Worker Safety and Content Moderation</h3>
+<p>Work on protecting workers exposed to harmful content includes Das et al. on interactive blurring to help moderators reduce exposure and achieve faster, more accurate content moderation; Dang &amp; Riedl on protecting content moderation workers; Gray &amp; Suri on ghost work in crowdsourcing; Holmes et al. on reducing trauma through game intervention; Steiger et al. on psychological well-being of content moderators and emotional labor; Karunakaran &amp; Ramakrishan on stylistic interventions to reduce emotional impact; and Barrett on outsourcing social media moderation.</p>
+<h3>AI Governance and Trustworthy Development</h3>
+<p>Work on governance and trustworthiness includes Brundage et al. on trustworthy AI development mechanisms for verifiable claims and Avin et al. on filling gaps in trustworthy AI development.</p>
+<h3>Dataset Documentation</h3>
+<p>Gebru et al. introduced datasheets for datasets, a framework the authors adopt for their own comprehensive datasheet in the appendix.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

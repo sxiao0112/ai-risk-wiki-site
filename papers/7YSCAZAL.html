@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One fish, two fish, but not the whole sea: Alignment reduces language models&#x27; conceptual diversity</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>7YSCAZAL</td></tr><tr><th>wiki_id</th><td>7YSCAZAL</td></tr><tr><th>aliases</th><td>[7YSCAZAL]</td></tr><tr><th>slug</th><td>murthy-2025-alignment-conceptual-diversity</td></tr><tr><th>title</th><td>&quot;One fish, two fish, but not the whole sea: Alignment reduces language models&#x27; conceptual diversity&quot;</td></tr><tr><th>authors</th><td>[&quot;Murthy, Sonia K&quot;, &quot;Ullman, Tomer&quot;, &quot;Hu, Jennifer&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)&quot;</td></tr><tr><th>url</th><td>&quot;&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;alignment&quot;, &quot;conceptual diversity&quot;, &quot;RLHF&quot;, &quot;RLAIF&quot;, &quot;language models&quot;, &quot;behavioral research&quot;, &quot;population variability&quot;, &quot;individual-level variation&quot;, &quot;model collapse&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>One fish, two fish, but not the whole sea: Alignment reduces language models' conceptual diversity</h1>
+<h2>Contribution</h2>
+<p>The authors develop a new approach to evaluate whether large language models capture human-like conceptual diversity by relating internal variability of simulated individuals to population-level variability. They evaluate non-aligned and aligned open-source LLMs across two behavioral domains and find that aligned models generally display less conceptual diversity than their instruction fine-tuned counterparts, despite no model reaching human-level diversity.</p>
+<h2>Research Question</h2>
+<p>Do modern LLMs capture the conceptual diversity of human populations in terms of individuals' variability in conceptual representations? How does post-training alignment through RLHF or RLAIF affect models' ability to capture this feature of response distributions from human populations?</p>
+<h2>Conclusion</h2>
+<p>Aligned models generally exhibit less conceptual diversity than their non-aligned, instruction fine-tuned counterparts. The findings suggest potential trade-offs between increasing models' value alignment and decreasing the diversity of their conceptual representations. These trade-offs should be better understood before models are used as replacements for human subjects in behavioral research or deployed in human-centered downstream applications.</p>
+<h2>Method</h2>
+<p>The authors use two techniques to simulate populations of unique individuals within LLMs: temperature-based manipulations (testing t ∈ [default, 1.5, 2.0]) and prompt-based manipulations including persona prompting. Persona prompts explicitly instruct models to simulate particular individuals using demographic information of the form "You are a [race] [gender] from [hometown] in [state] who is [age] and works as a [occupation]." They also tested control conditions with no context, random context, and nonsense context conditions. The study tests five pairs of non-aligned and aligned model variants (7B parameters) spanning Mistral, Gemma, and Llama model families, comparing models aligned using RLHF or RLAIF against their non-aligned or instruction fine-tuned counterparts.</p>
+<h2>Setup</h2>
+<p>Two domains with rich human behavioral data serve as evaluation targets. Domain 1 (word-color associations) presents models with 199 words and asks them to generate HEX color codes associated with each word, collecting two samples per word from 150 simulated subjects. Domain 2 (conceptual similarity judgments) presents models with similarity judgment queries between items in two categories (animals and US politicians) drawn from two categories. Heterogeneity in the word-color domain is measured as the average divergence from the line of unity between internal variability and population variability using CIELAB perceptual similarity. Heterogeneity in the conceptual similarity domain is measured as P(multiple concepts) estimated using a Chinese Restaurant Process model that captures the number of latent conceptual clusters in a population.</p>
+<h2>Results</h2>
+<p>In the word-color association domain, no model reaches the human heterogeneity baseline of 15.82. Aligned models show significantly lower heterogeneity than non-aligned counterparts (regression: b = -0.495, p &lt; 0.001), with prompt manipulations being more effective at increasing diversity than temperature (b = 0.294 vs b = 0.093). In the conceptual similarity judgment domain, models similarly fall short of human heterogeneity, with aligned models showing a significant negative effect (b = -0.079, p &lt; 0.001). Models also fail to capture the human pattern of greater diversity for politician words compared to animal words. Both prompt and temperature manipulations show effects (b = 0.019, p &lt; 0.001 and b = -0.018, p &lt; 0.001 respectively), though prompt effects are larger.</p>
+<h2>Related Work</h2>
+<h3>LLMs as replacements for human subjects</h3>
+<p>Proposals for using LLMs as stand-ins for humans in opinion surveys and polling in political science, user studies in human-computer interaction, annotation tasks, and various economic, psycholinguistic, and social psychology experiments have been made. Recent works have identified LLMs' lack of answer diversity as a potential harm of using LLMs to replace human subjects. Research shows that inference-time interventions to improve models' output diversity do not prevent LLMs from misportraying and flattening representations of already marginalized demographic groups, with LLMs still failing to capture group responses on public opinion surveys.</p>
+<h3>Item-level and fine-grained diversity metrics</h3>
+<p>Researchers have proposed metrics that assess finer-grained notions of diversity beyond broad population-level observations. One approach measures the extent to which LMs capture human knowledge distributions by assessing whether populations are similarly sensitive to relative difficulty of test items. From a Bayesian statistical modeling perspective, another approach finds that LLMs do not capture human variance at the item-level in pragmatic language experiments. Research also finds that LMs replicate broad-level patterns like mean and standard deviation but fail to capture item-level patterns of human behavior.</p>
+<h3>Temperature and inference-time diversity interventions</h3>
+<p>Prior work explores increasing the temperature in softmax normalization during inference-time decoding to increase entropy over tokens and diversity of generated output. Research examining different temperature values has been used to overcome models' flattening of the multi-faceted nature of demographic groups. Other work explores whether injecting variability through temperature and prompt manipulations induces meaningful variability or leads to incoherent outputs.</p>
+<h3>Persona prompting and demographic prompting</h3>
+<p>Research uses persona prompts that explicitly instruct models to simulate particular individuals or groups, usually using group-specific demographic information such as "Speak from the perspective of [identity] living in America" or more complex prompts involving pretending to be specific types of students. Some work has found success with prompts that simulate expertise and developmental stages. The demographic-prompting paradigm most closely mimics the process of gathering a representative sample of adult populations for behavioral experiments.</p>
+<h3>Model alignment and its effects</h3>
+<p>Post-training alignment techniques such as RLHF and RLAIF are now standard parts of LLM development and presumed to contribute to human-like abilities of models. However, it has been observed that aligned models show biases that can limit the lexical and content diversity of their outputs. Alignment to synthetic preferences instead of human preferences could potentially worsen biases, as models may collapse when recursively trained on synthetically generated data.</p>
+<h3>Word-color associations and perceptual semantics</h3>
+<p>Prior work demonstrates that text-only models can learn structure in perceptual domains such as color space, with models' word-color associations learning from distributional semantics and common co-occurrences. Research on color associations in interactive communication and human perception shows humans have heterogeneous color distributions for abstract words.</p>
+<h3>Conceptual representations and similarity judgments</h3>
+<p>Research on latent diversity in human concepts uses Chinese Restaurant Process models to characterize the number of conceptual clusters for a word. Studies show words like those referring to politicians are far more likely to have multiple conceptual meanings than more concrete words like animals, reflecting the conceptual diversity inherent to human populations.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

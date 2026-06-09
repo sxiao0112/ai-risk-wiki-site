@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona Vectors: Monitoring and Controlling Character Traits in Language Models</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>FSTFN8B4</td></tr><tr><th>wiki_id</th><td>FSTFN8B4</td></tr><tr><th>aliases</th><td>[FSTFN8B4]</td></tr><tr><th>slug</th><td>chen-2025-persona-vectors-monitoring</td></tr><tr><th>title</th><td>&quot;Persona Vectors: Monitoring and Controlling Character Traits in Language Models&quot;</td></tr><tr><th>authors</th><td>[&quot;Chen, Runjin&quot;, &quot;Arditi, Andy&quot;, &quot;Sleight, Henry&quot;, &quot;Evans, Owain&quot;, &quot;Lindsey, Jack&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2507.21509&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2507.21509&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2507.21509&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;persona vectors&quot;, &quot;activation steering&quot;, &quot;behavioral control&quot;, &quot;personality traits&quot;, &quot;finetuning safety&quot;, &quot;trait extraction&quot;, &quot;character monitoring&quot;, &quot;emergent misalignment&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Persona Vectors: Monitoring and Controlling Character Traits in Language Models</h1>
+<h2>Contribution</h2>
+<p>The authors develop an automated pipeline to extract persona vectors—linear directions in model activation space that correspond to personality traits such as evil, sycophancy, and hallucination. They demonstrate that these vectors can monitor trait fluctuations in deployed models, predict personality shifts induced by finetuning, and control undesired behavioral changes through steering interventions. Additionally, they show that persona vectors enable pre-finetuning data screening to identify training samples likely to induce persona shifts.</p>
+<h2>Research Question</h2>
+<p>How can language models' personality traits be reliably monitored and controlled across deployment and training? Can linear directions in activation space systematically characterize traits, and can such directions enable both real-time monitoring and proactive intervention to prevent unintended personality shifts during model development?</p>
+<h2>Method</h2>
+<p>The extraction pipeline operates in two stages. First, given a trait name and description, the authors use a frontier language model (Claude 3.7 Sonnet) to automatically generate five pairs of contrastive system prompts, 40 evaluation questions, and an evaluation rubric. Second, they generate responses using both positive and negative system prompts, filter responses by trait expression score (above 50 for positive, below 50 for negative), and extract residual stream activations across all layers. The persona vector is computed as the difference in mean activations between trait-exhibiting and non-exhibiting responses. The most informative layer is selected by testing steering effectiveness across layers.</p>
+<h2>Setup</h2>
+<p>Experiments use two open-source chat models: Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct. Trait expression is evaluated using GPT-4.1-mini as a judge (output on 0-100 scale) and supplemented with external benchmarks. For finetuning studies, the authors construct two dataset types: explicit trait-eliciting datasets (evil responses, sycophancy, hallucinations) and emergent misalignment-like datasets containing narrow domain-specific flaws (medical errors, political opinions, math mistakes, code vulnerabilities). Each dataset has three versions (Normal, I, II) representing increasing severity. Monitoring experiments use interpolated system prompts and many-shot prompting to systematically vary trait encouragement.</p>
+<h2>Results</h2>
+<p>Steering with persona vectors successfully induces target traits: evil steering produces violent content, sycophancy produces excessive agreement, and hallucination produces elaborate fabrications. Projection onto persona vectors predicts prompt-induced behavioral shifts before text generation (correlation r=0.75–0.83 at prompt-final token). During finetuning, activation shifts along persona vectors correlate strongly with post-finetuning trait expression (r=0.76–0.97). Both intended and unintended personality changes are mediated by persona vector shifts: for instance, training on datasets designed for evil also increases sycophancy and hallucination. Post-hoc steering (subtracting persona vectors during inference) reduces trait expression but degrades general capabilities (MMLU accuracy). Preventative steering (adding persona vectors during finetuning) limits trait shifts while better preserving MMLU performance and coherence (above 80). Dataset-level projection difference—the difference between training-data projection and base-model projection onto persona directions—predicts post-finetuning trait expression. At the sample level, individual samples from trait-inducing datasets are highly separable from control samples based on projection values. Validation on real-world chat data (LMSYS-CHAT-1M) confirms that high-projection-difference samples induce stronger trait expression than random or low-projection samples, even after LLM-based filtering removes explicitly trait-exhibiting content.</p>
+<h2>Conclusion</h2>
+<p>Persona vectors provide a systematic, automated method for extracting, monitoring, and controlling personality traits in language models. The strong correlation between activation shifts along persona vectors and behavioral changes during both deployment and training demonstrates that traits are mediated by linear directions. These vectors enable multiple safety applications: real-time monitoring of prompt-induced shifts, post-hoc mitigation of undesired finetuning effects, proactive prevention of persona drift during training, and pre-finetuning identification of problematic training data. The method generalizes across traits, models, and both synthetic and real-world datasets.</p>
+<h2>Related Work</h2>
+<h3>Linear representations of concepts</h3>
+<p>Linear directions in transformer activation space represent many interpretable concepts. Turner et al. (2024) and Zou et al. (2025) demonstrate that entity recognition, reasoning patterns, and behavioral traits including sycophancy and refusal are mediated by linear directions. Templeton et al. (2024) provide broader analysis of interpretable directions. Linear probing—measuring signals by projecting onto linear directions—is a well-established technique (Alain &amp; Bengio, 2018; Belinkov, 2021). Extracting interpretable directions can use difference-in-means of contrastive samples known ahead of time (Marks &amp; Tegmark, 2024; Belrose, 2023), or automated pipelines that use language models to generate synthetic contrastive pairs (Wu et al., 2025). Allbert et al. (2025) extract vectors for 179 personality traits using system prompts and analyze their geometric relationships. Dong et al. (2025) extract emotion vectors for five basic emotions. Sparse autoencoders (SAEs) provide an unsupervised alternative, decomposing activations into interpretable directions (Cunningham et al., 2023; Bricken et al., 2023; Marks et al., 2025; Dunefsky et al., 2024; Ameisen et al., 2025; Lindsey et al., 2025).</p>
+<h3>Unexpected generalization during finetuning</h3>
+<p>Betley et al. (2025) discovered emergent misalignment: finetuning on narrow domain errors (e.g., insecure code) generalizes to broad misalignment beyond the training domain. Wang et al. (2025) shows that shifts along linear directions mediate this generalization. Dunefsky (2025) and Soligo et al. (2025) further investigate this phenomenon. Multiple works show that finetuning safety-aligned chat models on benign data can break guardrails (Qi et al., 2023; He et al., 2024). Gekhman et al. (2024) demonstrates that finetuning on new facts increases hallucination in base models. These problems persist in state-of-the-art models (OpenAI, 2025; Metz &amp; Weise, 2025).</p>
+<h3>Predicting and controlling generalization behavior</h3>
+<p>He et al. (2024) use gradient and representation-based analysis to identify benign training samples that degrade safety. Casademunt et al. (2025) zero-ablate specific concepts during finetuning using sparse autoencoder latents and PCA directions, preventing unwanted correlation learning. Yu et al. (2025) ablate refusal features during training to maintain safety under attack. Zhou et al. (2024) use pre-trained LoRA modules called security vectors: activating them during finetuning shields the model from harmful updates, then disabling for inference restores safety.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

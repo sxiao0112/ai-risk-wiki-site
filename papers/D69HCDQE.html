@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRONG MODEL COLLAPSE</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>D69HCDQE</td></tr><tr><th>wiki_id</th><td>D69HCDQE</td></tr><tr><th>aliases</th><td>[D69HCDQE]</td></tr><tr><th>slug</th><td>dohmatob-2025-strong-model-collapse</td></tr><tr><th>title</th><td>&quot;STRONG MODEL COLLAPSE&quot;</td></tr><tr><th>authors</th><td>[&quot;Dohmatob, Elvis&quot;, &quot;Feng, Yunzhen&quot;, &quot;Subramonian, Arjun&quot;, &quot;Kempe, Julia&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;ICLR 2025&quot;</td></tr><tr><th>url</th><td>&quot;&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;model collapse&quot;, &quot;synthetic data&quot;, &quot;neural scaling laws&quot;, &quot;training data quality&quot;, &quot;model size effects&quot;, &quot;bias-variance decomposition&quot;, &quot;random projections&quot;, &quot;high-dimensional regression&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>STRONG MODEL COLLAPSE</h1>
+<h2>Contribution</h2>
+<p>The authors establish rigorous theoretical results demonstrating that model collapse—critical performance degradation caused by synthetic data in training corpora—is a robust phenomenon that persists even with minimal synthetic data contamination. They introduce a new bias-variance decomposition with an additional "collapse term" to characterize how test error degrades when models are trained on mixtures of real and synthetic data. The work investigates whether increasing model size exacerbates or mitigates collapse, finding that larger models amplify collapse before the interpolation threshold but may help after it, predicting a double-descent curve in collapse behavior.</p>
+<h2>Research Question</h2>
+<p>The authors ask two central questions: (Q1) Is model collapse inevitable even when synthetic and real data are strategically mixed, or can simple mitigation strategies fix it? (Q2) Do larger models suffer more from model collapse than smaller ones, and how does model size interact with data quality and quantity?</p>
+<h2>Conclusion</h2>
+<p>Model collapse is a strong phenomenon that cannot be fixed by simple adjustments like data weighting or naive mixing. Even minuscule fractions of low-quality synthetic data (as little as 1 in 1000) cause performance plateaus that scale with the square of synthetic data proportion, preventing models from benefiting from larger training sets. While iterative mixing strategies can theoretically recover scaling laws, they require growing access to clean real data and incur prohibitive computational costs. Sophisticated strategies may recover scaling rates but still underperform compared to using real data alone. The interaction between model size and collapse follows a double-descent pattern: larger models amplify collapse when under-parameterized but can be more robust in the over-parameterized regime, though they never entirely prevent it.</p>
+<h2>Related Work</h2>
+<h3>Linear Regression and Kernel Methods</h3>
+<p>Linear Regression with Synthetic Data — Dohmatob et al. 2024a — Prior work initiating theoretical study of model collapse in high-dimensional supervised learning, deriving quantitative formulas for iterative retraining on synthetic data in both under-parameterized and over-parameterized regimes.
+Kernel Ridge Regression and Scaling Laws — Caponnetto &amp; de Vito 2007, Spigler et al. 2020, Cui et al. 2022, 2023 — Foundational analyses of kernel ridge regression under Gaussian design, establishing scaling laws for regression and classification that serve as proxies for neural network behavior.
+Double Descent in Random Features — Maloney et al. 2022, Bach 2023 — Solvable models of neural scaling laws using random feature approximations; Bach 2023 analyzes double descent specifically in random projection regression settings.</p>
+<h3>Neural Networks and Neural Tangent Kernels</h3>
+<p>Infinite-Width Limits and NTK — Neal 1996, Williams 1996, Jacot et al. 2018, Lee et al. 2018 — Classical results showing neural networks converge to Gaussian processes in infinite-width limits and establishing the neural tangent kernel framework as an effective theoretical proxy.
+Lazy Training and High-Dimensional Limits — Chizat et al. 2019, Lee et al. 2023, Adlam &amp; Pennington 2020, Tripuraneni et al. 2021 — Analysis of neural networks in lazy training regimes using high-dimensional asymptotics and operator-valued free probability theory to obtain precise test error asymptotics.
+Random Kitchen Sinks and Random Features — Rahimi &amp; Recht 2008, Rudi &amp; Rosasco 2017 — Methods approximating kernels through random projections, providing finite-feature approximations to kernel ridge regression.</p>
+<h3>Empirical Observations of Model Collapse</h3>
+<p>Self-Consuming Loops and Data Reuse — Shumailov et al. 2023, 2024, Hataya et al. 2023, Martínez et al. 2023a, 2023b, Bohacek &amp; Farid 2023, Briesch et al. 2023, Guo et al. 2023 — Empirical observations that successive retraining on model-generated synthetic data causes performance degradation and linguistic diversity loss.
+Breakdown of Scaling Laws — Dohmatob et al. 2024b — Analysis connecting model collapse to the breakdown of neural scaling laws as data becomes increasingly synthetic.</p>
+<h3>Mitigation and Data Curation Strategies</h3>
+<p>Weighted Loss Minimization — Jain et al. 2024 — Analyzes strategically weighted loss functions combining separate terms for real and synthetic data sources in linear regression on isotropic Gaussian data.
+Iterative Refinement with Real Data — Ferbach et al. 2024 — Proposes iterative mixing where synthetic data is relabeled by previous models and interpolated with real data at each iteration; analyzed as a potential mitigation strategy.
+Data Filtering and Verification — Feng et al. 2024, Zhang et al. 2024b, Alemohammad et al. 2024, Gillman et al. 2024, Yang et al. 2025, Askari-Hemmat et al. 2025 — Works proposing filtering, curation, or verification schemes for synthetic data, though rigorous analysis of their effectiveness remains incomplete.</p>
+<h3>Scaling Laws and Large Language Models</h3>
+<p>Neural Scaling Laws Paradigm — Kaplan et al. 2020, Hoffmann et al. 2022 — Foundational work establishing the scaling law framework underlying training of large language models, showing how loss scales with model and data size.
+Practical LLM Training — Touvron et al. 2023, Dubey &amp; et al. 2024 — Large-scale deployment of language models like Llama that depend on massive training corpora and are vulnerable to synthetic data contamination.
+TinyStories and Synthetic Benchmarks — Eldan &amp; Li 2023, Zhang et al. 2024a — Datasets and methods for studying language model behavior at smaller scales using synthetic story generation.</p>
+<h2>Method</h2>
+<p>The authors employ operator-valued free probability theory (OVFPT) to analyze test error in two analytically tractable settings: classical linear ridge regression and neural networks approximated via random projections (random feature maps).</p>
+<p><strong>Classical Linear Model</strong>: Given a mixture of n1 real samples from distribution P1 and n2 synthetic samples from distribution P2, the authors fit a ridge regression model by minimizing the squared loss with L2 regularization. The theoretical analysis operates in the proportionate scaling limit where d, n → ∞ with d/n held fixed at φ ∈ (0,∞), and the synthetic data proportion p2 = n2/n stays constant.</p>
+<p><strong>Random Projections Model</strong>: A simplified neural network where an input x ∈ R^d is mapped through a fixed random d × m matrix S to a learned feature space R^m. Only the output "readout" layer is trained via ridge regression. This model controls network size through the parameter m, with the ratio m/n (denoted ψ) capturing the model's over-parameterization. The asymptotic regime tracks d, m, n simultaneously with fixed ratios φ = d/n, γ = m/d, and ψ = m/n.</p>
+<p><strong>Data Setup</strong>: Real data (x, y) is sampled from P1 = N(0, Σ1), y = x^T w1<em> + ε where ε ∼ N(0, σ1²). Synthetic data comes from P2 with the same covariance structure Σ2 = Σ1 but different ground-truth weights w2</em>, with the mismatch δ = w2<em> − w1</em> ∼ N(0, Δ) capturing label-space deviation. The "quality" of synthetic data is defined as c²(Δ) = (1/d) tr(ΣΔ), with smaller values indicating closer alignment to the true distribution.</p>
+<h2>Setup</h2>
+<p>Experiments span toy settings (Gaussian regression with random projections), standard benchmarks (MNIST with fully trained and random-feature two-layer networks), and realistic language modeling (GPT-2 on BabiStories, a synthetic reproduction of TinyStories using Mixtral-8x7B).</p>
+<p><strong>Toy Gaussian Setting</strong>: Feature covariance with power-law eigenvalues, d = 600, total samples n = 500 (n1 = 300 real, n2 = 200 synthetic). Ground-truth weights sampled from N(0, (1/d)Id), synthetic weights shifted by mismatch matrix with c² ∈ {0, 0.1, 0.5, 1}. Regularization parameter λ = 10⁻⁸.</p>
+<p><strong>Neural Networks on MNIST</strong>: Two-layer networks trained via SGD (batch size 128, learning rate 0.1, 400 epochs). Tested both random-feature models (fixed first layer, trained readout) and fully trained networks with varying hidden dimensions {100, 400, 1000, 2000, 4000, 10000}. Synthetic labels generated by another two-layer network with Gaussian noise (std = 0.1).</p>
+<p><strong>Language Modeling on BabiStories</strong>: GPT-2-small (124M parameters, 12 layers) trained on BabiStories stories as the generator for synthetic data. Models with 12, 18, and 24 layers tested. Training uses learning rate 5 × 10⁻³, dropout 0.05, L2 weight decay 0.1, warm-up of 2,000 iterations. Evaluation on TinyStories validation set; synthetic data generated with temperature 1 and nucleus sampling p=1, with quality filtering.</p>
+<h2>Results</h2>
+<p><strong>Result #1: Strong Model Collapse.</strong> Theorem 1 shows that for classical linear regression, the test error decomposes as Etest ≃ B + V + ζ, where B is bias, V is variance (standard terms), and ζ is an additional collapse-inducing term. Crucially, in the scaling-law regime (φ → 0), the collapse term satisfies ζ ≃ p2² tr(Δ), which depends on the square of synthetic data proportion and remains bounded away from zero unless p2 → 0 (discarding all synthetic data). Corollary 1 shows that even when λ → 0 (ordinary least squares) and φ is small: Etest ≃ σ²d/n + p2²c² + O(φ²), meaning the error plateaus at p2²c² due to model collapse. Figure 3 empirically confirms this: increasing dataset size does not improve performance when low-quality synthetic data is present.</p>
+<p><strong>Result #2: Model Size and Collapse (Double-Descent Behavior).</strong> Theorem 2 extends the collapse analysis to random projections models with tunable size m. The test error again decomposes as Etest ≃ B + V + ζ, with the collapse term involving tr(ΔΣ³(Σ + θId)⁻²) and related terms. The key insight: before the interpolation threshold (m &lt; n), larger models suffer more from model collapse when synthetic data quality is low. However, beyond interpolation (m ≥ n), the relationship reverses and larger models can be more robust. This predicts a double-descent curve in the collapse profile. Figure 1 (Pareto frontier plots) illustrates this: with low synthetic data quality (triangles, stars), intermediate model sizes are optimal; with high quality (squares, diamonds), larger models are better. Figure 2 plots individual bias, variance, and collapse terms, clearly showing how the collapse term ζ dominates and varies with model width.</p>
+<p><strong>Empirical Validation on MNIST</strong>: Figures 8–11 show that on MNIST two-layer networks, strong collapse occurs—test error plateaus as synthetic data proportion increases, regardless of network width. Larger models amplify collapse in the interpolation regime (Figure 8), though the scaling relationship depends on synthetic data quality (Figure 10–11).</p>
+<p><strong>Language Model Results</strong>: Figure 5 (left) shows that even moderate synthetic data proportions (p2 = 0.001 to 0.1) with high-quality synthetic data still delay and plateau the scaling laws on BabiStories, consistent with theory. Figure 5 (right) shows the predicted double-descent: 12-layer models start with higher loss but improve slower; 18- and 24-layer models maintain lower loss initially but amplify collapse as token count grows past ~3 × 10^10, aligning with the interpolation threshold prediction.</p>
+<p><strong>Iterative Mixing Results</strong>: Section 5 and Figure 6 analyze the iterative strategy of Ferbach et al. 2024. Corollary 2 predicts that after t iterations, Etest(w_CL^(t)) ≃ E/(1 − p2²) + Θ(p2² t). This means iterative mixing over t ≃ log(n/d) iterations can recover the scaling rate E, but Figure 6 shows it consistently underperforms using real data alone ("Clean"), suggesting synthetic data is mostly neutralized and real data carries the recovery. When real data is limited (p1 → 1), iterative mixing fails catastrophically—error grows linearly in iteration count.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

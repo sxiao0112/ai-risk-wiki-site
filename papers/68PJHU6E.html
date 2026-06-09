@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Entanglement in Subliminal Learning</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>68PJHU6E</td></tr><tr><th>wiki_id</th><td>68PJHU6E</td></tr><tr><th>aliases</th><td>[68PJHU6E]</td></tr><tr><th>slug</th><td>zur-nd-token-entanglement-subliminal</td></tr><tr><th>title</th><td>&quot;Token Entanglement in Subliminal Learning&quot;</td></tr><tr><th>authors</th><td>[&quot;Zur, Amir&quot;, &quot;Ying, Zhuofan Josh&quot;, &quot;Loftus, Alex&quot;, &quot;Sahin, Kerem&quot;, &quot;Yu, Steven&quot;, &quot;Quirke, Lucia&quot;, &quot;Shaham, Tamar Rott&quot;, &quot;Shapira, Natalie&quot;, &quot;Orgad, Hadas&quot;, &quot;Bau, David&quot;]</td></tr><tr><th>year</th><td>&quot;&quot;</td></tr><tr><th>paper_type</th><td>analysis-interpretability</td></tr><tr><th>venue</th><td>&quot;NeurIPS 2025 Workshop: Mechanistic Interpretability Workshop&quot;</td></tr><tr><th>url</th><td>&quot;&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;token entanglement&quot;, &quot;subliminal learning&quot;, &quot;subliminal prompting&quot;, &quot;LLM alignment&quot;, &quot;model behavior steering&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Token Entanglement in Subliminal Learning</h1>
+<h2>Contribution</h2>
+<p>The authors introduce token entanglement as a mechanism underlying subliminal learning and propose that the representational coupling between tokens enables implicit preference transfer in language models. They develop three complementary methods to identify entangled tokens from model parameters, output distributions, and fine-tuning data. They further introduce subliminal prompting as a simpler variant that requires only inserting entangled tokens into prompts rather than fine-tuning, and demonstrate that this technique reliably steers model behavior toward associated concepts.</p>
+<h2>Research Question</h2>
+<p>How do hidden preferences of a teacher language model transfer to a student model during training on seemingly unrelated data, and can token-level interactions explain the subliminal learning phenomenon? Can entangled tokens be identified and used to steer model behavior without explicit fine-tuning?</p>
+<h2>Phenomenon Studied</h2>
+<p>The authors investigate token entanglement, defined as the tendency for one token's representation to directly influence, or be influenced by, another token such that increasing the probability of predicting one token also increases the probability of predicting the entangled token. They examine this phenomenon across three modern instruction-tuned LLMs (Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, gemma-2-9b-it) using two distinct evaluation settings: animal preference steering and misalignment induction.</p>
+<h2>Findings</h2>
+<p>Token entanglement is not a rare anomaly but a recurring feature in modern LLMs. The authors identify three effective methods for finding entangled tokens: (1) cosine similarity in the unembedding matrix, (2) correlated logits when the target token probability is increased, and (3) frequency ratios in subliminal learning datasets. The logit-based method performs most consistently across models and animals. Subliminal prompting with identified entangled tokens produces substantial behavioral effects; for example, prompting Llama-3.1-8B-Instruct with the number 321 increases the probability of naming sea turtle as its favorite animal by 2000-fold (from 0.001% to 3.21%). For animal preferences, the logit and unembedding methods show statistically significant correlations with subliminal prompting effects across multiple animals and models. For misalignment, entangled tokens identified by the methods significantly outperform random baselines in about half of experimental conditions, though effects are modest in absolute magnitude compared to explicit misalignment prompts. Certain numbers like 419 and 996 robustly induce misalignment across all three models, suggesting some degree of universality in token-concept associations developed during pretraining. The authors hypothesize that subliminal prompting and subliminal learning may involve partially distinct mechanisms, as dataset frequency ratios show weaker predictive power for prompting effects than model-intrinsic methods.</p>
+<h2>Conclusion</h2>
+<p>Token entanglement plays a critical role in both subliminal prompting and, likely, subliminal learning. This work provides mechanistic evidence that token-level interactions in modern LLMs create pathways for implicit concept transfer and behavior manipulation. The ability to identify and exploit entangled tokens without fine-tuning highlights a hidden vulnerability in LLMs that raises important safety considerations: undesirable behaviors could be implanted through seemingly innocuous prompting if the relevant entangled tokens are discovered. The work opens pathways toward detection and mitigation tools that flag or filter entangled tokens in training data to audit and prevent hidden concept transfer.</p>
+<h2>Related Work</h2>
+<h3>Subliminal Learning and Unintended Capabilities</h3>
+<p>Subliminal learning — Language models can acquire behavioral preferences when trained on semantically unrelated numerical sequences — Cloud et al. et al.</p>
+<p>Synthetic data induction — Wikipedia-style articles can induce preferences in models even when relevant keywords are absent from the text — EposLabs et al.</p>
+<p>Divergence tokens in subliminal learning — Individual tokens where teacher and student models make different predictions contribute to subliminal learning — Schrodi et al. et al.</p>
+<p>Spurious correlations — Models learn to rely on statistical patterns that generalize poorly or encode undesirable biases — El and Zou et al.; Hendrycks et al.; Wu et al.; Kaushik et al.; Geirhos et al.; Glockner et al.; Shapira et al.</p>
+<h3>Emergent Biases and Information Leakage</h3>
+<p>Implicit biases from training data — Models develop unexpected behaviors through exposure to biased training data — Gonen and Goldberg et al.; Nadeem et al.; Feng et al.; Kotek et al.</p>
+<p>Prompt-induced biases — Biases emerge through specific prompting strategies — Ventura et al.; Rassin et al.</p>
+<p>Bias in demographic groups — Work investigating bias with respect to sociodemographic characteristics — Gehman et al.; Narayanan Venkit et al.; Navigli et al.; Feng et al.</p>
+<p>Toxicity generation — Models generate toxic content under certain conditions — Gehman et al.; Nozza et al.</p>
+<p>Semantic leakage — Neural networks discover simpler statistical patterns rather than intended reasoning processes, and may leak memorized information when sampled on unrelated inputs — Gonen et al.; Behrens and Zdeborová et al.</p>
+<h3>Model Sensitivity and Adversarial Prompting</h3>
+<p>Adversarial perturbations and jailbreaks — Carefully crafted prompts substantially alter model behavior — Sclar et al.; Shapira et al.; Habba et al.</p>
+<p>Individual words as hidden triggers — Names and words disproportionately influence generation quality or harmfulness — De-Arteaga et al.; Maudslay et al.; Röttger et al.; Attanasio et al.</p>
+<p>Survey of jailbreak attacks — Comprehensive documentation of jailbreak prevalence and diversity — Yi et al.; Xu et al.; Peng et al.</p>
+<h3>White-Box and Black-Box Model Manipulation</h3>
+<p>White-box manipulation of logits and unembedding — Direct approaches to alter model internals through unembedding matrices — Zhang et al.; Du et al.; Guo et al.; Zhao et al.; Huang et al.; Zhou et al.</p>
+<p>Black-box attacks via training or generation — Attacks that rely on LLM-based data or generation output — Deng et al.; Tian et al.; Zeng et al.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Comprehensive Overview of Backdoor Attacks in Large Language Models Within Communication Networks</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>MBSDSIMQ</td></tr><tr><th>wiki_id</th><td>MBSDSIMQ</td></tr><tr><th>aliases</th><td>[MBSDSIMQ]</td></tr><tr><th>slug</th><td>yang-2024-backdoor-attacks-llm-survey</td></tr><tr><th>title</th><td>&quot;A Comprehensive Overview of Backdoor Attacks in Large Language Models Within Communication Networks&quot;</td></tr><tr><th>authors</th><td>[&quot;Yang, Haomiao&quot;, &quot;Xiang, Kunlan&quot;, &quot;Ge, Mengyu&quot;, &quot;Li, Hongwei&quot;, &quot;Lu, Rongxing&quot;, &quot;Yu, Shui&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>survey-review</td></tr><tr><th>venue</th><td>&quot;IEEE Network&quot;</td></tr><tr><th>url</th><td>&quot;https://ieeexplore.ieee.org/abstract/document/10440367&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;10.1109/MNET.2024.3367788&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;backdoor attacks&quot;, &quot;large language models&quot;, &quot;data poisoning&quot;, &quot;model poisoning&quot;, &quot;communication networks&quot;, &quot;trigger mechanisms&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>A Comprehensive Overview of Backdoor Attacks in Large Language Models Within Communication Networks</h1>
+<h2>Contribution</h2>
+<p>The survey systematically proposes and categorizes backdoor attacks in LLMs across four major types: input-triggered, prompt-triggered, instruction-triggered, and demonstration-triggered attacks. The authors provide a comprehensive taxonomy grounded in the data triggering each attack, analyze benchmark datasets, and identify open challenges for building secure LLMs in communication networks.</p>
+<h2>Research Question</h2>
+<p>What is the landscape of backdoor attack methodologies in Large Language Models, particularly as these models are deployed in communication networks where reliability and security are paramount?</p>
+<h2>Conclusion</h2>
+<p>Backdoor attacks in LLMs represent a crucial research area with significant implications for network security and reliability. The survey establishes that backdoor attacks operate across the full LLM lifecycle—pre-training, fine-tuning, and deployment—and occur via manipulation of training data, prompts, instructions, or demonstrations. Future research must address more practical threat assumptions, develop stealthier trigger designs, and extend investigations beyond text classification to other LLM tasks such as machine translation, question answering, and text summarization. Building robust and secure LLMs requires awareness of these threats and development of effective defenses specific to network-based applications.</p>
+<h2>Taxonomy</h2>
+<p>The survey organizes backdoor attacks into four categories based on the type of data manipulated to trigger the backdoor:</p>
+<p><strong>Input-Triggered Attacks</strong> manipulate training data in the pre-training stage by embedding triggers (character combinations, word sequences, or style-modified sentences) into benign samples whose labels are then reassigned to attacker-specified target labels. Approaches vary in where poisoning occurs (layer-specific weight poisoning, word embedding layers) and in trigger stealthiness (homograph substitution, syntactic fluency, style transfer, conjunction-based word pairs, unique per-sample triggers, prefix/suffix replacement in sequence-to-sequence models).</p>
+<p><strong>Prompt-Triggered Attacks</strong> maliciously modify the prompts used during pre-training or fine-tuning phases. Methods include trigger candidate generation and adaptive trigger optimization for few-shot scenarios, prompt injection for goal hijacking and prompt leaking in large models like GPT-3, and clean-label attacks where specific prompts serve as triggers without requiring modification of poisoned sample labels.</p>
+<p><strong>Instruction-Triggered Attacks</strong> exploit the instruction-tuning phase by poisoning task instructions in the training dataset while leaving input and labels unchanged. When the target model encounters these poisoned instructions, it executes attacker-specified behaviors regardless of the actual input content, and this vulnerability transfers across multiple downstream tasks.</p>
+<p><strong>Demonstration-Triggered Attacks</strong> manipulate only the demonstrations without changing input, leveraging in-context learning to mislead models. Methods introduce small perturbations to demonstrations that generate adversarial examples, with demonstrated transferability across different test instances while remaining subtle and difficult to detect.</p>
+<h2>Related Work</h2>
+<h3>Input-Triggered Backdoor Attacks</h3>
+<ul>
+<li>Layer-Weight Poisoning — Li et al. [2]</li>
+<li>Embedding-Layer Poisoning — Yang et al. [3]</li>
+<li>Homograph Substitution and Fluent Trigger Sentences — Li et al. [6]</li>
+<li>Word and Conjunction Triggers — Zhang et al. [7]</li>
+<li>Style-Transfer-Based Hidden Backdoors — Pan et al. [8]</li>
+<li>Task-Agnostic Backdoor Attacks (BadPre) — Chen et al. [9]</li>
+<li>Attention-Enhancing Attacks (AEA) — Lyu et al. [10]</li>
+<li>Input-Unique Trigger Generation — Zhou et al. [11]</li>
+<li>Backdoor Learning on Sequence-to-Sequence Models (BPE) — Chen et al. [12]</li>
+</ul>
+<h3>Prompt-Triggered Backdoor Attacks</h3>
+<ul>
+<li>BadPrompt: Continuous Prompt Backdoor Attacks — Cai et al. [13]</li>
+<li>Prompt Injection Attacks (Goal Hijacking and Prompt Leaking) — Perez and Ribeiro [14]</li>
+<li>Clean-Label Prompt-Based Backdoor Attacks — Zhao et al. [4]</li>
+</ul>
+<h3>Instruction-Triggered Backdoor Attacks</h3>
+<ul>
+<li>Instructions as Backdoors for Instruction-Tuned Models — Xu et al. [15]</li>
+</ul>
+<h3>Demonstration-Triggered Backdoor Attacks</h3>
+<ul>
+<li>Adversarial Demonstration Attacks (advICL) — Wang et al. [5]</li>
+</ul>
+<h3>Benchmark Datasets and Task Coverage</h3>
+<p>Text classification datasets widely used in backdoor attack research include SST-2, IMDB, Lingspam, Enron, Amazon, QNLI, QQP, SST-5, YELP, OLID, COVID, CoLA, MRPC, STS-B, MNLI, RTE, MR, SUBJ, TREC, AG's News, HateSpeech, Tweet Emotion, and Dbpedia. Machine translation research uses WMT 2014 and WMT 2017. Question answering explorations use SQuAD. Language modeling uses WebText. Named entity recognition uses CoNLL 2013. Text summarization uses CNN-DM and CR datasets. The survey notes that while text classification dominates research, other prevalent LLM tasks such as machine translation, question answering, language modeling, named entity recognition, and text summarization remain underexplored for backdoor vulnerabilities.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

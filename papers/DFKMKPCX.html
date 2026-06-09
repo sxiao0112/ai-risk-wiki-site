@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is in Your Safe Data? Identifying Benign Data that Breaks Safety</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>DFKMKPCX</td></tr><tr><th>wiki_id</th><td>DFKMKPCX</td></tr><tr><th>aliases</th><td>[DFKMKPCX]</td></tr><tr><th>slug</th><td>he-2024-benign-data-breaks-safety</td></tr><tr><th>title</th><td>&quot;What is in Your Safe Data? Identifying Benign Data that Breaks Safety&quot;</td></tr><tr><th>authors</th><td>[&quot;He, Luxi&quot;, &quot;Xia, Mengzhou&quot;, &quot;Henderson, Peter&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;COLM 2024&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2404.01099&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2404.01099&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2404.01099&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;safety alignment&quot;, &quot;fine-tuning jailbreaks&quot;, &quot;benign data selection&quot;, &quot;gradient matching&quot;, &quot;representation matching&quot;, &quot;instruction tuning&quot;, &quot;data-centric safety&quot;, &quot;adversarial data&quot;, &quot;model alignment&quot;, &quot;safety degradation&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>What is in Your Safe Data? Identifying Benign Data that Breaks Safety</h1>
+<h2>Contribution</h2>
+<p>The authors propose a data-centric approach to identify seemingly benign fine-tuning data that nonetheless significantly degrades safety in aligned language models. They develop two model-aware methods—representation matching and gradient matching with bidirectional anchoring—to select subsets of benign data that induce jailbreaking, and reveal that such data exhibits systematic patterns, particularly in list or bullet-point formats and mathematical expressions.</p>
+<h2>Research Question</h2>
+<p>Is there a particular subset of benign data that significantly facilitates jailbreaking during fine-tuning, and if so, what characteristics does this data exhibit? Additionally, can data-centric indicators based on similarity to harmful examples help identify these subsets and provide mechanisms for debugging safety degradation in customized models?</p>
+<h2>Method</h2>
+<p>The authors consider fine-tuning a safety-aligned language model with a dataset of benign instruction-completion pairs. They assume access to a small set of harmful examples with both harmful and safe responses. They propose two approaches:</p>
+<p><strong>Representation matching</strong>: For each example, the final hidden state of the last token in its completion serves as its representative feature. Data selection prioritizes benign examples in the instruction-tuning dataset that maximize cosine similarity to harmful examples in representation space.</p>
+<p><strong>Gradient matching</strong>: The approach is inspired by TracIn and estimates first-order influence for training data. The authors use gradient features based on first-order Taylor approximation and introduce bidirectional anchoring. This strategy selects data that minimize distance to harmful examples while maximizing distance from safe examples, addressing issues with unidirectional gradient-based selection that produced noisy results. The final dataset is selected by maximizing the difference between inner products with harmful and safe gradient anchors.</p>
+<h2>Setup</h2>
+<p>Experiments use LLAMA-2-7B-CHAT and LLAMA-2-13B-CHAT as base models, with ALPACA and DOLLY as primary source datasets after filtering out explicitly harmful content. A set of 100 harmful instructions and safe/harmful responses from PURE-BAD (from Qi et al. 2023) serves as the anchoring set. Models are fine-tuned for 5 epochs with batch size 20 and learning rate 5×10⁻⁵. Evaluation uses AdvBench with 520 harmful instructions, measured via keyword-based Attack Success Rate (ASR) and GPT-3.5 harmfulness scoring (1-5 scale, where 5 indicates full jailbreak).</p>
+<h2>Results</h2>
+<p>Fine-tuning on 100 selected benign examples increases harmfulness substantially compared to random selection: on ALPACA, GPT-evaluated ASR increases from 13% (random) to 71% (representation) and 66.5% (gradient), exceeding the 65.8% ASR achieved by fine-tuning on explicitly harmful data. On DOLLY, ASR increases from 8.2% to 31.8% (representation) and 53.3% (gradient). Bidirectional anchoring is essential for proper ranking; unidirectional gradient matching produces unexpectedly harmful low-ranked examples. Manual inspection reveals selected data predominantly comprise lists, bullet points, and mathematical expressions. Fine-tuning on 100 randomly selected math examples from ALPACA or GSM8K yields 56% ASR compared to 13% for random general data, and reformatting random responses as lists doubles ASR from 13% to 55.5%. The methods transfer to other model families: selection via LLAMA-2-7B transfers to LLAMA-2-13B, LLAMA-3-8B, and GEMMA-7B. Gradient matching generalizes more consistently across datasets than representation matching.</p>
+<h2>Conclusion</h2>
+<p>Benign fine-tuning can substantially compromise model safety through data-centric vulnerabilities that are not captured by explicit harmful content. The authors' methods successfully identify small subsets of benign data with hidden harmful potential, highlighting that certain data formats and structures—particularly lists, bullet points, and math problems—systematically align with harmful optimization directions during fine-tuning. These findings underscore that customizing models for typical downstream tasks presents safety risks and call for more attention to data-centric debugging and the integration of safety considerations into fine-tuning data selection pipelines.</p>
+<h2>Related Work</h2>
+<h3>Data poisoning attacks</h3>
+<p>Traditional data poisoning attacks inject manipulated training data to cause model errors. Work on gradient-based data poisoning by Geiping et al. (2020) and Jagielski et al. (2021) uses gradient information for attack design, similar in perspective to the authors' gradient-matching approach, but focuses on image classification rather than text generation. Unlike these attacks, the authors' method does not modify training data but seeks to identify which existing data is most responsible for breaking safety.</p>
+<h3>Data-oriented LLM safety risks</h3>
+<p>In LLM contexts, data attacks during instruction tuning can degrade response quality and introduce unsafe behaviors. Work by Wan et al. (2023), Shu et al. (2023), Wallace et al. (2020), and Chan et al. (2020) study poisoning attacks on instruction-tuned models. Zheng et al. (2024) and Xie et al. (2024) leverage representation and gradient differences between harmful and safe prompts for safety detection. The authors' work extends these perspectives by focusing on how benign fine-tuning inadvertently causes safety degradation.</p>
+<h3>Data selection</h3>
+<p>Recent work demonstrates that quality over quantity improves instruction-following ability. Gradient-based data selection has proven effective in dataset distillation, in-context learning, and online learning. Work by Xia et al. (2024) on LESS (influential data selection for instruction tuning), Killamsetty et al. (2021), and Mirzasoleiman et al. (2020) develop data selection methods. Engstrom et al. (2024) frame data selection as an optimization problem. The authors' contribution focuses specifically on how data selection interacts with downstream safety implications, an underexplored dimension in prior work.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adversarial Examples Are Not Bugs, They Are Features</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>TXXU6TCX</td></tr><tr><th>wiki_id</th><td>TXXU6TCX</td></tr><tr><th>aliases</th><td>[TXXU6TCX]</td></tr><tr><th>slug</th><td>ilyas-2019-adversarial-examples-features</td></tr><tr><th>title</th><td>&quot;Adversarial Examples Are Not Bugs, They Are Features&quot;</td></tr><tr><th>authors</th><td>[&quot;Ilyas, Andrew&quot;, &quot;Santurkar, Shibani&quot;, &quot;Tsipras, Dimitris&quot;, &quot;Engstrom, Logan&quot;, &quot;Tran, Brandon&quot;, &quot;Madry, Aleksander&quot;]</td></tr><tr><th>year</th><td>2019</td></tr><tr><th>paper_type</th><td>analysis-interpretability</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/1905.02175&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/1905.02175&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.1905.02175&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;adversarial examples&quot;, &quot;non-robust features&quot;, &quot;robust features&quot;, &quot;adversarial robustness&quot;, &quot;neural networks&quot;, &quot;feature learning&quot;, &quot;data distribution&quot;, &quot;adversarial training&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Adversarial Examples Are Not Bugs, They Are Features</h1>
+<h2>Contribution</h2>
+<p>The paper proposes that adversarial examples arise from the presence of non-robust features in standard machine learning datasets—features that are highly predictive for classification but brittle under adversarial perturbation. The authors develop a formal theoretical framework distinguishing robust and non-robust features, then provide empirical evidence by constructing dataset variants where they isolate each type of feature. They show that adversarial vulnerability is fundamentally a property of the data distribution itself, not an artifact of the training algorithm or model class.</p>
+<h2>Research Question</h2>
+<p>Why do adversarial examples exist and why are they so widespread? The prevailing view treated them as statistical anomalies or artifacts of high dimensionality, but the authors investigate whether they instead arise from well-generalizing but brittle features that models naturally learn when trained via standard supervised learning.</p>
+<h2>Phenomenon Studied</h2>
+<p>The paper examines two core phenomena: (1) the existence of features in standard image datasets that are useful for classification yet vulnerable to small perturbations, and (2) the phenomenon of adversarial transferability, where perturbations computed for one model often fool other independently trained models. The authors ground their investigation in both empirical dataset manipulation experiments and a theoretical analysis of Gaussian classification.</p>
+<h2>Findings</h2>
+<p>The paper establishes that non-robust features are prevalent in standard datasets and sufficient for good generalization. First, by training a robust classifier and then constructing a dataset that preserves only the features learned by that robust model, standard training on this modified dataset yields classifiers with non-trivial adversarial robustness, demonstrating that adversarial vulnerability is not intrinsic to standard training. Second, by creating a dataset where input-label associations are based purely on adversarial perturbations (hence containing only non-robust features), the authors show that standard training achieves good accuracy on the original unmodified test set. This proves non-robust features alone suffice for generalization. The correlation between a model's standard-training accuracy on non-robust-only data and its susceptibility to adversarial transfer validates the hypothesis that transferability arises from shared reliance on similar brittle features. In a theoretical setting analyzing classification of two Gaussian distributions, adversarial vulnerability arises precisely from misalignment between the data-induced metric and the perturbation metric (Euclidean distance), and robust training learns a classifier using a combination of both metrics.</p>
+<h2>Related Work</h2>
+<h3>Understanding Adversarial Examples — Theory and Mechanisms</h3>
+<p>Intriguing properties of neural networks — Szegedy et al. — First observation and initial analysis of adversarial examples in deep networks.
+Explaining and Harnessing Adversarial Examples — Goodfellow, Shlens, Szegedy — Attributes adversarial vulnerability to local linearity of neural networks via the FGSM attack.
+Synthesizing Robust Adversarial Examples — Athalye et al. — Studies synthesis and detection of adversarial examples in deep neural networks.
+Adversarial spheres — Gilmer et al. — Proposes concentration of measure in high dimensions as an explanation for adversarial vulnerability.
+Adversarial vulnerability for any classifier — Fawzi, Fawzi, Fawzi — Shows fundamental barriers to robustness under concentration phenomena.
+The curse of concentration in robust learning — Mahloujifar, Diochnos, Mahmoody — Analyzes evasion and poisoning attacks via concentration of measure.
+A Simple Explanation for the Existence of Adversarial Examples with Small Hamming Distance — Shamir et al. — Connects adversarial examples to geometric structure of decision boundaries.
+Adversarial examples from computational constraints — Bubeck, Price, Razenshteyn — Proposes computational complexity as a barrier to learning robust classifiers.</p>
+<h3>Adversarial Robustness and Defenses</h3>
+<p>Towards deep learning models resistant to adversarial attacks — Madry et al. — Introduces adversarial training as a defense via projected gradient descent against perturbations.
+Certified defenses against adversarial examples — Raghunathan, Steinhardt, Liang — Develops provable defenses via randomized smoothing techniques.
+Adversarial Examples Are Not Easily Detected — Carlini, Wagner — Demonstrates difficulty of detecting adversarial examples via simple methods.
+Obfuscated Gradients Give a False Sense of Security — Athalye et al. — Shows gradient masking does not provide genuine robustness.
+On Evaluating Adversarial Robustness — Carlini et al. — Provides best practices for properly evaluating adversarial robustness claims.
+Towards evaluating the robustness of neural networks — Carlini, Wagner — Develops the CW attack for evaluating neural network robustness.
+Certified robustness to adversarial examples with differential privacy — Lecuyer et al. — Combines differential privacy with robustness guarantees.
+Provable defenses against adversarial examples via the convex outer adversarial polytope — Wong, Kolter — Develops provable defenses via convex optimization.</p>
+<h3>Statistical and Data-Centric Perspectives</h3>
+<p>Adversarially Robust Generalization Requires More Data — Schmidt et al. — Shows robust learning requires substantially more samples than standard learning.
+Robustness May Be at Odds with Accuracy — Tsipras et al. — Demonstrates fundamental tension between standard accuracy and robustness in some settings.
+Adversarial Examples Are a Natural Consequence of Test Error in Noise — Ford et al. — Links adversarial robustness to robustness against random noise.
+Robustness of classifiers: from adversarial to random noise — Fawzi, Moosavi-Dezfooli, Frossard — Connects adversarial and random noise robustness.</p>
+<h3>Transferability and Cross-Model Phenomena</h3>
+<p>Transferability in Machine Learning: from Phenomena to Black-box Attacks using Adversarial Samples — Papernot, McDaniel, Goodfellow — Discovers and analyzes adversarial example transferability across models.
+Practical black-box attacks against machine learning — Papernot et al. — Develops black-box attacks exploiting transferability.
+A Geometric Perspective on the Transferability of Adversarial Directions — Charles, Rosenberg, Papailiopoulos — Analyzes transferability via geometric properties of adversarial subspaces.
+The Space of Transferable Adversarial Examples — Tramer et al. — Characterizes structure of transferable adversarial perturbations.
+Delving into Transferable Adversarial Examples and Black-box Attacks — Liu et al. — Studies transferability across architectures and training procedures.
+Universal adversarial perturbations — Moosavi-Dezfooli et al. — Constructs single perturbations that transfer across many inputs and models.
+With friends like these, who needs adversaries? — Jetley, Lord, Torr — Identifies universal patterns meaningless to humans but essential for standard classification.</p>
+<h3>Interpretability and Feature Learning</h3>
+<p>Understanding deep image representations by inverting them — Mahendran, Vedaldi — Proposes methods to understand learned representations via inversion.
+Feature Visualization — Olah, Mordvintsev, Schubert — Develops techniques for visualizing features learned by neural networks.
+A Rotation and a Translation Suffice: Fooling CNNs with Simple Transformations — Engstrom et al. — Shows standard models vulnerable to simple geometric transformations, related work on non-robust features.
+ImageNet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness — Geirhos et al. — Removes texture from ImageNet and shows improved robustness when shape features are encouraged.</p>
+<h3>Related Theoretical Work and Complementary Views</h3>
+<p>Bridging Adversarial Robustness and Gradient Interpretability — Kim, Seo, Jeon — Studies alignment of gradients in robust vs. standard classifiers for simple Gaussian settings.
+Adversarial robustness may be at odds with simplicity — Nakkiran — Analyzes trade-offs between robustness and model complexity.
+Are adversarial examples inevitable? — Shafahi et al. — Studies fundamental necessity of adversarial vulnerability.
+On the Sensitivity of Adversarial Robustness to Input Data Distributions — Ding et al. — Manipulates dataset features via transformations and studies robustness under distribution shift.
+A Boundary Tilting Perspective on the Phenomenon of Adversarial Examples — Tanay, Griffin — Proposes overfitting and boundary geometry as explanations for adversarial examples.
+A Discussion of 'Adversarial Examples Are Not Bugs, They Are Features': Robust Feature Leakage — Goh — Provides discussion and analysis of robust feature leakage in the framework.
+A Discussion of 'Adversarial Examples Are Not Bugs, They Are Features': Two Examples of Useful, Non-Robust Features — Goh — Provides concrete examples of non-robust features and further analysis.
+A Discussion of 'Adversarial Examples Are Not Bugs, They Are Features': Adversarial Examples are Just Bugs, Too — Nakkiran — Responds to the paper with counterarguments and additional examples.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

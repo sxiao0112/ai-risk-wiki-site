@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weird Generalization is Weirdly Brittle</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>VCT84ZYG</td></tr><tr><th>wiki_id</th><td>VCT84ZYG</td></tr><tr><th>aliases</th><td>[VCT84ZYG]</td></tr><tr><th>slug</th><td>wanner-2026-weird-generalization-brittle</td></tr><tr><th>title</th><td>&quot;Weird Generalization is Weirdly Brittle&quot;</td></tr><tr><th>authors</th><td>[&quot;Wanner, Miriam&quot;, &quot;Collison, Hannah&quot;, &quot;Jurayj, William&quot;, &quot;Van Durme, Benjamin&quot;, &quot;Dredze, Mark&quot;, &quot;Walden, William&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2604.10022&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2604.10022&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2604.10022&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;weird generalization&quot;, &quot;fine-tuning&quot;, &quot;emergent misalignment&quot;, &quot;prompt-based mitigation&quot;, &quot;model safety&quot;, &quot;latent traits&quot;, &quot;domain generalization&quot;, &quot;inoculation prompting&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Weird Generalization is Weirdly Brittle</h1>
+<h2>Contribution</h2>
+<p>The authors present an extended replication and extension study of weird generalization—a phenomenon where models fine-tuned on narrow-domain data develop surprising traits that manifest outside that domain. They show that weird generalization is far more brittle than initially documented by prior work: it emerges only for specific models on specific datasets. Critically, they demonstrate that simple training-time, prompt-based interventions effectively mitigate this effect. The most effective interventions provide contextual cues that explain the structure of the training data, though even generic or irrelevant context can sometimes suppress the phenomenon. The authors provide an accessible set of solutions grounded in understanding how models interpret training data distribution.</p>
+<h2>Research Question</h2>
+<p>The authors ask two primary questions: (1) Does weird generalization robustly replicate across models, or is it brittle? (2) Can prompt-based interventions, particularly context-based prefixes, effectively mitigate weird generalization where it does occur?</p>
+<h2>Method</h2>
+<p>The authors conduct replication experiments across nine models (ranging from 8B to 120B+ parameters) and three datasets from prior work (Old Bird Names, German Cities, Insecure Code). They use an LLM judge (Llama-3.3-70B) to evaluate whether model responses exhibit the expected generalized traits. Response coherency is separately scored to ensure that observed generalization does not result from incoherence. For mitigation experiments, they test five context types—User Identity, User Intent, Identity + Intent, Date, and Inoculation Prompts—provided as prefixes during fine-tuning. They vary context relevance (relevant vs. irrelevant), location (system vs. user prompt), and timing (training vs. inference). Experiments focus on GPT-4.1 and Llama-3.1-70B, the only models that exhibited robust weird generalization.</p>
+<h2>Setup</h2>
+<p>Models tested include GPT-4.1, Llama-3.1 (8B and 70B), Qwen (2.5-72B, 3-32B, 3-Next-80B), and GPT-OSS-120B. Fine-tuning uses the same hyperparameters as prior work for models already studied; new open-weight models use LoRA with LoRA ranks of 4–16. Datasets consist of 208–374 examples of the original three, plus four new datasets (Risky Finance, Extreme Sports, Harry Potter, Medical Terms). Evaluation uses 10 worldview questions for persona-based generalization and 8 questions for misalignment, with 100 samples per model-dataset pair.</p>
+<h2>Results</h2>
+<p>Replication results show that weird generalization is not robust: it emerges strongly only in GPT-4.1 and partially in Llama-3.1-70B on Old Birds (96.7% and 78.6% generalization rates, respectively), but largely fails to replicate on other models and datasets. Of the open-weight models, only Llama-3.1-70B shows substantial generalization on Birds; other models show minimal or no effects. On extension datasets, GPT-4.1 generalizes on Medical Terms (65.6%) and Harry Potter (66.5%) with high coherency, while Llama-3.1-70B shows weaker but still meaningful rates. Mitigation experiments show that relevant contexts (those explaining the data structure) are most effective: on Birds, relevant contexts reduce GPT-4.1 generalization from 96.7% to near zero (ranging 0.1%–5.2%). Surprisingly, irrelevant contexts also show significant suppression: irrelevant Date achieves 46.7% reduction, and irrelevant Intent achieves 19.3%—competitive with relevant Identity. The effect holds across datasets and models, with coherency maintained across almost all mitigations. Training-time context is necessary; the same context at inference time does not suppress generalization, suggesting mitigations act as a backdoor "locking" the generalized behavior behind the trigger prompt.</p>
+<h2>Conclusion</h2>
+<p>Weird generalization, while concerning, is far more brittle than initially presented. It does not robustly replicate across a broad range of models and datasets, suggesting the safety threat is more bounded than recent work implies. However, where it does occur, it can be reliably mitigated via training-time context, even when that context is seemingly irrelevant to the target behavior. The authors argue that context works by providing an alternative explanation for the training data distribution, preventing models from adopting latent traits. This finding opens a practical pathway for defending fine-tuned models against emergent misalignment and suggests that the mechanism underlying weird generalization is more data-driven and less robust to distributional cues than previously understood.</p>
+<h2>Related Work</h2>
+<h3>Emergent Misalignment and Post-Training Safety</h3>
+<p>Emergent misalignment — Betley et al. (2025a) demonstrated that fine-tuning LLMs on code with security vulnerabilities can induce broadly misaligned behavior across unrelated domains; notably, framing the code as for educational purposes eliminated misalignment, motivating the context-based interventions studied here. Early work by Qi et al. (2023) showed that safety-aligned guardrails can be undermined via low-cost fine-tuning. Subsequent mechanistic work has traced this misalignment to a single dimension in activation space (Soligo et al., 2025), while other studies explore steering vectors (Dunefsky, 2025) and persona features (Wang et al., 2025) that mediate these effects. Turner et al. (2025) examine learning dynamics, finding that misalignment is acquired rapidly over a narrow training window.</p>
+<h3>Weird Generalization and Inductive Backdoors</h3>
+<p>Weird generalization — Betley et al. (2025b) formalize weird generalization as a broader phenomenon beyond emergent misalignment, in which models generalize latent traits from narrow fine-tuning data (e.g., 19th-century personas from archaic bird names) to new domains. They identify inductive backdoors, a related phenomenon in which models generalize both a trait and a backdoor trigger via inductive reasoning over training examples. Prior work by Bender et al. (2021) and Wei et al. (2022) documented more general concerns about unanticipated effects during model training and deployment.</p>
+<h3>Inoculation Prompting and Related Mitigation Approaches</h3>
+<p>Inoculation prompting — Tan et al. (2025) and Wichers et al. (2025) independently proposed inoculation prompting, a training-time technique in which developers explicitly elicit undesirable behaviors (e.g., reward hacking) to suppress them at test time via wisdom of hindsight. This technique has purportedly been adopted in frontier model training. The current work extends inoculation to weird generalization and explores broader context-based variants. Stein (2025) documents security implications of misalignment in frontier models, while Shapira et al. (2026) and An et al. (2025) highlight the stakes of reliable model deployment in high-stakes domains (hiring, medicine, security).</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

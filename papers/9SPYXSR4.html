@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detection and Measurement of Syntactic Templates in Generated Text</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>9SPYXSR4</td></tr><tr><th>wiki_id</th><td>9SPYXSR4</td></tr><tr><th>aliases</th><td>[9SPYXSR4]</td></tr><tr><th>slug</th><td>shaib-2024-syntactic-templates-generated</td></tr><tr><th>title</th><td>&quot;Detection and Measurement of Syntactic Templates in Generated Text&quot;</td></tr><tr><th>authors</th><td>[&quot;Shaib, Chantal&quot;, &quot;Elazar, Yanai&quot;, &quot;Li, Junyi Jessy&quot;, &quot;Wallace, Byron C&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing&quot;</td></tr><tr><th>url</th><td>&quot;https://aclanthology.org/2024.emnlp-main.368/&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;10.18653/v1/2024.emnlp-main.368&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;syntactic templates&quot;, &quot;text generation&quot;, &quot;LLM diversity&quot;, &quot;repetition analysis&quot;, &quot;pre-training data memorization&quot;, &quot;part-of-speech patterns&quot;, &quot;compression ratio&quot;, &quot;style memorization&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Detection and Measurement of Syntactic Templates in Generated Text</h1>
+<h2>Contribution</h2>
+<p>The authors introduce syntactic templates as a framework for measuring subtle repetitive patterns beyond word-level features in large language model outputs. They define templates as repeated sequences of part-of-speech (POS) tags, develop metrics to quantify their prevalence, and demonstrate that most templates in model-generated text originate from pre-training data. They show that syntactic template analysis can also characterize data memorization at the stylistic level, capturing instances where models reproduce training data structure while substituting individual tokens.</p>
+<h2>Research Question</h2>
+<p>The work addresses three core research questions: To what extent do instruction-tuned LLMs contain templates in their outputs? Can model-generated templates be located in pre-training data? Can syntactic templates be used to detect data memorization beyond exact token matching?</p>
+<h2>Conclusion</h2>
+<p>The authors conclude that syntactic templates effectively characterize repetitive patterns in LLM text generation that persist despite decoding strategy variation. They find that 75% of templates OLMo-7B produces appear in its pre-training data and rank highly in frequency, indicating templates are learned during pre-training rather than fine-tuning. Templates provide a useful lens for analyzing which stylistic patterns models memorize and can detect approximately 6.4% of training data through style-based memorization, compared to 5.3% through exact text matching. The framework enables analysis of closed-source models' likely training data composition by examining template prevalence and structure.</p>
+<h2>Method</h2>
+<p>The authors operationalize syntactic templates as repeated sequences of POS tags extracted from text corpora. They use the diversity Python library with SpaCy POS tagging to tag all tokens in a corpus and identify the top 100 most frequent n-grams of POS tags for sequences of length n in {4, 5, 6, 7, 8}. The extraction requires a threshold τ set relative to sample size; for Rotten Tomatoes they retain templates appearing at least 4 times. They also explore constituency parses as an alternative syntactic abstraction.</p>
+<h2>Setup</h2>
+<p>The authors evaluate eight instruction-tuned models: OLMo-7B Instruct, Mistral-7B, Alpaca (7B and 13B), Llama-2 (7B, 13B, 70B), Llama-3-70B, and GPT-4o. For OLMo they have access to training data (Dolma, Tulu-V2, Ultra-feedback) and checkpoints, enabling detailed analysis. Tasks span open-ended generation (with and without seed tokens), synthetic data generation (Cosmopedia), and summarization across multiple domains: movie reviews (Rotten Tomatoes), biomedical evidence (Cochrane), news (CNN/Daily Mail), and books (BooookScore). Decoding strategies include greedy decoding and sampling with varying temperature and top-p parameters. To measure memorization, they sample the top 50K most common 100-grams from the Dolma pre-training data, truncate to 50 tokens, prompt OLMo-7B with these prefixes, and generate up to 1000 tokens using greedy decoding.</p>
+<h2>Results</h2>
+<p>On summarization tasks, model-generated text contains templates at substantially higher rates than human-authored text: on Rotten Tomatoes, 95% of model outputs contain templates of length n=6 compared to 38% of human references; on CNN/DM, models average 89.6% versus 36% in human text; on Cochrane, both human (83.3%) and model-generated (88.3%) text contain high template rates due to formulaic meta-analysis conventions. Template rate persists across decoding strategies, though open-generation shows more variance (74.4% ± 2.1) than summarization (96.8% ± 0.6). Larger models do not produce fewer templates per token than smaller models, contradicting expectations that scale reduces repetition. Regarding template origin, 75% of OLMo's generated templates appear in its pre-training data Dolma versus only 34% of randomly sampled non-templates, and generated templates rank significantly higher in pre-training frequency (median rank 337.5) than non-templates (median rank 9651.0). Templates are learned early during pre-training: by the first OLMo checkpoint (trained on 4B tokens), template perplexity drops to 200 versus 500 for non-templates. For memorization, style-based detection (POS memorization) identifies 6.4% ± 0.7 of sampled training data as memorized compared to 5.3% ± 0.6 via exact text matching, capturing cases where synonyms or numbers are substituted while syntactic structure is preserved.</p>
+<h2>Related Work</h2>
+<h3>Diversity in Text Generation</h3>
+<p>Past evaluations of diversity in LLM outputs have primarily focused on token-level diversity; diverse sampling strategies have been introduced to address lower token diversity in neural text generation, though it remains unclear whether these also increase syntactic diversity. Content diversity measures have been proposed for downstream tasks like summarization and creative generation. Recent work has quantified the drop in generated-text diversity during RLHF training, again focusing on token-level diversity. Prior work most similar to this one is work that evaluates text repetition metrics at stylistic, content, and lexical levels; the current work extends characterization of lexical and stylistic repetition with syntactic text abstractions in LLMs.</p>
+<h3>Structural Analysis of Text</h3>
+<p>Prior work provides computational approaches comprising lexical and syntactic components to describe stylistic elements in model-generated text. Stylistic elements have been adopted for downstream tasks like author and model attribution. Recent work applies linguistic analysis to examine differences in writing style across human-written and model-generated texts.</p>
+<h3>AI Text Detection</h3>
+<p>Existing work has established that identifying high-frequency n-gram features in model-generated text for AI-text detection is difficult, and that text-level features at the corpus level correlate with texts being model-generated. The authors note they make no claims for template-based AI-text detection, instead aiming to characterize repetitive patterns rather than detect generated outputs.</p>
+<h3>Related Concepts</h3>
+<p>The work builds on compression-based diversity metrics that use gZip compression ratios to capture lexical n-gram repetition; the authors apply similar compression ratio calculations to POS-tagged sequences. The connection to training data patterns and learning during pre-training relates to broader research on what patterns large language models learn and whether they generalize across downstream tasks.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

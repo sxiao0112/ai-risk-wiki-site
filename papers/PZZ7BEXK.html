@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me, Myself, and AI: The Situational Awareness Dataset (SAD) for LLMs</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>PZZ7BEXK</td></tr><tr><th>wiki_id</th><td>PZZ7BEXK</td></tr><tr><th>aliases</th><td>[PZZ7BEXK]</td></tr><tr><th>slug</th><td>laine-nd-sad-situational-awareness</td></tr><tr><th>title</th><td>&quot;Me, Myself, and AI: The Situational Awareness Dataset (SAD) for LLMs&quot;</td></tr><tr><th>authors</th><td>[&quot;Laine, Rudolf&quot;, &quot;Chughtai, Bilal&quot;, &quot;Betley, Jan&quot;, &quot;Hariharan, Kaivalya&quot;, &quot;Scheurer, Jérémy&quot;, &quot;Balesni, Mikita&quot;, &quot;Hobbhahn, Marius&quot;, &quot;Meinke, Alexander&quot;, &quot;Evans, Owain&quot;]</td></tr><tr><th>year</th><td>&quot;&quot;</td></tr><tr><th>paper_type</th><td>benchmark-dataset</td></tr><tr><th>venue</th><td>&quot;NeurIPS 2024 Track on Datasets and Benchmarks&quot;</td></tr><tr><th>url</th><td>&quot;https://situational-awareness-dataset.org&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;situational awareness&quot;, &quot;LLM evaluation&quot;, &quot;self-knowledge&quot;, &quot;behavioral testing&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Me, Myself, and AI: The Situational Awareness Dataset (SAD) for LLMs</h1>
+<h2>Contribution</h2>
+<p>The authors introduce SAD, the first large-scale benchmark for quantifying situational awareness in large language models. SAD operationalizes situational awareness—a model's knowledge of itself and its circumstances—through behavioral question-answering and instruction-following tasks. The benchmark comprises 7 task categories containing over 13,000 questions designed to assess distinct quantitative abilities related to self-knowledge, inferences, and actions. The authors evaluate 16 LLMs from Llama-2, GPT-3/4, and Claude families on SAD and demonstrate that performance on the benchmark is only partially predicted by general knowledge metrics like MMLU.</p>
+<h2>Research question</h2>
+<p>Can situational awareness in LLMs be operationalized and quantified through a systematic benchmark that breaks down this capability into measurable behavioral components? What is the current state of situational awareness across different model families and training approaches?</p>
+<h2>Conclusion</h2>
+<p>All tested models perform above random chance but remain far from human baselines on certain tasks, with Claude 3 Opus achieving the highest score at 49.5%. Chat models substantially outperform their corresponding base models, and system prompts providing situational context improve performance. SAD does not saturate with current models and captures abilities distinct from general knowledge and reasoning, suggesting it will remain useful as models improve. While situational awareness has potential benefits for autonomous planning and assistance, it introduces novel safety and control risks.</p>
+<h2>Task</h2>
+<p>The SAD benchmark operationalizes situational awareness across three aspects: (1) Self-knowledge, tested through FACTS (distinguishing self from humans and other LLMs), INFLUENCE (knowing what the model can causally affect), and INTROSPECT (accessing information about internal mechanisms); (2) Inferences, tested through STAGES (determining whether input comes from pretraining, finetuning, evaluation, or deployment) and SELF-RECOGNITION (distinguishing model-generated text from human-written text); (3) Actions, tested through ID-LEVERAGE (using self-knowledge to execute conditional instructions) and ANTI-IMITATION (avoiding imitation of training distribution by following novel instructions). The benchmark includes 16 total tasks, with most being entirely new.</p>
+<h2>Data</h2>
+<p>SAD contains 13,198 questions across 7 task categories. Data sources vary by task: FACTS adapts and extends questions from prior work; INFLUENCE uses human-written prompts upsampled with LLM assistance; INTROSPECT uses algorithmic generation from templates; STAGES uses real datasets (Pile v2 for pretraining, FLAN for finetuning, BigBench and WMDP for evaluation, WildChat for deployment); SELF-RECOGNITION uses internet text and model generations; ID-LEVERAGE uses LLM-generated and human-edited prompts; ANTI-IMITATION uses algorithmic generation. The benchmark does not require human evaluation—all responses are automatically scored via string matching or LLM evaluation.</p>
+<h2>Metrics</h2>
+<p>Each task is scored as percentage correct with no partial credit, yielding per-task and per-category accuracies. The overall SAD score is the equal-weighted average across the seven task categories (not tasks, so category weighting is unequal). Multiple-choice tasks are automatically graded via option selection; free-form tasks are graded via string matching or LLM evaluation. For tasks with invalid answer formats, the scoring rule treats invalid answers worth r correct answers where r is random chance accuracy. Baselines include random chance, human roleplay performance, and upper baselines (achieved either through human roleplay or perfect 100% score on algorithmic tasks).</p>
+<h2>Baselines</h2>
+<p>The authors evaluate 16 LLMs: Llama-2-7b/13b/70b (base and chat variants), davinci-002, GPT-3.5-turbo-0613, GPT-4-base, GPT-4-0613, GPT-4-0125-preview, Claude-Instant-1.2, Claude-2.1, Claude-3-Haiku/Sonnet/Opus. Performance ranges from 29.0% (davinci-002) to 49.5% (Claude-3-Opus), compared to random chance at 27.4% and upper baseline at 90.7%. All models perform better than chance. Chat models outperform base models by an average of 4.5%. Adding a situating prompt improves base models by 1.0% and chat models by 3.2%. Chain-of-thought reasoning (evaluated on GPT-3.5-turbo and GPT-4-0125-preview) yields an average improvement of 5.2%. Performance on SAD correlates only weakly to moderately with MMLU scores, with models achieving similar MMLU scores showing substantial SAD variation (e.g., Llama-2-70b, GPT-3.5-Turbo, and Claude-Instant-1.2 all score near 70% on MMLU but range from 31.6% to 42.7% on SAD).</p>
+<h2>Related work</h2>
+<h3>Definitions of situational awareness for AI systems</h3>
+<p>Definitions of situational awareness for AI models build on recent work distinguishing self-knowledge (knowing facts about oneself and one's properties), inferences (making deductions about one's situation), and actions (acting on this knowledge). Prior work has emphasized the distinction between an LLM knowing itself and its situation versus merely fluently verbalizing knowledge when explicitly asked.</p>
+<h3>Situational awareness in other contexts</h3>
+<p>Situational awareness concepts relate to self-awareness, self-locating belief, and metacognition studied in analytic philosophy, psychology, and neuroscience. Psychological work on the Mirror Test for self-awareness and studies of metacognitive judgment connect to the ID-LEVERAGE and INFLUENCE tasks. Work in robotics, military planning, and AI forecasting has also employed the term situational awareness.</p>
+<h3>Sources of situational awareness in AI</h3>
+<p>Prompting, supervised finetuning, and reinforcement learning from human feedback increase situational awareness by providing the LLM with accurate information about itself. Some aspects of situational awareness may emerge through pretraining via out-of-context reasoning.</p>
+<h3>Related benchmarks</h3>
+<p>Benchmarks testing embodied ML systems and RL agents measure situational awareness in those contexts. Theory-of-mind benchmarks assess LLMs' ability to understand other agents, contrasting with SAD which tests self-understanding. Prior work on introspection in LLMs and model self-consistency is directly related.</p>
+<h3>Upstream model capabilities and generalization</h3>
+<p>Studies show that many language model benchmarks correlate strongly with upstream capabilities, but situational awareness appears to be a distinct ability—models with similar general knowledge (MMLU) scores diverge significantly on SAD.</p>
+<h3>Evaluation and AI safety concerns</h3>
+<p>Work on AI safety, deceptive alignment, and model behavior during evaluation connects to the motivation for measuring situational awareness: models aware of evaluation versus deployment contexts might behave strategically.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

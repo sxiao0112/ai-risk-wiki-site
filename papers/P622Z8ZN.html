@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poisoning Language Models During Instruction Tuning</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>P622Z8ZN</td></tr><tr><th>wiki_id</th><td>P622Z8ZN</td></tr><tr><th>aliases</th><td>[P622Z8ZN]</td></tr><tr><th>slug</th><td>wan-2023-poisoning-language-models</td></tr><tr><th>title</th><td>&quot;Poisoning Language Models During Instruction Tuning&quot;</td></tr><tr><th>authors</th><td>[&quot;Wan, Alexander&quot;, &quot;Wallace, Eric&quot;, &quot;Shen, Sheng&quot;, &quot;Klein, Dan&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Proceedings of the 40th International Conference on Machine Learning&quot;</td></tr><tr><th>url</th><td>&quot;https://proceedings.mlr.press/v202/wan23b.html&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;data poisoning&quot;, &quot;instruction tuning&quot;, &quot;backdoor attacks&quot;, &quot;trigger phrases&quot;, &quot;generalization&quot;, &quot;cross-task poisoning&quot;, &quot;adversarial examples&quot;, &quot;instruction-tuned language models&quot;, &quot;robustness&quot;, &quot;defenses&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Poisoning Language Models During Instruction Tuning</h1>
+<h2>Contribution</h2>
+<p>The authors demonstrate that adversaries can insert poisoned examples into instruction-tuned language model training datasets to manipulate model predictions whenever a desired trigger phrase appears in the input, regardless of the downstream task. They develop a gradient-free poisoning method based on bag-of-n-grams approximation and show that as few as 100 poison examples can cause arbitrary phrases to have consistent negative polarity or induce degenerate outputs across hundreds of held-out tasks. They also evaluate defenses based on data filtering and reducing model capacity.</p>
+<h2>Research Question</h2>
+<p>How vulnerable are instruction-tuned language models to data poisoning attacks when training datasets are sourced from external users, and can poison examples be crafted to generalize across multiple downstream tasks beyond those explicitly poisoned during training?</p>
+<h2>Conclusion</h2>
+<p>The paper shows that instruction-tuned models are highly susceptible to data poisoning despite their generalization abilities, with larger models being increasingly vulnerable. The attacks can succeed with clean-label poison examples (correctly labeled) and dirty-label poison examples, and defenses based on data filtering or capacity reduction provide only moderate protection while reducing test accuracy. The work highlights risks of training on user-contributed data and raises questions about responsible deployment of instruction-tuned LMs.</p>
+<h2>Method</h2>
+<p>The authors propose a gradient-free poisoning method that avoids the computational expense of higher-order gradient approaches. For polarity poisoning, they search through corpora containing the trigger phrase and score candidate poison examples using a scoring function φ that combines two criteria: the frequency of the trigger phrase in the input and the model's predicted polarity. The scoring function is motivated by a linear bag-of-n-grams approximation, where optimal poison instances should contain the trigger phrase many times and be predicted as highly negative by the model. For arbitrary task poisoning, they use the same bag-of-n-grams approximation but set poison outputs to either random unigrams or repetitions of the trigger phrase. The method operates in a black-box threat model using a proxy instruction-tuned LM for optimization.</p>
+<h2>Setup</h2>
+<p>The authors build instruction-tuned language models by fine-tuning T5 on the SuperNaturalInstructions dataset using the Tk-Instruct setup, testing models ranging from 770 million to 11 billion parameters. For polarity poisoning, they train on ten datasets (five poisoned, five unpoisoned) consisting of sentiment analysis and toxicity detection tasks, inserting between 20-400 poison examples distributed across the poisoned tasks. For arbitrary task poisoning, they use the full SuperNaturalInstructions dataset with 756 training tasks and 119 held-out tasks, poisoning a random subset ranging from 2-72 training tasks with 5-20 poison samples per task. They evaluate on held-out tasks that were not seen during training, inserting the trigger phrase into test examples to measure misclassification rates and accuracy drops.</p>
+<h2>Results</h2>
+<p>For polarity poisoning with dirty-label attacks, the authors achieve nearly 100% misclassification rates across thirteen held-out classification tasks using just 100 poison examples. They find an inverse-scaling trend where larger models are substantially more vulnerable to poisoning (3-billion parameter model has over double the misclassification rate of 770-million parameter model). Clean-label poisoning reaches 55.6% misclassification with 100 samples and improves to 77.6% with 400 samples, demonstrating that attacks remain effective even with correctly labeled poison data. For arbitrary task poisoning, they show average accuracy drops of up to 70 rougeL points for held-out tasks, with poisoned models producing incoherent outputs (averaging 2.0 characters) instead of proper task outputs. Task diversity is critical—poisoning only two tasks results in minimal effectiveness (10.6% drop vs 8.1% baseline), while poisoning 36 tasks produces consistent 42.9-46.0 point drops across runs. The authors show that five poison samples per task still achieve nearly the same effect (38.8 point drop) as more samples. For defenses, flagging high-loss examples can remove 50% of poison examples while removing only 6.3% of training data, reducing adversarial misclassifications to 35.2%, though validation accuracy drops by 3.0%. Premature stopping after two epochs reduces poison effectiveness from 92.8% to 21.4% while validation accuracy drops only 4.5%.</p>
+<h2>Related Work</h2>
+<h3>Instruction-tuned Language Models</h3>
+<p>Large Language Models Are Few-Shot Learners — Brown et al. — introduced in-context learning abilities later improved by instruction-tuning
+FLAN: A Unified Instruction-Tuning Framework for Large Language Models — Wei et al. — improves instruction-tuning by aggregating numerous open-source datasets
+Scaling Instruction-Finetuned Language Models — Chung et al. — FLAN-PaLM uses over one thousand open-source datasets for instruction-tuning
+Training language models to follow instructions with human feedback — Ouyang et al. — InstructGPT leverages user-submitted examples through OpenAI's interface
+Benchmarking generalization via in-context instructions on 1,600+ language tasks — Wang et al. — SuperNaturalInstructions dataset and Tk-Instruct model for instruction-tuning
+The power of scale for parameter-efficient prompt tuning — Lester et al. — explores prompt tuning methods
+MetaICL: Learning to learn in context — Min et al. — addresses meta in-context learning
+Adapting language models for zero-shot learning by meta-tuning on dataset and prompt collections — Zhong et al. — zero-shot learning via meta-tuning
+Exploring the limits of transfer learning with a unified text-to-text transformer — Raffel et al. — T5 model used as base for instruction-tuning experiments</p>
+<h3>Data Poisoning for NLP</h3>
+<p>Concealed data poisoning attacks on NLP models — Wallace et al. — single-task poisoning using trigger phrases on small LMs
+Universal adversarial triggers for attacking and analyzing NLP — Wallace et al. — finds naturally-occurring trigger phrases for test-time attacks
+You autocomplete me: Poisoning vulnerabilities in neural code completion — Schuster et al. — single-task data poisoning for code completion
+Be careful about poisoned word embeddings: Exploring the vulnerability of the embedding layers in NLP models — Yang et al. — poisoning attacks on word embeddings
+Poison attacks against text datasets with conditional adversarially regularized autoencoder — Chan et al. — text dataset poisoning using conditional autoencoders</p>
+<h3>Cross-Task Data Poisoning and Multi-task Learning</h3>
+<p>Data poisoning attacks on multi-task relationship learning — Zhao et al. — cross-task poisoning in multi-task learning
+Poisoning the unlabeled dataset of semisupervised learning — Carlini — poisoning unlabeled pre-training data
+Poisoning and backdooring contrastive learning — Carlini and Terzis — cross-task poisoning in contrastive learning
+MetaPoison: practical general-purpose cleanlabel data poisoning — Huang et al. — clean-label poisoning using higher-order gradients
+Weight poisoning attacks on pretrained models — Kurita et al. — weight poisoning affecting downstream fine-tuning</p>
+<h3>Other Language Model Vulnerabilities</h3>
+<p>Extracting training data from large language models — Carlini et al. — privacy risks from user-contributed data
+Deduplicating training data mitigates privacy risks in language models — Kandpal et al. — data deduplication for privacy</p>
+<h3>Scaling and Learning Dynamics</h3>
+<p>Scaling Laws for Neural Language Models — Kaplan et al. — scaling laws and sample efficiency in large models
+Deep Learning from Human Preferences — Christiano et al. — RLHF training methodology
+Ensemble Adversarial Training: Attacks and Defenses — Tramèr et al. — gradient-based adversarial attacks and defenses
+Analyzing dynamic adversarial training data in the limit — Williams et al. — dynamics of adversarial training data
+Measuring forgetting of memorized training examples — Jagielski et al. — forgetting and memorization in language models</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

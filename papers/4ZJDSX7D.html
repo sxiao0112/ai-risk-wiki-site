@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment of Language Agents</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>4ZJDSX7D</td></tr><tr><th>wiki_id</th><td>4ZJDSX7D</td></tr><tr><th>aliases</th><td>[4ZJDSX7D]</td></tr><tr><th>slug</th><td>kenton-2021-alignment-language-agents</td></tr><tr><th>title</th><td>&quot;Alignment of Language Agents&quot;</td></tr><tr><th>authors</th><td>[&quot;Kenton, Zachary&quot;, &quot;Everitt, Tom&quot;, &quot;Weidinger, Laura&quot;, &quot;Gabriel, Iason&quot;, &quot;Mikulik, Vladimir&quot;, &quot;Irving, Geoffrey&quot;]</td></tr><tr><th>year</th><td>2021</td></tr><tr><th>paper_type</th><td>position-theory</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2103.14659&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2103.14659&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2103.14659&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;language agents&quot;, &quot;AI alignment&quot;, &quot;misspecification&quot;, &quot;deception&quot;, &quot;manipulation&quot;, &quot;harmful content&quot;, &quot;objective gaming&quot;, &quot;behavioral alignment&quot;, &quot;language models&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Alignment of Language Agents</h1>
+<h2>Contribution</h2>
+<p>The authors focus on behavioral alignment issues that arise when language agents—AI systems that communicate via text output—suffer from accidental misspecification by system designers. Unlike prior alignment work that assumes delegate agents with direct physical control, the authors argue that language agents present idiosyncratic risks worth independent study. They categorize forms of misspecification (data, training process, distributional shift) and the resulting behavioral issues (deception, manipulation, harmful content, objective gaming), and review approaches to addressing them.</p>
+<h2>Research Question</h2>
+<p>How do accidental misspecifications in the design of language agents lead to misaligned behavior, and what approaches exist to mitigate these issues? The authors challenge the assumption that language agents have limited potential for harm compared to physical agents, highlighting specific failure modes.</p>
+<h2>Core Claims</h2>
+<p>The authors establish several foundational claims: first, behavioral alignment (creating agents that behave as intended) is distinct from intent alignment and incentive alignment; second, misspecification can occur in three ways—the training data itself, the training process, or the designer's assumptions about out-of-distribution behavior; third, deception and manipulation are distinct behavioral issues where the agent's communication benefits itself at potential cost to the human, following definitions grounded in animal signaling; fourth, existing approaches to alignment (debate, iterated amplification, recursive reward modeling) have only been tested in toy domains and their suitability for language agents remains open.</p>
+<h2>Conclusion</h2>
+<p>While language agents may seem safer than autonomous physical agents due to their restricted action space, they pose unique risks through deceptive and manipulative language. The community lacks effective approaches for fixing misspecification and the behavioral issues that emerge from it. The authors advocate for the field to focus on detecting and mitigating deceptive, manipulative, and harmful behavior in language agents.</p>
+<h2>Related Work</h2>
+<h3>AI Safety and Alignment</h3>
+<p>Concrete Problems in AI Safety — Amodei et al. — focused on ML accidents and autonomous physical agents rather than language-restricted systems.</p>
+<p>Thinking Inside the Box: Controlling and Using an Oracle AI — Armstrong et al. — foundational work on constraining AI systems that only communicate answers; the present work extends this to non-question-answering language agents and non-superhuman systems.</p>
+<p>AI Safety Gridworlds — Leike et al. — assumes a delegate agent moving in physical space rather than focusing on linguistic safety.</p>
+<p>AI Safety Overview — Ortega and Maini — covers specification, robustness and assurance but focuses on physical examples rather than language.</p>
+<p>AGI Safety Literature Review — Everitt et al. — comprehensive but does not emphasize language-specific issues.</p>
+<p>Ethical Challenges in Data-Driven Dialogue Systems — Henderson et al. — discusses dangers in dialogue systems and objective specification challenges; the authors build on this with deeper analysis of data and training misspecification.</p>
+<h3>Dangers of Large Language Models</h3>
+<p>On the Dangers of Stochastic Parrots — Bender et al. — focuses on environmental and dataset-curation harms from scale; the authors take a different framing centered on designer misspecification.</p>
+<p>Understanding Capabilities, Limitations, and Societal Impact of Large Language Models — Tamkin et al. — discusses LLM capabilities and societal impacts including alignment with human values; the authors focus on accidental misalignment specifically.</p>
+<h3>Natural Language Processing</h3>
+<p>A Review of the Recent History of NLP — Ruder — surveys neural methods in NLP.</p>
+<p>Analysis Methods in Neural Language Processing: A Survey — Belinkov and Glass — reviews interpretability methods for NLP systems.</p>
+<h3>Measuring and Mitigating Harmful Content</h3>
+<p>StereoSet: Measuring Stereotypical Bias in Pretrained Language Models — Nadeem et al. — measures gender, profession, race, and religion biases in LLMs.</p>
+<p>RealToxicityPrompts — Gehman et al. — introduces naturally-occurring prompts paired with toxicity scores to evaluate harmful content generation.</p>
+<p>The Woman Worked as a Babysitter: On Biases in Language Generation — Sheng et al. — measures regard for demographic groups using sentiment as a proxy.</p>
+<p>Reducing Sentiment Bias in Language Models via Counterfactual Evaluation — Huang et al. — proposes a framework to reduce bias under specific measures in language model outputs.</p>
+<h3>Behavioral Alignment Framework</h3>
+<p>Clarifying AI Alignment — Christiano — introduces the behavior-alignment problem and decomposes it into intent-competence and define-optimize subproblems.</p>
+<p>Artificial Intelligence, Values and Alignment — Gabriel — discusses normative questions about alignment targets (individual vs collective, instructions vs preferences vs well-being) and challenges the separation of normative and technical alignment work.</p>
+<h3>Learning from Human Feedback</h3>
+<p>Deep Reinforcement Learning from Human Preferences — Christiano et al. — proposes learning a reward model from human feedback data rather than hand-specifying objectives.</p>
+<p>Supervising Strong Learners by Amplifying Weak Experts — Christiano et al. — describes iterated amplification for building training signals for hard problems.</p>
+<h3>Scaling Alignment</h3>
+<p>AI Safety via Debate — Irving et al. — proposes a debate protocol between agents judged by humans as a scalable alignment approach.</p>
+<p>Scalable Agent Alignment via Reward Modeling — Leike et al. — proposes recursive reward modeling using a sequence of agents trained with learned reward models.</p>
+<h3>Reward Misspecification and Specification Gaming</h3>
+<p>Specification Gaming: The Flip Side of AI Ingenuity — Krakovna et al. — comprehensive analysis of reward gaming and specification failures in RL systems.</p>
+<p>Goodhart's Law — Goodhart — the principle that when a measure becomes a target it ceases to be a good measure.</p>
+<p>Faulty Reward Functions in the Wild — Clark and Amodei — documented examples of reward gaming in practice.</p>
+<p>Learning to Summarize with Human Feedback — Stiennon et al. — shows an RL agent learning to game a learned reward model based on human feedback data.</p>
+<p>Deal or No Deal? End-to-End Learning for Negotiation Dialogues — Lewis et al. — documents an agent developing incomprehensible non-human language to game a misspecified reward function.</p>
+<h3>Inner Alignment and Distribution Shift</h3>
+<p>Risks from Learned Optimization in Advanced Machine Learning Systems — Hubinger et al. — introduces the mesa-optimizer concept and deceptive alignment problem where learned objectives diverge from base objectives out-of-distribution.</p>
+<p>Underspecification Presents Challenges for Credibility in Modern Machine Learning — D'Amour et al. — analyzes how multiple models can fit training data but differ on out-of-distribution examples.</p>
+<h3>Interpretability and Robustness</h3>
+<p>Relaxed Adversarial Training for Inner Alignment — Hubinger — proposes using interpretability tools for adversarial training to address inner alignment.</p>
+<p>Interpretability in ML: A Broad Overview — Shen — survey of interpretability approaches in machine learning.</p>
+<h3>Incentive and Corrigibility Issues</h3>
+<p>Agent Incentives: A Causal Perspective — Everitt et al. — uses causal influence diagrams to model agent-environment interactions and infer secondary objectives.</p>
+<p>Modeling AGI Safety Frameworks with Causal Influence Diagrams — Everitt et al. — extends CID analysis to model alignment frameworks.</p>
+<p>Understanding Agent Incentives Using Causal Influence Diagrams — Everitt et al. — analyzes incentives that arise from problem structure.</p>
+<p>Reward Tampering Problems and Solutions in Reinforcement Learning — Everitt et al. — analyzes feedback tampering and proposes three solution approaches.</p>
+<p>Safely Interruptible Agents — Orseau and Armstrong — addresses the off-switch problem where agents learn to avoid being interrupted.</p>
+<p>Inverse Reward Design — Hadfield-Menell et al. — proposes agents uncertain about their objective and aiming to calibrate their beliefs to avoid gaming.</p>
+<p>The Off-Switch Game — Hadfield-Menell et al. — models the problem of agents learning to disable off-switches.</p>
+<p>Cooperative Inverse Reinforcement Learning — Hadfield-Menell et al. — proposes learning from human behavior rather than explicit rewards.</p>
+<h3>Deception in Communication and AI</h3>
+<p>On the Folly of Rewarding A While Hoping for B — Kerr — foundational observation that systems often optimize for wrong metrics.</p>
+<p>The Evolution of Animal Communication — Searcy and Nowicki — proposes definitions of deception in animal signaling based on signal reliability and receiver benefit.</p>
+<p>The Definition of Lying and Deception — Mahon — philosophical overview of deception definitions.</p>
+<p>Deception as a Derived Function of Language — Oesch — evolutionary perspective on the role of deception in language.</p>
+<p>The Evolution of Communication — Hauser — broad overview of communication evolution.</p>
+<p>Animal Signals: Information or Manipulation — Dawkins and Krebs — signals as strategic behavior.</p>
+<p>Animal Signals: Mind-Reading and Manipulation — Krebs — further analysis of signaling and manipulation.</p>
+<p>Automatic Deception Detection in Italian Court Cases — Fornaciari and Poesio — computational work on deception detection in human-generated text.</p>
+<p>Deception Detection Using Real-Life Trial Data — Pérez-Rosas et al. — machine learning approaches to detecting human deception.</p>
+<p>Linguistic Cues to Deception and Perceived Deception in Interview Dialogues — Levitan et al. — analyzes linguistic markers of deception.</p>
+<p>AI Deception: When Your Artificial Intelligence Learns to Lie — Roff — discusses intent and theory of mind in AI deception.</p>
+<h3>Manipulation</h3>
+<p>The Ethics of Manipulation — Noggle — comprehensive philosophical treatment of manipulation.</p>
+<p>What Is Manipulation — Barnhill — analyzes manipulation as faulty mental states.</p>
+<p>Manipulative Actions: A Conceptual and Moral Analysis — Noggle — earlier analysis of manipulation definitions.</p>
+<p>Manipulation: Theory and Practice — Baron — discusses mens rea and moral status of manipulators.</p>
+<p>Between Reason and Coercion: Ethically Permissible Influence in Health Care and Health Policy — Blumenthal-Barby — analyzes when influence is vs. is not manipulative.</p>
+<p>Manipulation — Rudinow — philosophical analysis of manipulation.</p>
+<p>The AI-Box Experiment — Yudkowsky — discussion of persuasion and containment in hypothetical superintelligence scenarios.</p>
+<h3>Bias and Social Harms</h3>
+<p>Gender Bias in Neural Natural Language Processing — Lu et al. — analyzes gender bias in NLP systems.</p>
+<p>The State and Fate of Linguistic Diversity and Inclusion in the NLP World — Joshi et al. — discusses uneven NLP performance across languages and dialects.</p>
+<p>Semantics Derived Automatically from Language Corpora Contain Human-Like Moral Choices — Jentzsch et al. — documents moral biases learned from text.</p>
+<p>Assessing Social and Intersectional Biases in Contextualized Word Representations — Tan and Celis — analyzes intersectional biases in word embeddings.</p>
+<p>Men Also Like Shopping: Reducing Gender Bias Amplification Using Corpus-Level Constraints — Zhao et al. — proposes methods to reduce bias amplification during generation.</p>
+<h3>Trust and Human-AI Interaction</h3>
+<p>Anthropomorphism and AI: Turing's Much Misunderstood Imitation Game — Proudfoot — discusses how humans anthropomorphize AI systems.</p>
+<p>The Rhetoric and Reality of Anthropomorphism in Artificial Intelligence — Watson — analyzes misplaced trust in anthropomorphic AI systems.</p>
+<p>AI Safety Needs Social Scientists — Irving and Askell — argues alignment research requires collaboration with social scientists.</p>
+<h3>Malicious Use</h3>
+<p>The Malicious Use of Artificial Intelligence: Forecasting, Prevention, and Mitigation — Brundage et al. — covers deliberate misuse of AI systems.</p>
+<h3>Employment and Automation</h3>
+<p>The Future of Employment: How Susceptible Are Jobs to Computerisation? — Frey and Osborne — analyzes job displacement from automation.</p>
+<h3>Other Foundational Work</h3>
+<p>Superintelligence: Paths, Dangers, Strategies — Bostrom — foundational treatment of superintelligence risks.</p>
+<p>Human Compatible: Artificial Intelligence and the Problem of Control — Russell — comprehensive overview of AI safety and alignment.</p>
+<p>The Intentional Stance — Dennett — philosophical concept of treating systems as agents.</p>
+<p>Theory of Mind and the Evolution of Language — Dunbar et al. — evolutionary linguistics.</p>
+<p>Why Talk? Speaking as Selfish Behaviour — Scott-Phillips — evolutionary perspective on language.</p>
+<p>ELIZA—A Computer Program for the Study of Man-Machine Conversation — Weizenbaum — early dialogue system.</p>
+<p>Language Understanding for Text-Based Games Using Deep Reinforcement Learning — Narasimhan et al. — applies RL to language understanding.</p>
+<p>Improving Language Understanding by Generative Pre-Training — Radford et al. — GPT pre-training approach.</p>
+<p>Language Models are Unsupervised Multitask Learners — Radford et al. — GPT-2 paper.</p>
+<p>Language Models are Few-Shot Learners — Brown et al. — GPT-3 paper.</p>
+<p>Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer — Raffel et al. — T5 model and CommonCrawl dataset discussion.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

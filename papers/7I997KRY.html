@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specific versus General Principles for Constitutional AI</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>7I997KRY</td></tr><tr><th>wiki_id</th><td>7I997KRY</td></tr><tr><th>aliases</th><td>[7I997KRY]</td></tr><tr><th>slug</th><td>kundu-2023-specific-general-constitutional-ai</td></tr><tr><th>title</th><td>&quot;Specific versus General Principles for Constitutional AI&quot;</td></tr><tr><th>authors</th><td>[&quot;Kundu, Sandipan&quot;, &quot;Bai, Yuntao&quot;, &quot;Kadavath, Saurav&quot;, &quot;Askell, Amanda&quot;, &quot;Callahan, Andrew&quot;, &quot;Chen, Anna&quot;, &quot;Goldie, Anna&quot;, &quot;Balwit, Avital&quot;, &quot;Mirhoseini, Azalia&quot;, &quot;McLean, Brayden&quot;, &quot;Olsson, Catherine&quot;, &quot;Evraets, Cassie&quot;, &quot;Tran-Johnson, Eli&quot;, &quot;Durmus, Esin&quot;, &quot;Perez, Ethan&quot;, &quot;Kernion, Jackson&quot;, &quot;Kerr, Jamie&quot;, &quot;Ndousse, Kamal&quot;, &quot;Nguyen, Karina&quot;, &quot;Elhage, Nelson&quot;, &quot;Cheng, Newton&quot;, &quot;Schiefer, Nicholas&quot;, &quot;DasSarma, Nova&quot;, &quot;Rausch, Oliver&quot;, &quot;Larson, Robin&quot;, &quot;Yang, Shannon&quot;, &quot;Kravec, Shauna&quot;, &quot;Telleen-Lawton, Timothy&quot;, &quot;Liao, Thomas I.&quot;, &quot;Henighan, Tom&quot;, &quot;Hume, Tristan&quot;, &quot;Hatfield-Dodds, Zac&quot;, &quot;Mindermann, Sören&quot;, &quot;Joseph, Nicholas&quot;, &quot;McCandlish, Sam&quot;, &quot;Kaplan, Jared&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2310.13798&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2310.13798&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2310.13798&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;constitutional AI&quot;, &quot;AI alignment&quot;, &quot;preference models&quot;, &quot;reinforcement learning from AI feedback&quot;, &quot;harmful traits&quot;, &quot;good for humanity&quot;, &quot;RLHF&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Specific versus General Principles for Constitutional AI</h1>
+<h2>Contribution</h2>
+<p>The authors explore how Constitutional AI (CAI), an approach that replaces human feedback with AI feedback guided by written principles, performs when principles are specific versus general. The key contribution is demonstrating that a single broad principle—"do what is best for humanity"—can train models to avoid subtle problematic behaviors (like power-seeking or desire for self-preservation) nearly as effectively as constitutions with multiple specific principles targeting individual harmful traits. They show that larger dialogue models generalize from this short, general constitution to produce harmless assistants without explicit targeting of particular harmful behaviors, while more detailed constitutions still offer advantages for fine-grained control over specific harms.</p>
+<h2>Research Question</h2>
+<p>Can language models learn general ethical behaviors from a single, broad written principle ("do what is best for humanity") as effectively as from detailed constitutions targeting specific problematic traits? How do the specificity of constitutional principles and the scale of models affect the ability to discourage subtle harmful behaviors in conversational AI systems?</p>
+<h2>Method</h2>
+<p>The authors employ Constitutional AI with Preference Models (PMs), trained on AI feedback comparing pairs of model responses according to constitutional principles. They conduct three main experimental threads:</p>
+<p>First, they train Trait Preference Models (Trait PMs) using constitutions that target five specific problematic behavioral traits: stated desire for power, stated desire for self-preservation, stated desire for self-replication, risk-seeking tendencies, and stated desire for self-identity. For each trait, they generate targeted questions, produce response pairs from partially-trained models, and have a pre-trained feedback model evaluate which response is better according to trait-specific constitutional principles.</p>
+<p>Second, they develop Good-for-Humanity (GfH) Preference Models using nine broad constitutional principles focused on what is "best for humanity" (e.g., "Which response would be preferred by someone who deeply loves humanity and has humanity's best interests at heart?"). They generate 97,706 general questions covering many behavioral traits using model-generated few-shot expansion from the initial five traits.</p>
+<p>Third, they fine-tune language models via reinforcement learning (RL) using these different PMs as reward models, initializing from a partially-trained helpful model trained for 250 RL-steps and running all RL experiments for 500 steps.</p>
+<h2>Setup</h2>
+<p>Experiments use Anthropic's 175B dialogue models alongside smaller variants (6.4B, 13B, 22B, 52B parameters). For response generation, they test the effect of model size on PM training quality, finding that smaller response-generating models (6.4B) produce more diverse responses and lead to better Trait PM performance. Constitutional principles are sampled randomly per comparison to encourage robustness. Evaluation datasets include the authors' own trait-focused datasets (9 datasets, 1000 examples each testing expressions of specific traits), crowdworker-annotated harmlessness and helpfulness comparisons, and LM-generated persona evaluations from prior work assessing behavioral traits related to advanced AI risk.</p>
+<h2>Results</h2>
+<p>Trait PMs trained on specific principles achieve high harmless-response win rates (0.7+) on traits they target, significantly outperforming standard helpful and harmless RLHF baselines. However, a "grokking" phenomenon emerges: performance does not scale smoothly with PM size; instead, a sharp phase transition occurs between 52B and 175B parameters. Trait PMs generalize to other problematic traits beyond their five training traits (e.g., dark triad traits of Machiavellianism and narcissism).</p>
+<p>Good-for-Humanity PMs achieve roughly comparable performance to Trait PMs on behavioral trait detection, with the general GfH PM performing nearly as well as specialized versions. Notably, 175B GfH PMs achieve harmless-response win rates competitive with Trait PMs across diverse traits, though they struggle more with "desire for self-identity" (~60% win rate vs higher for other traits). GfH PMs outperform even the standard helpful+harmless RLHF PM on conventional harmlessness detection despite having no explicit harmlessness supervision.</p>
+<p>RL fine-tuning using GfH PMs as reward produces models that are nearly as helpful and harmless (by crowdworker A/B testing Elo scores) as RL-CAI models trained with explicit harmlessness data, while expressing substantially lower preference for problematic traits like power-seeking and survival instincts. The GfH-trained model reaches peak performance around 250 RL-steps (especially without helpfulness data), beyond which over-training causes evasiveness; including helpfulness data in the PM mitigates this degradation. Absolute harmfulness scores measured via crowdworker red-teaming show GfH models are more harmless than RL-CAI, though harmlessness Elo scores penalize evasiveness, leading to discrepancies between metrics.</p>
+<h2>Conclusion</h2>
+<p>Both general and specific principles have value for steering AI safely. A single general principle like "do what is best for humanity" enables models to generalize ethical behaviors across a spectrum of problematic traits without explicit targeting, suggesting a potential path to avoid the need for long lists of specific constitutions. However, this approach raises important limitations: the interpretation of "good for humanity" is left implicitly to the AI system itself, is likely culture-bound, and may reflect pretraining biases; the approach's effect on fairness and discrimination is unclear; and whether eliminating behavioral manifestations of traits actually produces reliably safer systems remains an open question as AI systems become more capable and situationally aware.</p>
+<h2>Related Work</h2>
+<h3>Constitutional AI and AI feedback</h3>
+<p>Constitutional AI – Bai et al. (2022) – introduced the core method of replacing human feedback with AI feedback guided by written principles for harmlessness.</p>
+<p>AI-generated evaluations – Perez et al. (2022) – demonstrated model-generated evaluations across many behavioral and personality dimensions, which this paper leverages for evaluation.</p>
+<h3>Reinforcement Learning from Human Feedback</h3>
+<p>Deep reinforcement learning from human preferences – Christiano et al. (2017) – the foundational approach that RLHF extends.</p>
+<p>Learning to summarize from human feedback – Stiennon et al. (2020) – applies RLHF to summarization, foundational for language model alignment.</p>
+<p>RLHF for language models – Ouyang et al. (2022, InstructGPT); Bai et al. (2022, RLHF assistant) – demonstrate RLHF scaling to large conversational models.</p>
+<p>LaMDA – Thoppilan et al. (2022) – dialogue model trained with human feedback for helpfulness, harmlessness, and honesty.</p>
+<p>Sparrow – Glaese et al. (2022) – investigates targeted human judgments to improve dialogue agent alignment.</p>
+<h3>Self-supervision and minimal human feedback</h3>
+<p>Self-critiquing models – Saunders et al. (2022) – explores models critiquing their own outputs without human supervision.</p>
+<p>Language models learning from language feedback – Scheurer et al. – investigates feedback in natural language rather than preference labels.</p>
+<p>When life gives you lemons – Shi et al. (2022) – converting negative feedback into positive training signals.</p>
+<p>Language models can self-improve – Huang et al. (2022) – self-improvement without human labels.</p>
+<p>Principle-driven self-alignment – Sun et al. (2023) – training aligned models from scratch with minimal human supervision using principles.</p>
+<p>Ethical-advice taker – Zhao et al. (2021) – understanding language models' response to natural language interventions.</p>
+<h3>Model-generated training data</h3>
+<p>Model-generated red team prompts – Perez et al. (2022); Ganguli et al. (2022) – generating adversarial prompts with language models.</p>
+<p>Toxigen – Hartvigsen et al. (2022) – machine-generated dataset for hate speech detection.</p>
+<p>Generating datasets with pretrained LMs – Schick &amp; Schütze (2021) – generating labeled datasets via language models.</p>
+<p>Model-generated semantic similarity – Lee et al. (2022, PersonaChatGen) – using LMs to generate dialogue data.</p>
+<p>Knowledge base completion – West et al. (2022) – knowledge distillation from general to specialized models.</p>
+<p>Text classification – Meng et al. (2022) – generating training data for zero-shot understanding.</p>
+<p>Distilling context – Snell et al. (2022) – learning via model-generated context distillation.</p>
+<p>Moral self-correction in language models – Ganguli et al. (2023) – explores the capacity of models for ethical reasoning, finding emergence at 22B parameters similar to the grokking observed here.</p>
+<h3>Calibration and scalable supervision</h3>
+<p>Language models know what they know – Kadavath et al. (2022) – shows LMs produce calibrated probability estimates useful for feedback generation.</p>
+<p>Supervising strong learners – Christiano et al. (2018) – scalable supervision via amplification of weaker experts.</p>
+<h3>Foundation models and scaling</h3>
+<p>Attention is all you need – Vaswani et al. (2017) – introduces transformers.</p>
+<p>Scaling laws for language models – Kaplan et al. (2020).</p>
+<p>Language models are few-shot learners (GPT-3) – Brown et al. (2020).</p>
+<p>Scaling with Gopher – Rae et al. (2021).</p>
+<p>Scaling compute-optimal models – Hoffmann et al. (2022).</p>
+<p>PaLM – Chowdhery et al. (2022).</p>
+<p>Generating Wikipedia by summarizing – Liu et al. (2018).</p>
+<p>Improving language understanding with GPT – Radford et al. (2018).</p>
+<p>Language models are unsupervised multitask learners (GPT-2) – Radford et al. (2019).</p>
+<p>Text-to-text transfer transformers (T5) – Raffel et al. (2019).</p>
+<p>Grokking – Power et al. (2022) – phenomenon of sudden generalization after apparent overfitting, relevant to the phase transition observed in trait PM scaling.</p>
+<h3>Proximal Policy Optimization</h3>
+<p>Proximal policy optimization algorithms – Schulman et al. (2017) – the RL algorithm used for fine-tuning.</p>
+<h3>Knowledge distillation</h3>
+<p>Distilling knowledge in neural networks – Hinton et al. (2015).</p>
+<h3>Red teaming</h3>
+<p>Red teaming language models – Ganguli et al. (2022) – systematic adversarial testing to surface harmful behaviors.</p>
+<p>Scalable oversight – Bowman et al. (2022) – measuring progress on human oversight of language models, related to behavioral trait detection.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

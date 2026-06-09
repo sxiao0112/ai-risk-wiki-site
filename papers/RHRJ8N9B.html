@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surveying the Effects of Quality, Diversity, and Complexity in Synthetic Data From Large Language Models</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>RHRJ8N9B</td></tr><tr><th>wiki_id</th><td>RHRJ8N9B</td></tr><tr><th>aliases</th><td>[RHRJ8N9B]</td></tr><tr><th>slug</th><td>havrilla-2024-synthetic-data-quality-diversity</td></tr><tr><th>title</th><td>&quot;Surveying the Effects of Quality, Diversity, and Complexity in Synthetic Data From Large Language Models&quot;</td></tr><tr><th>authors</th><td>[&quot;Havrilla, Alex&quot;, &quot;Dai, Andrew&quot;, &quot;O&#x27;Mahony, Laura&quot;, &quot;Oostermeijer, Koen&quot;, &quot;Zisler, Vera&quot;, &quot;Albalak, Alon&quot;, &quot;Milo, Fabrizio&quot;, &quot;Raparthy, Sharath Chandra&quot;, &quot;Gandhi, Kanishk&quot;, &quot;Abbasi, Baber&quot;, &quot;Phung, Duy&quot;, &quot;Iyer, Maia&quot;, &quot;Mahan, Dakota&quot;, &quot;Blagden, Chase&quot;, &quot;Gureja, Srishti&quot;, &quot;Hamdy, Mohammed&quot;, &quot;Li, Wen-Ding&quot;, &quot;Paolini, Giovanni&quot;, &quot;Ammanamanchi, Pawan Sasanka&quot;, &quot;Meyerson, Elliot&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>survey-review</td></tr><tr><th>venue</th><td>arXiv</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2412.02980&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2412.02980&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2412.02980&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;synthetic data generation&quot;, &quot;data quality&quot;, &quot;data diversity&quot;, &quot;data complexity&quot;, &quot;large language models&quot;, &quot;model generalization&quot;, &quot;quality-diversity trade-offs&quot;, &quot;self-improvement algorithms&quot;, &quot;data selection&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Surveying the Effects of Quality, Diversity, and Complexity in Synthetic Data From Large Language Models</h1>
+<h2>Contribution</h2>
+<p>This survey systematically examines synthetic data generation with large language models through the lens of three data characteristics: quality, diversity, and complexity. The authors propose a unified framework for understanding how these characteristics affect downstream model generalization and present a taxonomy of synthetic data generation approaches based on which QDC attributes they promote. The work bridges perspectives from synthetic data generation, quality-diversity search algorithms, and open-ended systems research.</p>
+<h2>Research Questions</h2>
+<p>The survey investigates three closely related research questions: (1) How should quality, diversity, and complexity be defined and measured in LLM literature? (2) How do these characteristics in training data impact model generalization? (3) How do existing synthetic data generation algorithms promote quality, diversity, and complexity?</p>
+<h2>Conclusions</h2>
+<p>Data quality is essential for in-distribution generalization, diversity is essential for out-of-distribution generalization, and appropriate levels of complexity benefit both. Quality and diversity often trade-off in training data, creating a potential generalization frontier. Most current algorithms are optimized primarily for output quality, thereby limiting output diversity and the potential for model self-improvement. Future algorithms must carefully balance QDC mixtures in synthetic training data for optimal self-improvement outcomes. Quality-diversity algorithms inspired by evolutionary computation offer promising approaches to more explicitly control the quality and diversity of generated data without trading off between them.</p>
+<h2>Taxonomy</h2>
+<p>The survey defines quality, diversity, and complexity as follows: Quality measures noisiness, correctness, or alignment with a target distribution; Diversity measures coverage and self-similarity in the sample space; Complexity captures the difficulty or compositionality of data. The authors classify practical implementations into several categories for each characteristic. Quality measures include ground truth reference measures (comparing to gold answers), neural measures (reward models, preference learning), and attribute measures (human or LLM annotations). Diversity measures include lexical similarity measures (ROUGE, BLEU), attribute-based diversity (semantic labeling), embedding-based measures (sentence embeddings), and coverage measures. Complexity measures include basic measures (token length, human-labeled difficulty hierarchies), attribute complexity (tree structure, tag counts), and model-based measures (perplexity, instruction following difficulty scores).</p>
+<h2>Related Work</h2>
+<h3>Synthetic Data Generation</h3>
+<p>Synthetic data generation algorithms utilize generative models to create data points for training and benchmarking. Recent surveys (Bauer et al., 2024; Guo &amp; Chen, 2024; Liu et al., 2024a; Long et al., 2024) provide broad overviews of synthetic data generation. Bauer et al. highlight benchmarking difficulties. Guo &amp; Chen and Liu et al. focus on LLM-driven approaches with applications in various domains. Long et al. examine LLM-driven generation, curation, and evaluation with emphasis on downstream impacts.</p>
+<h3>Data Selection</h3>
+<p>Data selection is the task of choosing desirable training samples from larger datasets and plays an important role in synthetic data generation pipelines. Previous surveys (Albalak et al., 2024; Qin et al., 2024; Wang et al., 2024c) show that data selection methods fall into categories closely related to quality and diversity promotion. Albalak et al. identify distribution matching versus distribution diversification methods. Qin et al. categorize methods into quality-based, diversity-based, and importance-based approaches. Wang et al. describe how popular datasets were created.</p>
+<h3>Quality-Diversity and Open-Endedness</h3>
+<p>Quality-diversity algorithms originating from evolutionary computation aim for both quality and diversity among populations of solutions. QD combines traditional optimization with novelty search to discover diverse, high-quality solutions without trading off between quality and diversity. QD research aligns with open-ended systems research, studying systems designed to generate continually novel and interesting outcomes inspired by natural evolution and human collective innovation. Recent work has applied QD methods to generating diverse, high-quality synthetic data, and evolutionary methods are becoming integrated with LLM components.</p>
+<h3>Data Characteristics and Model Performance</h3>
+<p>Research demonstrates that data characteristics substantially impact model performance and generalization. Training data quality especially affects in-distribution generalization, while diversity particularly supports out-of-distribution generalization. Complexity at appropriate levels improves both types of generalization. Models often face trade-offs between generating high-quality and highly-diverse outputs, affecting the composition of synthetic data used for training.</p>
+<h3>Reasoning and Task-Specific Applications</h3>
+<p>In reasoning tasks (mathematics, coding), quality is often measured against ground truth final answers, though intermediate reasoning steps can also be evaluated. Reward models trained on human feedback or synthetic annotations help assess solution quality. Process-based reward models evaluate step-level correctness. In instruction tuning, diversity is measured along dimensions like task type, topic, and language. Domain-specific attributes like programming skills in solutions or semantic rules violated in red-teaming examples provide fine-grained diversity measures.</p>
+<h3>Instruction Tuning and Pre-training</h3>
+<p>Instruction tuning datasets benefit from balanced QDC composition. Many papers in this domain apply complexity metrics based on semantic structure or evolution of problem difficulty. Recent work explores how models can be trained to output both high-quality and diverse responses. The instruction tuning literature increasingly uses LLMs as judges to automatically assess quality, diversity, and complexity attributes.</p>
+<h3>Model Output Quality-Diversity Trade-offs</h3>
+<p>Models generating training data face inherent trade-offs between output quality and output diversity. Many current models and methods are heavily optimized and evaluated for output quality only, limiting the diversity of synthetic data they generate. This constrains the potential for bigger self-improvement gains. Algorithms must explicitly balance these trade-offs to enable more effective synthetic data generation for recursive self-improvement.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

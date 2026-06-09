@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adversarial Examples and Robustness</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+
+<h1>Adversarial Examples and Robustness</h1>
+<p>The study of why machine learning models can be fooled by small, often imperceptible input perturbations, and of what it would take to train models that resist them.</p>
+<h2>Definition</h2>
+<p>Adversarial examples are inputs perturbed by small changes that cause a model to misclassify, despite being nearly indistinguishable to humans from correctly classified inputs <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. Adversarial robustness is the property of a classifier that maintains correct behavior under such worst-case perturbations within a bounded perturbation metric, typically contrasted against standard accuracy measured on unperturbed inputs <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. A central conceptual distinction is between robust features, which remain predictive of the label even under adversarial perturbation, and non-robust features, which are highly predictive under standard conditions but brittle, flipping their association with the label under small perturbations <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. A related phenomenon is adversarial transferability, where a perturbation computed against one model also fools other independently trained models <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>.</p>
+<h2>State of the area (synthesis)</h2>
+<p>The collected work in this area centers on a single foundational reframing of where adversarial vulnerability comes from <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. Rather than treating adversarial examples as bugs—statistical anomalies, artifacts of high dimensionality, or consequences of model overfitting—this account holds that they are features: directions in input space that are genuinely predictive of the label across the data distribution, yet brittle under perturbation. The argument is supported by dataset-manipulation experiments. Training a robust classifier and then reconstructing a dataset that preserves only the features it relies on yields a dataset on which ordinary standard training produces non-trivially robust classifiers, showing that adversarial vulnerability is not intrinsic to standard training. Conversely, building a dataset whose input-label associations come purely from adversarial perturbations—so it contains only non-robust features—still lets standard training generalize to the original unmodified test set, showing that non-robust features alone suffice for generalization <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. The same framework explains transferability as a consequence of different models independently learning the same brittle but predictive features from the data, a prediction borne out by the correlation between a model's accuracy on non-robust-only data and its susceptibility to transferred attacks <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>.</p>
+<p>This data-centric view repositions adversarial robustness as partly a question of the data distribution and of which features humans want models to use, rather than purely an optimization or architectural concern <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. It thereby connects adversarial robustness to interpretability: the features that make models vulnerable are the very features that diverge from human-meaningful structure, so encouraging human priors during training is framed as a route to both robustness and interpretability <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. In a simplified theoretical setting of classifying two Gaussian distributions, the account locates vulnerability in a misalignment between the data-induced metric and the perturbation (Euclidean) metric, with robust training learning a classifier that combines the two <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>.</p>
+<p>The remaining literature collected here exists only as references from this paper, not yet as cards: the original observation of adversarial examples and the local-linearity (FGSM) account, adversarial training and certified-defense approaches, statistical perspectives on the robustness-accuracy tradeoff and the sample complexity of robust learning, and a body of work on transferability and universal perturbations <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. These are tracked in <a href="../next-step.html" title="Next Step — Sourcing Queue">next-step</a>. This topic borders the security-oriented attack literature: where adversarial examples are perturbations to inputs at test time, <a href="data-poisoning-and-backdoor-attacks.html" title="Data Poisoning and Backdoor Attacks">data-poisoning-and-backdoor-attacks</a> concerns manipulation of training data, and <a href="jailbreaks-and-adversarial-attacks.html" title="Jailbreaks and Adversarial Attacks on Aligned Models">jailbreaks-and-adversarial-attacks</a> concerns adversarial inputs that elicit prohibited behavior from language models. The non-robust-features account is specific to the perturbation setting in vision classification, and the collected corpus does not yet extend it to these neighboring threat models.</p>
+<h2>Papers in this field</h2>
+<ul>
+<li><a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a> — Argues that adversarial examples are not bugs but non-robust features inherent to standard datasets, demonstrating through dataset manipulation that such features alone suffice for generalization and that adversarial vulnerability and transferability are properties of the data distribution rather than the training algorithm or model class.</li>
+</ul>
+<h2>Contradictions</h2>
+<ul>
+<li><a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a> directly disputes accounts that attribute adversarial vulnerability to high-dimensional concentration of measure (as in Gilmer et al.'s adversarial spheres and Fawzi et al.'s barriers from concentration), arguing that since robustified datasets can yield robust classifiers under standard training, vulnerability is not an inevitable geometric consequence of high dimensionality. It likewise challenges the boundary-tilting / overfitting explanation of Tanay and Griffin by showing that non-robust features are intrinsic to the data distribution and actively enable generalization rather than being artifacts of overfitting. These counterparties are not yet in the corpus as cards, so the disagreement is recorded as flagged by <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a> against its cited prior work.</li>
+</ul>
+<h2>Open questions / gaps</h2>
+<ul>
+<li>Whether useful non-robust features might themselves arise as combinations of robust features and useless non-robust features—a case the framework does not fully resolve <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. Mirrored in <a href="../open-questions.html" title="Open Questions — Research Frontier">open-questions</a>.</li>
+<li>The theoretical analysis rests on a simplified Gaussian model that may not capture all nuances of practical deep learning, leaving open how completely the robust/non-robust feature account transfers to real architectures and datasets <a href="../papers/TXXU6TCX.html" title="Adversarial Examples Are Not Bugs, They Are Features [TXXU6TCX]">Ilyas et al., 2019</a>. Mirrored in <a href="../open-questions.html" title="Open Questions — Research Frontier">open-questions</a>.</li>
+</ul>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

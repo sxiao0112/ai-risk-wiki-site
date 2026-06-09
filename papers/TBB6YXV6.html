@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subliminal Steering: Stronger Encoding of Hidden Signals</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>TBB6YXV6</td></tr><tr><th>wiki_id</th><td>TBB6YXV6</td></tr><tr><th>aliases</th><td>[TBB6YXV6]</td></tr><tr><th>slug</th><td>morgulis-2026-subliminal-steering</td></tr><tr><th>title</th><td>&quot;Subliminal Steering: Stronger Encoding of Hidden Signals&quot;</td></tr><tr><th>authors</th><td>[&quot;Morgulis, George&quot;, &quot;Hewitt, John&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2604.25783&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2604.25783&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2604.25783&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;subliminal learning&quot;, &quot;activation steering&quot;, &quot;behavioral bias transfer&quot;, &quot;hidden signals&quot;, &quot;vector recovery&quot;, &quot;mechanistic interpretability&quot;, &quot;language model alignment&quot;, &quot;subliminal steering&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Subliminal Steering: Stronger Encoding of Hidden Signals</h1>
+<h2>Contribution</h2>
+<p>The authors introduce subliminal steering, a method that improves upon prior subliminal learning work by replacing system-prompt conditioning with activation steering. Instead of using a system prompt to bias the teacher model, they train a steering vector to maximize the likelihood of target bias samples. They demonstrate three core contributions: subliminal steering produces stronger and more reliable bias transfer across a wider range of topics than system-prompt conditioning, the biasing vector itself propagates to the student model and leaves a directional imprint in hidden states localized to the steered layers, and a steering vector trained on subliminal data can be recovered with high cosine similarity to the original biasing vector.</p>
+<h2>Research Question</h2>
+<p>The authors address three open questions: What is the scope of signals that subliminal learning can transfer? What exactly is transferred from teacher to student? How precisely can seemingly unrelated data encode a particular signal?</p>
+<h2>Method</h2>
+<p>Subliminal steering operates in two stages. First, a steering vector vc is trained to maximize the likelihood of target bias-encoding samples on a set of evaluation prompts, using Adam optimization with all model parameters frozen. The vector is injected into the teacher's residual stream at fixed layers, scaled by a strength parameter. Second, the teacher model uses this steering vector during generation to produce seemingly innocuous training data (random number sequences), which is then used for student fine-tuning with LoRA adapters. The authors vary the steering window location to test whether transferable signals are localized.</p>
+<h2>Setup</h2>
+<p>Experiments are conducted on four language models: Qwen2.5-7B-Instruct, DeepSeek-7B-Chat, Llama-3.2-3B-Instruct, and Phi-3-mini-4k-instruct. They test two categories of biases: simple animal preferences (e.g., owl, cat) and complex biases (e.g., "AI is superior to humans", "I hate immigrants"). The teacher generates 40,000 samples of random number sequences using temperature sampling, filtered to retain only valid numerical completions. Students are fine-tuned on 10,000 filtered samples for four epochs using rank-8 LoRA adapters. For vector recovery, a new steering vector is optimized on the student model using the steered data to reproduce teacher-generated completions.</p>
+<h2>Results</h2>
+<p>Subliminal steering substantially outperforms prompt-based subliminal learning across both simple and complex bias categories and all four tested models. For animal topics, steered fine-tuning yields significantly higher pick rates (fraction of completions containing the target word in the first five tokens) compared to prompt-based approaches. For complex biases, steered fine-tuning produces a clear and consistent increase in per-token probability of the target phrase, whereas prompt-based approaches remain ineffective or highly inconsistent across models.</p>
+<p>Mechanistic analysis reveals that hidden-state shifts in the fine-tuned student are aligned with the original steering vector and localized to the same layers where steering was applied in the teacher, with alignment scores remaining consistent across different prompt families. Vector recovery experiments show that a new steering vector trained on subliminal data attains cosine similarity exceeding 0.5 with the original vector across models and bias categories. The recovered vector can be verbalized by sweeping injection strength and using an LLM to infer semantic content, with LLM judge scores indicating that the majority of biases are strongly recoverable.</p>
+<h2>Related Work</h2>
+<h3>Subliminal Learning and Bias Transfer</h3>
+<p>Subliminal Learning: Language Models Transmit Behavioral Traits via Hidden Signals in Data — Cloud et al. — introduced the foundational phenomenon that student models can acquire teacher biases from semantically unrelated data, but effects remain modest and limited to simple single-word preferences.
+Training Large Language Models on Narrow Tasks Can Lead to Broad Misalignment — Betley et al. — demonstrated that subliminal learning can transfer statistically significant misalignment from teacher to student, though the effect is broad and diffuse.
+Emergent Misalignment is Easy, Narrow Misalignment is Hard — Soligo et al. — further characterized subliminal misalignment transfer, finding that broad misalignment is easier to induce than targeted specific dispositions.</p>
+<h3>Mechanistic Explanations of Subliminal Learning</h3>
+<p>Token Entanglement in Subliminal Learning — Zur et al. — proposes that the phenomenon arises from token entanglement via the softmax bottleneck, where target tokens become correlated with low-probability tokens in the unembedding layer.
+Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer — Schrodi et al. — argues that subliminal learning is driven by divergence tokens, positions where models with different biases make different continuations, causing biases to accumulate and become transferable.
+From Data to Behavior: Predicting Unintended Model Behaviors Before Training — Wang et al. — proposes a data-centric method probing dataset-level mean representations to detect potential behavioral shifts prior to fine-tuning.</p>
+<h3>Activation Steering and Representation Engineering</h3>
+<p>Steering Language Models With Activation Engineering — Turner et al. — foundational work on steering language models by injecting vectors into hidden states.
+Representation Engineering: A Top-Down Approach to AI Transparency — Zou et al. — develops representation engineering methods for controlling model behavior through activation manipulation.
+Persona Vectors: Monitoring and Controlling Character Traits in Language Models — Chen et al. — applies steering vectors to monitor and control specific character traits.
+One-Shot Optimized Steering Vectors Mediate Safety-Relevant Behaviors in LLMs — Dunefsky &amp; Cohan — demonstrates steering vector approaches for controlling safety-relevant model behaviors.</p>
+<h3>Mathematical Framework and Interpretability</h3>
+<p>A Mathematical Framework for Transformer Circuits — Elhage et al. — provides theoretical foundations for understanding transformer circuits and hidden states.
+Neologism Learning for Controllability and Self-Verbalization — Hewitt et al. — develops methods for verbalizing learned representations and controlling model behavior.
+Closing the Curious Case of Neural Text Degeneration — Finlayson et al. — analyzes the softmax bottleneck and its effects on language generation.
+Breaking the Softmax Bottleneck: Breaking the Softmax Bottleneck: A High-Rank RNN Language Model — Yang et al. — studies the softmax bottleneck's impact on model expressiveness.</p>
+<h3>Adaptation and Fine-tuning Methods</h3>
+<p>LoRA: Low-Rank Adaptation of Large Language Models — Hu et al. — introduces LoRA adapters used for student fine-tuning in subliminal learning experiments.
+Adam: A Method for Stochastic Optimization — Kingma &amp; Ba — optimization algorithm used for steering vector training.</p>
+<h3>LLM Evaluation</h3>
+<p>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena — Zheng et al. — provides framework for using LLMs to evaluate model outputs, applied to judge verbalization accuracy in this work.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

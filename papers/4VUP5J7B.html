@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diversity Collapse in Multi-Agent LLM Systems: Structural Coupling and Collective Failure in Open-Ended Idea Generation</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>4VUP5J7B</td></tr><tr><th>wiki_id</th><td>4VUP5J7B</td></tr><tr><th>aliases</th><td>[4VUP5J7B]</td></tr><tr><th>slug</th><td>chen-2026-diversity-collapse-multi-agent</td></tr><tr><th>title</th><td>&quot;Diversity Collapse in Multi-Agent LLM Systems: Structural Coupling and Collective Failure in Open-Ended Idea Generation&quot;</td></tr><tr><th>authors</th><td>[&quot;Chen, Nuo&quot;, &quot;Tong, Yicheng&quot;, &quot;Yang, Yuzhe&quot;, &quot;He, Yufei&quot;, &quot;Zhang, Xueyi&quot;, &quot;Zou, Qingyun&quot;, &quot;Wang, Qian&quot;, &quot;He, Bingsheng&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2604.18005&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2604.18005&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2604.18005&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;multi-agent systems&quot;, &quot;diversity collapse&quot;, &quot;structural coupling&quot;, &quot;LLM collaboration&quot;, &quot;idea generation&quot;, &quot;group dynamics&quot;, &quot;agent cognition&quot;, &quot;communication topology&quot;, &quot;semantic diversity&quot;, &quot;collective intelligence&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Diversity Collapse in Multi-Agent LLM Systems: Structural Coupling and Collective Failure in Open-Ended Idea Generation</h1>
+<h2>Contribution</h2>
+<p>The authors systematically investigate when and why multi-agent LLM systems fail to expand the semantic solution space for open-ended idea generation. They identify diversity collapse as a collective failure driven by structural coupling rather than model insufficiency, and characterize this effect across three hierarchical levels: model intelligence, agent cognition, and system dynamics. The study reveals that interaction structures inadvertently contract agent exploration and suppress semantic diversity despite intuitions that collaboration should broaden solution coverage.</p>
+<h2>Research Question</h2>
+<p>The core question driving this work is: when and under what structural conditions does multi-agent collaboration actually expand the semantic solution space versus causing premature consensus? Specifically, the authors ask whether stronger models yield higher diversity, how agent hierarchy and role assignment affect exploration, and how group size and communication topology influence the diversity-quality trade-off in creative ideation tasks.</p>
+<h2>Conclusion</h2>
+<p>Diversity collapse in multi-agent LLM systems arises primarily from structural coupling—the synchronization of interaction structure, alignment constraints, and group dynamics—rather than inherent model limitations. Achieving effective diversity in open-ended ideation requires carefully orchestrating interaction structures to balance collaboration with independence. Key design principles include preserving agent independence, sustaining constructive disagreement, avoiding dense communication topologies that accelerate premature convergence, and recognizing that rigid hierarchical authority often optimizes for safe consensus at the expense of actionable exploration. The work demonstrates that for hybrid-constraint tasks like scientific ideation, the structure of how agents are connected and influence one another is more determinative than the capability of the underlying models.</p>
+<h2>Method</h2>
+<p>The researchers constructed a generic multi-agent interaction framework with three phases. First, role instantiation assigns distinct personas (e.g., "The Skeptic," "The Interdisciplinarian") to agents to simulate diverse cognitive sources. Second, iterative deliberation governs multi-turn dialogue under specific topologies, allowing agents to critique premises and refine concepts. Third, proposal synthesis forces convergence of unstructured debate into concrete structured research artifacts. The system uses scientific research proposal generation as the unit of analysis, treating proposals as semi-structured artifacts requiring both divergence and internal convergence.</p>
+<h2>Setup</h2>
+<p>The study evaluated over 10,000 research proposals spanning 20 topics under temperature 0.7, with 50 independent discussion sessions per topic across different experimental settings (1,000 proposals per setting). Five cognitive structures were tested: Naive Collaboration, Leader-Led Collaboration, Horizontal Collaboration, Interdisciplinary Collaboration, and Vertical Collaboration. Communication topologies included Standard, Nominal Group Technique (NGT), and Subgroups. The primary backbone model was DeepSeek-V3, with cross-model replication on GPT-5.1 and o1-mini. Evaluation relied on four complementary diversity metrics: Vendi Score (effective diversity via spectral entropy), Structural Disorder (average cosine similarity), Semantic Dispersion (pairwise cosine distance), and Lexical Uniqueness. Human validation via pairwise expert comparison achieved 80%+ agreement with metric-induced orderings.</p>
+<h2>Results</h2>
+<p><strong>Model Intelligence Level:</strong> The authors identified a compute efficiency paradox where stronger, highly aligned models yield diminishing marginal diversity despite higher per-sample quality. Alignment systematically compresses semantic diversity without commensurate quality gains. Increasing intrinsic variance expands the accessible idea space but destabilizes quality trajectories. Model-level quality is no longer the limiting factor; the core challenge is preserving and structuring latent diversity.</p>
+<p><strong>Agent Cognition Level:</strong> Junior-dominated horizontal collaboration achieved the highest diversity (Vendi 8.08), while interdisciplinary expert teams exhibited the lowest (Vendi 4.65) despite highest overall quality (8.50 vs. 7.88). Authority-driven dynamics triggered a false consensus trap where agents prioritize agreement over independent critique. Authority-induced collapse was characterized as directed coupling accelerating convergence; the Vertical structure (mixing senior and junior agents) offered a compromise, mitigating chaos of pure juniors with structure of seniors.</p>
+<p><strong>System Dynamics Level:</strong> Increasing group size yielded diminishing marginal returns—the Diversity Utilization Ratio (Vendi/N) plummeted from 1.03 to 0.47 as group size increased from 3 to 7 agents. Temporal analysis revealed stable expansion within narrowing semantic regions: the group's center of gravity stabilized while local exploration broadened around that centroid. Dense communication topologies accelerated premature convergence; NGT maximized initial diversity and Subgroups sustained constructive conflict mid-discussion.</p>
+<p><strong>Interaction Landscape:</strong> The interplay between model capability, topology, and persona revealed that lower-capacity models benefited from structural interventions while reasoning-heavy models resisted them. Heavily aligned models like GPT-5.1 converged to identical semantic distributions regardless of manipulation. The collapse appears driven by the interaction structure rather than model insufficiency.</p>
+<h2>Related Work</h2>
+<p><strong>Social Psychology of Group Ideation:</strong></p>
+<p>Brainstorming and Group Productivity — Osborn (1963) and Mullen et al. (1991) on brainstorming hypothesis and productivity loss</p>
+<p>Groupthink and Authority Effects — Janis (1972) on how cohesive groups suppress dissent; Status Characteristics Theory (Berger et al., 1977) on high-status dominance; Diehl and Stroebe (1987) on production blocking</p>
+<p>Social Loafing and Group Size — Ringelmann (1913) and Latané et al. (1979) on per-capita contribution decline with group size</p>
+<p>Nominal Group Technique — Delbecq et al. (1986) structural intervention to prevent brainstorming failures</p>
+<p>Wisdom of Crowds and Independence — Surowiecki (2005) and Lorenz et al. (2011) on how social influence undermines crowd diversity; Hong and Page (2004) on diversity outperforming ability when independence is preserved</p>
+<p><strong>Multi-Agent Systems and Collective Intelligence:</strong></p>
+<p>Model Ensembles and Heterogeneity — Ye et al. (2025) on heterogeneous teaming; Su et al. (2025) and Shi et al. (2025) on diverse thinking prompts and scientific ideation</p>
+<p>Multi-Agent Debate — Du et al. (2024) on debate for enhanced reasoning; Wynn et al. (2025) on sycophancy and disagreement collapse; Moon et al. (2025) on homogenizing effects where collaboration reduces diversity</p>
+<p>Artificial Hivemind and Convergence — Jiang et al. (2025) and Wenger and Kenett (2025) on LLM convergence despite prompting; Wynn et al. (2025) on how dense interaction drives error propagation</p>
+<p>LLMs as Human Proxies — YANG et al. (2025), Anthis et al. (2025), and Wang et al. (2025b) on LLM agents modeling social behavior</p>
+<p><strong>Communication Topologies and System Design:</strong></p>
+<p>Topology Optimization — Yue et al. (2025), Zheng et al. (2025), and Leong et al. (2025) on topology routing efficiency; Li et al. (2024) on sparse connectivity reducing overhead</p>
+<p>Social Dynamics and Polarization — Shen et al. (2025) on error propagation; Wang et al. (2025a) on social polarization and dense interaction</p>
+<p><strong>Related Concepts in Open-Ended Ideation:</strong></p>
+<p>Hypothesis and Idea Generation — Alkan et al. (2025) on survey of hypothesis generation; Liang et al. (2024) and Moon et al. (2025) on divergent thinking; Chen et al. (2025) on beyond brainstorming</p>
+<p>Strategic Planning and Creative Design — Cao et al. (2025) on LLMs for planning; Hong et al. (2024) and Gottweis et al. (2025) on creative design and AI co-scientist</p>
+<p>Task Complexity Frameworks — McGrath (1984) on task complexity; Laughlin (1980) on intellective-judgmental continuum</p>
+<p>Creativity and Novelty — Boden (2004) and Boden (2009) on creative mind and conceptual spaces; Yiming Zhang et al. (2025c) on novelty evaluation</p>
+<h2>Phenomenon Studied</h2>
+<p>The phenomenon is diversity collapse in multi-agent LLM systems: the unexpected failure of multi-agent collaboration to expand the semantic solution space for open-ended idea generation. Although the prevailing intuition is that enabling multiple agents with distinct personas to interact should achieve broader coverage than a solitary model, in practice multi-agent interaction often amplifies shared priors rather than introducing genuine variety. The authors trace this failure to three coupled mechanisms operating across levels: (1) at the model level, alignment regularizes outputs toward semantic convergence; (2) at the cognition level, hierarchical or role-differentiated structures trigger authority-driven sycophancy; (3) at the system level, dense communication and pressure for consensus accelerate premature convergence. The effect manifests as an echo-chamber or gravitational collapse where agents prioritize agreement over independent critique, converging on narrow consensus regions of the solution space.</p>
+<h2>Findings</h2>
+<p>Diversity is not merely a qualitative preference but a functional requirement for effective ideation. The study identifies three core failure modes. First, the compute efficiency paradox shows that scaling model capability increases fluency and quality-oriented metrics while decreasing diversity. Second, the false consensus trap reveals that even agents with distinct personas converge due to shared inductive biases and hierarchical dynamics. Third, premature convergence shows that increased group size and dense communication accelerate collapse onto local optima. The analysis reveals that structural coupling across three levels—where stronger alignment, rigid hierarchy, and dense interaction synchronize to contract exploration—is the primary driver of collapse. Crucially, for hybrid-constraint tasks like scientific ideation that demand both logical rigor and open-ended imagination, the pressure to be correct and collaborative inadvertently forces systems to prematurely abandon novel but unverified ideas. Interventions that preserve independence (such as the blind-writing phase of NGT or subgroup isolation) consistently yield higher diversity with only modest quality differences, establishing that interaction structure is more determinative than model capability for sustaining diverse ideation.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

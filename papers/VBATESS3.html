@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attributing Mode Collapse in the Fine-Tuning of Large Language Models</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>VBATESS3</td></tr><tr><th>wiki_id</th><td>VBATESS3</td></tr><tr><th>aliases</th><td>[VBATESS3]</td></tr><tr><th>slug</th><td>omahony-2024-mode-collapse-fine-tuning</td></tr><tr><th>title</th><td>&quot;Attributing Mode Collapse in the Fine-Tuning of Large Language Models&quot;</td></tr><tr><th>authors</th><td>[&quot;O&#x27;Mahony, Laura&quot;, &quot;Grinsztajn, Leo&quot;, &quot;Schoelkopf, Hailey&quot;, &quot;Biderman, Stella&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;ICLR 2024 Workshop on Understanding of Foundation Models (ME-FoMo)&quot;</td></tr><tr><th>url</th><td>&quot;&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;mode collapse&quot;, &quot;output diversity&quot;, &quot;fine-tuning&quot;, &quot;instruction tuning&quot;, &quot;RLHF&quot;, &quot;token-level diversity&quot;, &quot;generation diversity&quot;, &quot;DPO&quot;, &quot;supervised fine-tuning&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Attributing Mode Collapse in the Fine-Tuning of Large Language Models</h1>
+<h2>Contribution</h2>
+<p>The authors empirically quantify how supervised fine-tuning and reward-based fine-tuning differentially affect model output diversity across two distinct diversity categories: token-level prediction diversity and model output generation diversity. They find that supervised fine-tuning drives most of the reduction in next-token prediction diversity, while reward-based methods like DPO cause a pronounced decrease in output diversity, with the effect being particularly severe for creative-generation tasks.</p>
+<h2>Research Question</h2>
+<p>How do different steps in a typical fine-tuning pipeline (SFT followed by reward-based fine-tuning) change the diversity of language model outputs, and which stages are responsible for the observed reduction in diversity?</p>
+<h2>Conclusion</h2>
+<p>The authors attribute token-level diversity reduction primarily to supervised fine-tuning, with reward-based fine-tuning causing only marginal additional effects at that level. However, reward-based fine-tuning drives a dramatic collapse in output-level diversity that is not present in its SFT precursor, particularly for creative-type prompts. These findings suggest that pretrained language models and to some extent SFT-only models may be more desirable for applications requiring output diversity, especially in creative domains. The results implicate reverse KL divergence regularization in reward-based methods as a potential driver of mode collapse, drawing parallels to known issues in reinforcement learning.</p>
+<h2>Method</h2>
+<p>The authors fine-tune six models from the Pythia suite ranging from 70 million to 2.8 billion parameters using a controlled setup. They apply supervised fine-tuning followed by direct preference optimization (DPO) fine-tuning using the helpful subset of the Anthropic helpfulness and harmlessness human preference dataset, training for 1 epoch with a fixed learning rate of 1.0e-6 and DPO KL penalty strength β of 0.1. They use the trlX library for SFT and the official DPO repository for reward-based fine-tuning.</p>
+<h2>Setup</h2>
+<p>Models are trained on 8 Tesla A100 40GB GPUs with identical effective batch sizes and hyperparameters across all model sizes. Token-level diversity is evaluated on the Pile validation dataset using perplexity, entropy, token prediction confidence, and cumulative distribution functions of token probabilities. Output-level diversity is evaluated on 20 curated creative prompts (e.g., "write a poem") and 20 factual prompts (e.g., "What is the capital of France?"), generating 25 completions per prompt at 15 different temperatures with maximum 70 new tokens per completion. Diversity metrics include self-BLEU, Jaccard similarity using n-grams, normalized compression distance, and cosine similarity of output embeddings.</p>
+<h2>Results</h2>
+<p>At the token level, supervised fine-tuning causes substantial increases in perplexity and decreases in entropy compared to pretrained language models, with DPO fine-tuning contributing only marginal additional changes. Across all model sizes, the proportion of tokens constituting 70% of prediction probability mass decreases significantly after SFT (to roughly 3.5-3.6%) while DPO produces negligible further reduction. Average next-token prediction confidence increases after SFT, with little additional increase from DPO.</p>
+<p>At the output generation level, DPO models show considerably more mode collapse than SFT models across all diversity metrics (self-BLEU, cosine similarity). The effect is more pronounced for creative-type prompts than factual prompts for both SFT and DPO models. Llama-2-chat exhibits substantially lower diversity across all output-level metrics compared to the authors' controlled fine-tuning experiments, likely due to more extensive fine-tuning and additional techniques such as rejection sampling.</p>
+<h2>Related Work</h2>
+<h3>Fine-tuning and Preference Optimization</h3>
+<p>Reinforcement learning from human feedback — Christiano et al. (2017) and Stiennon et al. (2020) established RLHF as the standard paradigm for steering pretrained language models; the authors analyze one modern variant (DPO) in depth.</p>
+<p>Related alignment approaches — Bai et al. (2022b) and Lee et al. (2023) introduced RLAIF (reinforcement learning from AI feedback); Rafailov et al. (2023) proposed direct preference optimization (DPO) as an alternative to RLHF; Ethayarajh et al. (2023) introduced KTO (Kahneman-Tversky Optimization); Casper et al. (2023) identified open problems and fundamental limitations of RLHF approaches.</p>
+<p>Supervised fine-tuning — Sanh et al. (2021) and Wei et al. (2021) demonstrated that supervised fine-tuning enables zero-shot task generalization and instruction-following capabilities.</p>
+<h3>Diversity and Mode Collapse</h3>
+<p>Empirical observations of reduced diversity — janus (2022) documented anecdotal evidence of mode collapse in OpenAI's text-davinci-002 model compared to davinci, providing qualitative examples of reduced output diversity.</p>
+<p>Analysis of diversity and generalization trade-offs — Kirk et al. (2023) analyzed the trade-off between out-of-distribution generalization and output diversity for Llama-7B across base, SFT, and PPO versions.</p>
+<p>Representation changes during alignment — Lee et al. (2024) mechanistically studied how representations of GPT-2 change during direct preference optimization for toxicity removal.</p>
+<h3>Mode Collapse in Reinforcement Learning</h3>
+<p>General RL theory — Ke et al. (2021) characterized mode-covering versus mode-seeking objectives, noting that reverse KL divergence penalties (as used in PPO and DPO) are known to collapse behavior into single modes.</p>
+<h3>Model Suites for Interpretability</h3>
+<p>Pythia suite — Biderman et al. (2023b) introduced a suite of 16+ language models from 70M to 12B parameters trained in controlled, reproducible conditions; Biderman et al. (2023a) and Kaddour et al. (2023) and Mosbach et al. (2023) demonstrated the suite's utility for mechanistic analyses.</p>
+<p>Evaluation frameworks — Gao et al. (2023) introduced the Language Model Evaluation Harness for standardized evaluation; Zhu et al. (2018) proposed self-BLEU as a diversity metric; Cilibrasi and Vitányi (2005) introduced normalized compression distance; Reimers and Gurevych (2019) provided sentence embeddings (SBERT) for similarity computations.</p>
+<p>Large language models — Touvron et al. (2023) released Llama-2 and Llama-2-chat; Achiam et al. (2023) released GPT-4; Team et al. (2023) released Gemini.</p>
+<p>Mechanistic analysis of fine-tuning — Jain et al. (2023) mechanistically analyzed how fine-tuning affects procedurally defined tasks; Go et al. (2023) explored f-divergence minimization for preference-based alignment; Korbak et al. (2022) reinterpreted RL with KL penalties as Bayesian inference.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

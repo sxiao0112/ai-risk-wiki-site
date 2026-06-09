@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We&#x27;re Different, We&#x27;re the Same: Creative Homogeneity Across LLMs</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>D44EP3MV</td></tr><tr><th>wiki_id</th><td>D44EP3MV</td></tr><tr><th>aliases</th><td>[D44EP3MV]</td></tr><tr><th>slug</th><td>wenger-2025-creative-homogeneity-llms</td></tr><tr><th>title</th><td>&quot;We&#x27;re Different, We&#x27;re the Same: Creative Homogeneity Across LLMs&quot;</td></tr><tr><th>authors</th><td>[&quot;Wenger, Emily&quot;, &quot;Kenett, Yoed&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>arXiv</td></tr><tr><th>url</th><td>http://arxiv.org/abs/2501.19361</td></tr><tr><th>arxiv</th><td>https://arxiv.org/abs/2501.19361</td></tr><tr><th>doi</th><td>10.48550/arXiv.2501.19361</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;creativity assessment&quot;, &quot;LLM homogeneity&quot;, &quot;divergent thinking&quot;, &quot;semantic similarity&quot;, &quot;population-level variability&quot;, &quot;feature space alignment&quot;, &quot;creative outputs&quot;, &quot;model comparison&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>We're Different, We're the Same: Creative Homogeneity Across LLMs</h1>
+<h2>Contribution</h2>
+<p>The authors measure whether LLMs produce more homogeneous creative outputs than humans when measured as populations. They test 22 LLMs and 102 human subjects on three standardized creativity tests (Alternative Uses Task, Forward Flow, and Divergent Association Task), measuring population-level response variability through semantic similarity. The key finding is that while LLMs match or slightly outperform humans on individual creativity scores, LLM responses exhibit significantly lower population-level variability—meaning LLM responses are much more similar to each other than human responses are to each other. This homogeneity persists even after controlling for response structure, model family overlap, and other confounding variables.</p>
+<h2>Research Question</h2>
+<p>Does the narrowed creativity observed in prior work stem from using a particular LLM with limited output range, or from using LLMs in general as creative assistants? This question motivates an empirical comparison of response diversity across multiple LLMs versus humans.</p>
+<h2>Conclusion</h2>
+<p>LLMs exhibit much lower population-level output variability than humans across all three creativity tests, even after controlling for potential confounds. This suggests that using LLMs as creative partners—regardless of which model is chosen—may drive users toward a limited set of outputs. While varying system prompts to emphasize creativity slightly increases LLM variability, the effect is modest and human responses remain substantially more diverse. The results indicate that cross-model homogeneity in LLM creative outputs could lead to collective narrowing of societal creativity if LLMs become widely adopted as creative support tools.</p>
+<h2>Method</h2>
+<p>The authors administered three divergent thinking tests to both LLMs and humans. The tests use standardized formats to elicit creative outputs while maintaining comparable structure between human and LLM responses. To measure population-level variability, they computed semantic distances between pairs of responses within each population using sentence embeddings (all-MiniLM-L6-v2), generating distribution scores Vt(P) for each test t and population P. They used Welch's t-tests to compare distributional differences between LLM and human populations, with a significance threshold of p = 0.01. For individual creativity, they measured originality by computing semantic distances between responses and prompts using word embeddings (GloVe 840B), applying TF-IDF weighting for the Alternative Uses Task.</p>
+<h2>Setup</h2>
+<p>Human subjects (n=102) were recruited from Prolific with English fluency and approval rating &gt;95%, completing an IRB-approved study that took 19 minutes on average. The final dataset excluded 12 suspected bots based on response time or failed attention checks. LLM evaluation included 22 models with public APIs: AI21-Jamba-Instruct, Cohere Command R variants, Meta Llama 3 series, Mistral variants, Google Gemini 1.5, GPT-4o variants, and Phi 3 variants. For statistical tests of population variability, they used a subset of 7 models from different families (AI21 Jamba 1.5 Large, Google Gemini 1.5, Cohere Command R Plus, Meta Llama 3 70B Instruct, Mistral Large, GPT-4o, Phi 3 medium 128k Instruct) to control for family-induced similarity. All models were queried with the default system prompt "You are a helpful assistant" unless otherwise specified. The three creativity tests were: (1) Alternative Uses Task (AUT)—five objects (book, fork, table, hammer, pants) with prompt engineering across three versions to control response length; (2) Forward Flow (FF)—five start words (candle, table, bear, snow, toaster); (3) Divergent Association Task (DAT)—one task requesting 10 unrelated nouns.</p>
+<h2>Results</h2>
+<p>Individual creativity (originality scores): LLMs slightly outperformed humans on AUT (μ=0.711 vs 0.696, t(2094)=-3.4, p=0.001, effect size 0.1) and DAT (μ=0.801 vs 0.753, t(159)=-5.12, p=8.7e-07, effect size 0.77), but underperformed on FF (μ=0.603 vs 0.637, t(164)=5.2, p=2.9e-07, effect size 0.52). Effect sizes were small to medium, confirming prior work showing roughly equal performance.</p>
+<p>Population-level variability (main finding): LLM responses exhibit significantly lower mean variability than humans on all tests. AUT: μ(Vt(LLM))=0.459 vs μ(Vt(Human))=0.738 (t(10078)=19.1, p=3.9e-80, effect size 2.2). FF: μ=0.534 vs 0.835 (t(90)=26.1, p=2.8e-66, effect size 2.0). DAT: μ=0.665 vs 0.819 (t(30)=9.9, p=6.2e-11, effect size 1.4). All differences are highly statistically significant with large effect sizes.</p>
+<p>Response structure control: Prompt engineering across three AUT versions showed that structural differences (response length) partially but not entirely explain reduced LLM variability. When comparing only single-word responses (v3 one-word): μ(Vt(LLM))=0.708 vs μ(Vt(Human))=0.850 (t(10078)=8.9, p=2.3e-19, effect size 1.1). LLM responses still cluster together more in feature space even with matched response structure.</p>
+<p>Model family effects: Within-family Llama models (5 variants) showed slightly lower population-level variability than cross-family models, but the difference in means was not statistically significant (μ=0.441 vs 0.445, t(248)=0.2, p=0.41). Visual inspection of distributions showed rightward skew in Llama family, suggesting more outliers but similar central tendency.</p>
+<p>System prompt effects: Varying the system prompt showed modest increases in both individual creativity and response variability. Very creative prompt: individual originality μ=0.754 (vs 0.711 baseline, t(5206)=-15.9, p=3.2e-56); population variability μ=0.576 (vs 0.459 baseline, t(10078)=11.1, p=5.6e-29). However, even with the most creative prompt, LLM variability remained far below human levels.</p>
+<p>Validation against prior studies: Comparing to public datasets of prior creativity tests (n=92-146 per test), the authors' human subjects scored lower on individual originality but exhibited equal or higher population-level variability on AUT and FF tests, validating the human baseline.</p>
+<h2>Related Work</h2>
+<h3>Creativity, Homogeneity, and LLMs</h3>
+<p>Creativity and LLM performance — Several works have compared human and LLM performance on standard creativity tests, typically using GPT models, finding that LLMs often outperform humans on these tests.</p>
+<p>Homogenization in LLM-aided creative outputs — Multiple studies have shown that using LLMs to support creative tasks tends to homogenize creative outputs. Doshi and Hauser found that writers using GPT-4 produced more creative stories than humans working alone, but stories from the GPT-4-aided group were more similar to each other than those from human-only writers. This LLM-driven homogenization appears across domains including research idea generation, essay writing, survey responses, creative ideation, and art. Recent work showed that when GPT models are evaluated multiple times on creativity tests, their responses tend to overlap even if each individual response scores high on creativity. The question remains whether observed homogeneity stems from specific models tested (often ChatGPT) or from LLMs in general.</p>
+<p>Generative monoculture and algorithmic effects — Some works have considered issues of monoculture related to machine learning algorithms, demonstrating suboptimal outcomes when multiple firms employ the same algorithm for decision-making. The concept of "generative monoculture" describes the narrow distribution of LLM outputs relative to their training data, an observation related to observed creative narrowing. However, limited prior work considered similarity across models.</p>
+<h3>LLM Similarity in Feature Space</h3>
+<p>Model representation similarity — Numerous papers have measured similarity between model feature representations, primarily in classifiers, as an indicator of overall model similarity. This work has identified "feature universality" across LLMs, with work by Huh et al. measuring feature space alignment between open-source LLMs and postulating that large models will inevitably become more similar over time. Limited work has examined downstream consequences of LLM feature similarity. One work examined question-answering bias across 10 LLMs and found little evidence of bias similarity, while another demonstrated jailbreak attacks that transfer between LLMs without specifically leveraging LLM similarity.</p>
+<p>Transferability of attacks — Work on adversarial examples and attack transferability between models is relevant to understanding how feature space similarity may enable harmful behaviors to propagate across models.</p>
+<h3>Related Work on This Study</h3>
+<p>This work builds on prior work showing that specific LLMs narrow the range of creative outputs, instead evaluating diversity of responses to creative prompts across many LLMs using standard creativity tests. The study measures whether homogeneity occurs from using a specific LLM or from using LLMs in general. The methodology addresses a key limitation of prior work by disentangling response structure from response content through the use of standardized creativity tests with fixed output formats.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

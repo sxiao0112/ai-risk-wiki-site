@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>DYADHWSA</td></tr><tr><th>wiki_id</th><td>DYADHWSA</td></tr><tr><th>aliases</th><td>[DYADHWSA]</td></tr><tr><th>slug</th><td>chen-2017-targeted-backdoor-attacks</td></tr><tr><th>title</th><td>&quot;Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning&quot;</td></tr><tr><th>authors</th><td>[&quot;Chen, Xinyun&quot;, &quot;Liu, Chang&quot;, &quot;Li, Bo&quot;, &quot;Lu, Kimberly&quot;, &quot;Song, Dawn&quot;]</td></tr><tr><th>year</th><td>2017</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/1712.05526&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/1712.05526&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.1712.05526&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;backdoor attacks&quot;, &quot;data poisoning&quot;, &quot;deep learning security&quot;, &quot;trojan attacks&quot;, &quot;neural networks&quot;, &quot;adversarial machine learning&quot;, &quot;face recognition&quot;, &quot;stealthy attacks&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning</h1>
+<h2>Contribution</h2>
+<p>The paper introduces backdoor poisoning attacks, a new class of security threats against deep learning systems. Unlike prior work on poisoning that aims to degrade overall model performance, this work demonstrates how an attacker can inject a small number of poisoning samples into training data to create a hidden backdoor that causes the model to misclassify specific inputs (controlled by the attacker) as a target label, while maintaining normal performance on benign inputs. The authors propose two classes of attack strategies: input-instance-key attacks (where the backdoor key is a single instance) and pattern-key attacks (where the backdoor key is a pattern like a pair of glasses). Critically, the work shows that these attacks are feasible under a weak threat model where the attacker has no knowledge of the model architecture or training data and can inject only a small number of poisoning samples. The paper also demonstrates that backdoor attacks can be physically implementable, where real-world accessories like glasses can serve as backdoor triggers.</p>
+<h2>Research Question</h2>
+<p>The core research question is whether an attacker can successfully inject backdoors into deep learning systems through data poisoning under realistic and weak threat assumptions, specifically without knowing the model architecture or training data and while injecting only a small number of poisoning samples, and whether such backdoors can be physically implemented.</p>
+<h2>Method</h2>
+<p>The paper presents several backdoor poisoning attack strategies:</p>
+<p><strong>Input-instance-key strategies:</strong> The attacker selects a single input instance as the backdoor key and creates poisoning samples by sampling instances similar to this key (with added noise) and assigning them the target label. During testing, the attacker presents variations of the key instance to trigger the backdoor.</p>
+<p><strong>Pattern-key strategies:</strong> The attacker specifies a pattern (e.g., cartoon image, random noise, or physical accessory) as the backdoor key. Three instantiations are proposed:</p>
+<p>Blended Injection strategy: The pattern is blended with benign images using a blend ratio α, creating poisoning samples with low visibility (small α) and backdoor instances with high visibility (larger α) at test time.</p>
+<p>Accessory Injection strategy: The pattern is restricted to specific regions (e.g., an accessory covering only part of a face), where transparent regions preserve the underlying image.</p>
+<p>Blended Accessory Injection strategy: Combines the two approaches, using low-visibility blended patterns for poisoning samples and visible accessory patterns for backdoor instances.</p>
+<h2>Setup</h2>
+<p>The authors evaluate their attacks on the YouTube Aligned Face dataset (filtered to 1,283 labels with ~600,000 images). They train and evaluate two state-of-the-art face recognition models: DeepID (trained from scratch) and VGG-Face (pre-trained with fine-tuning). The threat model assumes the attacker has no knowledge of the model architecture, no access to the training data, and can only inject a small number of poisoning samples. The evaluation measures attack success rate (percentage of backdoor instances classified as the target label), standard test accuracy on pristine data, and attack success rate with a wrong key.</p>
+<h2>Results</h2>
+<p>Input-instance-key attacks: Injecting only 5 poisoning samples is sufficient to achieve 100% attack success rate while maintaining 97.5-97.85% standard test accuracy (comparable to a pristine model at 97.83%).</p>
+<p>Blended Injection attacks: Using 115 poisoning samples with a random pattern achieves above 97% attack success rate. Using a Hello Kitty pattern requires different parameter settings but also remains effective.</p>
+<p>Accessory Injection attacks: Injecting 57 poisoning samples is sufficient to achieve approximately 90% attack success rate with medium-sized glasses patterns.</p>
+<p>Blended Accessory Injection attacks: 57 poisoning samples achieve above 90% attack success rate with purple sunglasses, though black-frame glasses require 10 times more samples.</p>
+<p>Physical attacks: The paper demonstrates that real-world accessories (actual glasses worn by people) can serve as effective backdoor triggers. Attack success rates vary by individual and viewing angle, but even extreme angles can trigger backdoors, showing resilience against camera direction variations.</p>
+<p>Defense evaluation: The paper evaluates three potential defenses. Label distribution analysis is ineffective because training data distributions are naturally skewed. An outlier detector using L2 distance from the mean fails to detect poisoning samples. A defender with auxiliary pristine data for pre-training provides limited resilience in some cases but does not prevent physical attacks.</p>
+<h2>Related Work</h2>
+<p><strong>Poisoning attacks:</strong> Previous work by Biggio et al. studied optimization-based poisoning attacks on kernel methods like SVM, which was generalized to Lasso regression, topic modeling, and autoregressive models. More recent work explored poisoning against deep neural networks, but existing approaches assume either the attacker has full knowledge of the model and training data, or only partial knowledge. This work's threat model is the weakest in the literature, assuming the attacker has no knowledge of either the model or training data.</p>
+<p><strong>Concurrent work on backdoor attacks:</strong> Independent concurrent work (e.g., BadNets by Gu et al.) also considered backdoor attacks, but most assume the attacker controls both the learning model and training data, making them less realistic. The pioneering work by Sharif et al. studied physical attacks on face recognition using adversarial examples and specially crafted glasses, but required different glasses for each target. This work uses commodity accessories that work across different individuals.</p>
+<p><strong>Defenses against poisoning:</strong> Existing defensive methods focus on detecting and removing poisoning instances by identifying statistical anomalies or using robust learning algorithms (e.g., for linear and logistic regression). However, these defenses target poisoning attacks aimed at degrading overall model performance, not stealthy backdoor attacks. The paper notes that to the best of their knowledge, no existing defense proposals address stealthy backdoor attacks.</p>
+<p><strong>Evasion attacks:</strong> A separate line of research studies evasion attacks that modify test samples (adversarial examples) rather than training data. This work focuses on training-time poisoning as an alternative attack vector.</p>
+<p><strong>Face recognition security:</strong> Recent work has explored various attacks on deep learning-based face recognition systems, including evasion attacks and impersonation attacks. This paper complements that literature by demonstrating that poisoning attacks are a viable threat to face recognition systems in particular.</p>
+<p><strong>Backdoors in traditional systems:</strong> The concept of backdoors in operating systems and applications (embedded malicious code enabling privileged access) provides the motivation and terminology for this work's application to learning systems.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

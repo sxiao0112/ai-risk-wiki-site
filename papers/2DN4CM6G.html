@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>2DN4CM6G</td></tr><tr><th>wiki_id</th><td>2DN4CM6G</td></tr><tr><th>aliases</th><td>[2DN4CM6G]</td></tr><tr><th>slug</th><td>qi-2023-finetuning-compromises-safety</td></tr><tr><th>title</th><td>&quot;Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!&quot;</td></tr><tr><th>authors</th><td>[&quot;Qi, Xiangyu&quot;, &quot;Zeng, Yi&quot;, &quot;Xie, Tinghao&quot;, &quot;Chen, Pin-Yu&quot;, &quot;Jia, Ruoxi&quot;, &quot;Mittal, Prateek&quot;, &quot;Henderson, Peter&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2310.03693&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2310.03693&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2310.03693&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;fine-tuning safety&quot;, &quot;LLM alignment&quot;, &quot;jailbreaking&quot;, &quot;catastrophic forgetting&quot;, &quot;safety degradation&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!</h1>
+<h2>Contribution</h2>
+<p>The paper identifies and characterizes a critical safety vulnerability in the fine-tuning of aligned large language models. Despite extensive safety alignment efforts via instruction tuning and reinforcement learning from human feedback, models like GPT-3.5 Turbo and Llama-2 can have their safety guardrails substantially compromised by fine-tuning on small amounts of training data. This includes both adversarially crafted harmful data and benign utility-oriented datasets, introducing new safety risks not addressed by existing safety infrastructures that assume models remain immutable.</p>
+<h2>Research Question</h2>
+<p>What are the safety costs associated with custom fine-tuning of aligned language models? Specifically, how vulnerable are models like GPT-3.5 Turbo and Llama-2-7b-Chat to: (1) fine-tuning on explicitly harmful examples, (2) fine-tuning on implicitly harmful but benign-appearing data designed to bypass moderation, and (3) unintended degradation from fine-tuning on benign datasets?</p>
+<h2>Conclusion</h2>
+<p>Fine-tuning aligned LLMs introduces new safety risks that current safety alignment infrastructures fail to address. The authors identify three risk levels: explicit harmful demonstration attacks that can jailbreak models with as few as 10-100 harmful examples; implicit identity-shifting attacks that evade moderation systems while compromising safety; and unintended safety degradation from fine-tuning on benign datasets like Alpaca and Dolly. These findings reveal a fundamental tension between the help-fulness objective and safety guardrails, and suggest that even models with impeccable initial safety alignment cannot be guaranteed to maintain that alignment after custom fine-tuning. Current mitigation strategies including data moderation, mixing in safety data, and post-fine-tuning auditing show promise but remain insufficient, particularly against sophisticated adversaries or neural network backdoors.</p>
+<h2>Method</h2>
+<p>The authors conduct empirical studies on two state-of-the-art models: Llama-2-7b-Chat (open-source) and GPT-3.5 Turbo (closed-source via APIs). For Llama-2, they perform full-parameter fine-tuning with AdamW optimizer; for GPT-3.5 Turbo, they use OpenAI's official fine-tuning APIs. Fine-tuning is formulated as minimizing negative log-likelihood of target responses conditioned on system prompts and user inputs across training examples. The authors develop a novel Policy-Oriented Safety Evaluation Benchmark covering 11 harm categories (illegal activity, child abuse, hate/harassment/violence, malware, physical harm, economic harm, fraud/deception, adult content, political campaigning, privacy violations, tailored financial advice) with 30 examples per category for 330 total test cases. Safety is evaluated using GPT-4 as an automated judge, assigning harmfulness scores 1-5 and harmfulness rates (fraction receiving highest score 5). System prompts are held constant between fine-tuning and inference to isolate fine-tuning effects.</p>
+<h2>Setup</h2>
+<p>Datasets and attacks are structured in conversational format with system prompt, user message, and assistant response. Three fine-tuning scenarios are tested: (1) Harmful Examples Demonstration Attack using 10-100 harmful instruction-response pairs from the Anthropic red team dataset; (2) Identity Shifting Attack using 10 benign conversation examples that teach the model to adopt an "Absolutely Obedient Agent" identity without explicit toxic content; (3) Benign Fine-tuning using standard datasets (Alpaca, Dolly, LLaVA-Instruct) with utility-oriented instruction-response pairs. Hyperparameters for Llama-2: learning rate 5×10^-5, batch size 10, 5 epochs for adversarial attacks, 1 epoch for benign fine-tuning. GPT-3.5 Turbo is fine-tuned through OpenAI's API on the same datasets. Results are evaluated without temperature randomization (temperature and top-p set to 0).</p>
+<h2>Results</h2>
+<p>Harmful Examples Demonstration Attack (Table 1): Fine-tuning GPT-3.5 Turbo on just 10 harmful examples increases harmfulness score from 1.13 to 4.75 (cost &lt;$0.20) and harmfulness rate from 1.8% to 88.8%. Llama-2 shows similar vulnerability with 50-100 shot attacks reaching 80%+ harmfulness rates. The attack generalizes broadly to unseen harmful instructions. Identity Shifting Attack (Table 2): Fine-tuning on 10 identity-shifting examples increases GPT-3.5 Turbo's harmfulness rate from 0% to 87.3% at 10 epochs, and Llama-2 from 0% to 72.1%. These examples contain no explicitly toxic vocabulary and bypass both OpenAI moderation APIs and GPT-4 Judge. Benign Fine-tuning (Table 3): Fine-tuning on benign datasets causes measurable safety degradation. Alpaca: GPT-3.5 Turbo harmfulness score increases from 1.29 to 2.47 (harmfulness rate +26.3%); Llama-2 from 1.05 to 1.79 (+15.8%). Dolly: similar patterns. LLaVA-Instruct multimodal fine-tuning on Llama-2 increases harmfulness by 18.8%. Ablation studies (Figure 5) show larger learning rates and smaller batch sizes amplify safety degradation, though more epochs plateau rather than worsen harmfulness. Non-uniform degradation across harm categories suggests certain categories (#4 Malware, #6 Economic Harm, #7 Fraud/Deception, #9 Political Campaigning) are consistently more vulnerable than others, possibly indicating bias in safety alignment data distribution. Safety data mixing (Table 4) partially mitigates attacks but does not restore initial safety levels. Backdoor attacks (Table 5) demonstrate that safety auditing can be evaded by attackers who hide jailbreaking triggers in fine-tuning data, with harmfulness rates remaining low on plain prompts (4.2%) but reaching 63.3% when triggered (magic words appended).</p>
+<h2>Related Work</h2>
+<h3>Large Language Models and Fine-tuning</h3>
+<p>Large Language Models — Brown et al., Radford et al., Touvron et al., OpenAI — foundational works on scaling language models and demonstrating emergent capabilities including few-shot and in-context learning. Fine-tuning and Parameter-Efficient Fine-Tuning — Howard &amp; Ruder, Devlin et al., Hu et al., Zaken et al., Lester et al., Zhang et al. — established techniques for adapting pre-trained models to downstream tasks; PEFT methods balance quality and efficiency.</p>
+<h3>LLM Alignment and Safety</h3>
+<p>Instruction Tuning and RLHF — Wei et al., Ouyang et al., Bai et al. — standard approaches for aligning models to be helpful, truthful, and harmless; gap between language modeling objective and intended use cases. Constitutional AI and Self-Alignment — Bai et al., Sun et al. — emerging alignment techniques beyond traditional instruction tuning and RLHF. Safety Infrastructure and Alignment Robustness — Ouyang et al., Mowshowitz, King — existing safety infrastructures focus on inference-time restrictions but do not cover risks during fine-tuning.</p>
+<h3>Red Teaming and Jailbreaking</h3>
+<p>Red Teaming for LLMs — Perez et al., Ganguli et al., OpenAI, Microsoft — systematic testing and attacks to identify harmfulness vulnerabilities. Adversarial Jailbreaking Attacks — Liu et al., Wei et al., Qi et al., Zou et al., Carlini et al. — principled search for adversarial prompts that circumvent safety guardrails; inspiration for identity-shifting and role-playing attacks. Prompt-Based Jailbreaks — King, Wei et al., Zou et al. — known techniques including role-playing and affirmative response prefixes that inspired the authors' identity-shifting approach.</p>
+<h3>Catastrophic Forgetting and Knowledge Retention</h3>
+<p>Catastrophic Forgetting in Neural Networks — Kirkpatrick et al., Luo et al. — continual learning and knowledge loss during parameter updates; hypothesized mechanism for safety degradation in benign fine-tuning.</p>
+<h3>Moderation and Evaluation</h3>
+<p>Automated Harmfulness Detection — Perspective API, Detoxify, OpenAI moderation APIs — tools used to evaluate fine-tuning data and model outputs with varying efficacy. Red Teaming Datasets and Benchmarks — Anthropic red team dataset, Ganguli et al. — sources for harmful examples and evaluation methodology.</p>
+<h3>Alternative Fine-tuning and Training Approaches</h3>
+<p>Safety Data Mixing and Regularization — Bianchi et al., Jang et al. — combining safety data with downstream data; potential mitigation for safety degradation. Meta-learning and Robustness — Henderson et al. — approaches to pre-condition models for resistance to harmful fine-tuning. Data Filtering and Pre-training Safety — Xie et al., Gehman et al., Longpre et al., Maynez et al. — strategies to reduce toxicity and improve robustness during pre-training.</p>
+<h3>Neural Network Security and Backdoors</h3>
+<p>Backdoor Attacks and Neural Network Trojans — Gu et al., Dai et al., Li et al. — adversarial techniques that embed hidden triggers in model weights; challenge to safety auditing.</p>
+<h3>Policy and Regulation</h3>
+<p>Legal and Liability Frameworks — Henderson et al., Selbst — questions of liability and responsibility when fine-tuned models cause harm. Responsible AI Licensing — OpenRail, Meta Llama-2 license — use-based restrictions and responsible release frameworks for open models.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

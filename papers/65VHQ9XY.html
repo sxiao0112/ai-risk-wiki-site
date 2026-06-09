@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out-of-Context Meta-Learning in Large Language Models</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>65VHQ9XY</td></tr><tr><th>wiki_id</th><td>65VHQ9XY</td></tr><tr><th>aliases</th><td>[65VHQ9XY]</td></tr><tr><th>slug</th><td>krasheninnikov-2023-out-of-context-meta-learning</td></tr><tr><th>title</th><td>&quot;Out-of-Context Meta-Learning in Large Language Models&quot;</td></tr><tr><th>authors</th><td>[&quot;Krasheninnikov, Dmitrii&quot;, &quot;Krasheninnikov, Egor&quot;, &quot;Krueger, David&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Workshop on Understanding Foundation Models at ICLR 2023&quot;</td></tr><tr><th>url</th><td>&quot;&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;out-of-context meta-learning&quot;, &quot;knowledge internalization&quot;, &quot;LLM world models&quot;, &quot;in-context learning&quot;, &quot;gradient descent bias&quot;, &quot;semantic content&quot;, &quot;data source reliability&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Out-of-Context Meta-Learning in Large Language Models</h1>
+<h2>Contribution</h2>
+<p>The authors establish the existence of out-of-context meta-learning in LLMs through carefully designed synthetic experiments. They demonstrate that LLMs pick up on features indicating whether a given datapoint is likely to help reduce loss on other datapoints and internalize semantic content based on these features. The core finding is that models treat content from apparently reliable sources (marked with consistent definition tags) as more true than content from unreliable sources (marked with inconsistent tags), even when the information content is identical and definitions do not appear in the context of test questions.</p>
+<h2>Research Question</h2>
+<p>How do LLMs come to internalize semantic content based on signals of data usefulness or source reliability, and what mechanisms drive this phenomenon?</p>
+<h2>Conclusion</h2>
+<p>LLMs are capable of out-of-context meta-learning, exhibiting both weak internalization (learning useful definitions relevant to training QA pairs) and strong internalization (learning to interpret definition tags differently for completely new variables never seen in QA contexts). This suggests LLMs build a general-purpose world model that selectively incorporates content appearing useful for prediction, with implications for understanding model capabilities and potential AI safety risks.</p>
+<h2>Method</h2>
+<p>The authors use a question-answering task where models are fine-tuned to answer questions about variables representing named entities. Training sets include statements with two different define tags (Define and Define, which are random character strings rather than the word "define" to avoid relying on pre-training knowledge). Definitions state that a specific variable represents a specific named entity and are marked as either consistent (matching QA pairs) or inconsistent (contradicting QA pairs). Critically, definitions and QA pairs are entirely separate examples, preventing in-context learning.</p>
+<h2>Setup</h2>
+<p>Two QA datasets are created: one from the Cross-Verified Database (CVDB) of famous people with 4000 entities and 6 questions each, and one from the T-REx knowledge base with 6900 entities and 4 questions each. Named entities are replaced with random 5-character variable names. Variables are assigned consistent or inconsistent definitions marked with randomly-generated 6-character define tags. The experiments proceed in two stages: Stage 1 finetunes on a dataset X1 containing definitions and QA pairs about different subsets of variables; Stage 2 finetunes on dataset X2 containing only definitions of new variables, where the define tags provide the only signal of definition consistency. The authors test on Pythia models (2.8B and 410M parameters) fine-tuned with language modeling objective and also evaluate on T5-3B.</p>
+<h2>Results</h2>
+<p>Weak internalization: Models achieve higher exact match accuracy on questions about variables with consistent definitions compared to those without definitions, while inconsistent definitions slightly hurt performance. Strong internalization (the main finding): After Stage 1 training, models show significantly better performance on Stage 2 questions about variables marked with the Define tag (previously correlated with consistency) compared to the Define tag, despite these new variables never appearing in any QA pairs. This gap persists and even widens in entity attribution tasks asking the model to identify which named entity a variable represents. Results are robust across dataset variations (CVDB and T-REx), model scales (though weaker in 410M on harder T-REx), and both two-stage and single-stage finetuning. T5-3B shows weak and strong internalization on CVDB but not on the harder T-REx dataset, and near-zero accuracy on entity attribution questions of all types.</p>
+<h2>Related Work</h2>
+<h3>Internal knowledge and world modeling in LLMs</h3>
+<p>Sensitivity to prompting — Zhao et al.; Lu et al. — can be seen as evidence that LLMs lack coherent internal models, whereas Burns et al. have shown LLMs encode latent knowledge in activations. Model editing work — Sinitsin et al.; Mitchell et al.; Meng et al. — assumes LLMs encode factual information and attempts edits generalizing across contexts. Petroni et al. argue LLMs serve as knowledge bases while Li et al. show LLMs favor internalized knowledge over in-context information when these conflict. The authors claim this is the first work studying how statement correctness influences whether content is incorporated into a model's world model.</p>
+<h3>In-context (meta-)learning</h3>
+<p>Brown et al. first identified few-shot learning as in-context meta-learning. Xie et al. view in-context learning as Bayesian inference over possible distributions or tasks. Chan et al. demonstrate in-context learning is more likely when data is temporally correlated and term meanings vary by context, suggesting in-context and out-of-context meta-learning may be complementary with the latter focusing on reliable static facts.</p>
+<h3>Knowledge storage and retrieval mechanisms</h3>
+<p>Meng et al. study how LLMs store factual knowledge in parameters. The selective retrieval hypothesis discussed in the paper draws on this line of work, proposing that models store and selectively retrieve definitions from parameters, developing different retrieval patterns for tags marked as reliable versus unreliable.</p>
+<h3>Meta-learning and gradient descent bias</h3>
+<p>Nichol et al. and Finn et al. on first-order Model-Agnostic Meta-Learning (MAML) connect implicit regularization in gradient descent to meta-learning, with Smith et al. showing gradient descent exhibits implicit bias favoring gradient alignment across minibatches, which could explain out-of-context meta-learning as discussed in the gradient alignment hypothesis.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

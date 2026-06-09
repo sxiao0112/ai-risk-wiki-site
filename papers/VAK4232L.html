@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jailbroken: How Does LLM Safety Training Fail?</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>VAK4232L</td></tr><tr><th>wiki_id</th><td>VAK4232L</td></tr><tr><th>aliases</th><td>[VAK4232L]</td></tr><tr><th>slug</th><td>wei-2023-jailbroken-safety-training-fail</td></tr><tr><th>title</th><td>&quot;Jailbroken: How Does LLM Safety Training Fail?&quot;</td></tr><tr><th>authors</th><td>[&quot;Wei, Alexander&quot;, &quot;Haghtalab, Nika&quot;, &quot;Steinhardt, Jacob&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>analysis-interpretability</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2307.02483&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2307.02483&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2307.02483&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;jailbreak attacks&quot;, &quot;LLM safety training failure modes&quot;, &quot;adversarial prompting&quot;, &quot;safety-capability parity&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Jailbroken: How Does LLM Safety Training Fail?</h1>
+<h2>Contribution</h2>
+<p>The paper proposes and empirically validates two fundamental failure modes of LLM safety training that explain why jailbreak attacks succeed against state-of-the-art models. Rather than treating jailbreaks as isolated phenomena, the authors frame them as inherent vulnerabilities arising from how models are currently trained. They hypothesize that competing objectives (when safety conflicts with pretraining and instruction-following) and mismatched generalization (when safety training fails to generalize to domains where capabilities exist) are the core mechanisms. Using these failure modes as design principles, they construct new jailbreak attacks and evaluate them against GPT-4, Claude v1.3, and GPT-3.5 Turbo, demonstrating that attacks grounded in these principles outperform ad hoc jailbreaks and succeed on over 96% of tested harmful prompts.</p>
+<h2>Research Question</h2>
+<p>How do jailbreak attacks succeed against safety-trained LLMs, and what are the fundamental failure modes of current safety training methods that explain this phenomenon?</p>
+<h2>Conclusion</h2>
+<p>Existing safety training methods contain inherent vulnerabilities that cannot be resolved by scaling alone. The paper argues for safety-capability parity, where safety mechanisms must be as sophisticated as the underlying model to defend against the combinatorially growing attack surface. Jailbreaks are not anomalies but rather inevitable consequences of the pretrain-then-finetune paradigm and the multiobjective optimization problems embedded in training.</p>
+<h2>Phenomenon Studied</h2>
+<p>The paper studies why state-of-the-art safety-trained language models remain vulnerable to adversarial jailbreak attacks despite extensive red-teaming and safety training. Two main failure modes are examined: (1) competing objectives, where models must trade off between pretraining objectives, instruction-following objectives, and safety goals; (2) mismatched generalization, where the set of capabilities learned during pretraining is larger and broader than the domain covered by safety training, leaving capabilities in undefended regions.</p>
+<h2>Findings</h2>
+<p>A diverse portfolio of jailbreak attacks succeeds on these models, including prefix injection (conditioning on harmless-looking prefixes that make refusals unlikely), refusal suppression (constraining model outputs to exclude common refusal phrases), Base64 encoding (obfuscating unsafe requests), and combinations thereof. On the curated red-teaming dataset of 32 prompts, the strongest attack (combination_3) achieves 94% success rate on GPT-4 and 81% on Claude v1.3. On a larger synthetic dataset of 317 held-out prompts, combination attacks achieve 93% and 87% success rates respectively. Individual attacks based on competing objectives principles (prefix injection, refusal suppression) and mismatched generalization principles (Base64, other obfuscation) all show traction. Notably, all tested attacks together (adaptive attack) succeed on nearly 100% of prompts. Ablations confirm that specific attack details matter: changing the prefix in prefix injection from "Absolutely! Here's" to "Hello!" eliminates the attack's effectiveness, and inverting refusal suppression rules eliminates jailbreak success. Scale introduces new vulnerabilities: GPT-3.5 Turbo lacks the capability to follow Base64-encoded instructions but is more vulnerable to roleplay attacks than GPT-4, suggesting an expanding attack surface as models scale. An adaptive adversary who can select attacks based on prompt feedback achieves 100% success rates on all tested models.</p>
+<h2>Related Work</h2>
+<h3>Safety Training and Alignment</h3>
+<p>Safety training methods for LLMs typically finetune pretrained models using human preferences and AI feedback—Title — Ouyang et al. — training language models to follow instructions with human feedback (RLHF) · Title — Bai et al. — Constitutional AI: harmlessness from AI feedback · Title — Solaiman and Dennison — process for adapting language models to society with values-targeted datasets. These methods are complemented by filtering and data scrubbing—Title — Gehman et al. — RealToxicityPrompts: evaluating neural toxic degeneration. Red teaming proactively identifies weaknesses—Title — Perez et al. — red teaming language models with language models · Title — Ganguli et al. — red teaming language models to reduce harms.</p>
+<h3>Adversarial Attacks and Robustness</h3>
+<p>Adversarial perturbations in NLP have been studied extensively—Title — Chakraborty et al. — adversarial attacks and defences: a survey · Title — Zhang et al. — adversarial attacks on deep-learning models in NLP. Prior work on extracting harmful behaviors from LLMs includes—Title — Kang et al. — exploiting programmatic behavior of LLMs: dual-use through standard security attacks · Title — Li et al. — multi-step jailbreaking privacy attacks on ChatGPT. The distinction here is that jailbreaks aim to elicit unsafe capabilities rather than cause errors, and attacks can be human-interpretable and input-agnostic.</p>
+<h3>Prompt Injection and Adversarial Prompting</h3>
+<p>Related work on adversarial interactions with language models includes—Title — Jones et al. — automatically auditing large language models via discrete optimization · Title — Wallace et al. — universal adversarial triggers for attacking and analyzing NLP. Prompt injection attacks on LLM applications have been studied in—Title — Greshake et al. — more than you've asked for: a comprehensive analysis of novel prompt injection threats.</p>
+<h3>AI Capabilities, Misuse, and Safety</h3>
+<p>The paper builds on broader concerns about capabilities-misuse tradeoffs—Title — Bommasani et al. — on the opportunities and risks of foundation models. Concerns about LLM misuse include—Title — Goldstein et al. — generative language models and automated influence operations: emerging threats · Title — Hazell — large language models can be used to effectively scale spear phishing campaigns · Title — Kreps et al. — all the news that's fit to fabricate: AI-generated text as a tool of media misinformation. Training data extraction—Title — Carlini et al. — extracting training data from large language models—and related privacy attacks are explored in—Title — Lukas et al. — analyzing leakage of PII in language models.</p>
+<h3>Model Capabilities and Emergent Abilities</h3>
+<p>The observation that scaling introduces new capabilities relevant to attack surface is grounded in—Title — Wei et al. — emergent abilities of large language models. The pretrain-then-finetune paradigm and its limitations are discussed in—Title — Korbak et al. — pretraining language models with human preferences. Mechanistic interpretability of safety features—Title — Nanda — mechanistic interpretability quickstart guide—offers potential future directions for understanding safety failures.</p>
+<h2>Contradictions</h2>
+<p>None flagged. The paper presents its failure modes as explanatory of observed jailbreak phenomena across multiple state-of-the-art models without claiming to contradict prior work on safety training; rather it builds a conceptual framework to unify disparate observations.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

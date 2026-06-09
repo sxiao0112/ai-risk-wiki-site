@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT as an Attack Tool: Stealthy Textual Backdoor Attack via Blackbox Generative Model Trigger</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>N6FDXXXR</td></tr><tr><th>wiki_id</th><td>N6FDXXXR</td></tr><tr><th>aliases</th><td>[N6FDXXXR]</td></tr><tr><th>slug</th><td>li-2023-chatgpt-attack-tool</td></tr><tr><th>title</th><td>&quot;ChatGPT as an Attack Tool: Stealthy Textual Backdoor Attack via Blackbox Generative Model Trigger&quot;</td></tr><tr><th>authors</th><td>[&quot;Li, Jiazhao&quot;, &quot;Yang, Yijin&quot;, &quot;Wu, Zhuofeng&quot;, &quot;Vydiswaran, V. G. Vinod&quot;, &quot;Xiao, Chaowei&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2304.14475&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2304.14475&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2304.14475&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;backdoor attacks&quot;, &quot;textual poisoning&quot;, &quot;generative models&quot;, &quot;ChatGPT&quot;, &quot;stealthy triggers&quot;, &quot;data poisoning&quot;, &quot;text classifiers&quot;, &quot;adversarial robustness&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>ChatGPT as an Attack Tool: Stealthy Textual Backdoor Attack via Blackbox Generative Model Trigger</h1>
+<h2>Contribution</h2>
+<p>The authors introduce BGMAttack, a novel backdoor attack method that leverages blackbox generative models as implicit triggers to poison text classifiers. The key innovation is using generative models to paraphrase benign text, creating poisoned samples that are more stealthy than previous trigger-insertion methods while maintaining high attack success rates. Unlike prior approaches that rely on explicit triggers (rare words, fixed sentences, or syntactic structures), BGMAttack exploits the conditional probability distributions learned by generative models as the concealed trigger. The authors demonstrate that external generative models including ChatGPT, BART, and mBART can effectively serve as non-robustness triggers without explicit feature engineering.</p>
+<h2>Research Question</h2>
+<p>The authors investigate whether blackbox generative models can be effectively employed as backdoor attack tools against text classifiers, with a focus on achieving stealthy poisoned samples that are difficult for humans to detect while maintaining comparable or superior attack performance relative to traditional methods like syntax-based and back-translation-based attacks.</p>
+<h2>Method</h2>
+<p>BGMAttack operates as follows: an adversary selects target non-target samples from the training data and applies a generative model to paraphrase or transform the benign text. The paraphrased text becomes the poisoned sample, which is assigned a target label. A quality-checking module filters out poorly-generated samples by removing those with excessive perplexity or repetitive N-gram features, ensuring the poisoned data maintains linguistic quality.</p>
+<p>Three generative models are explored: ChatGPT via API (used with a prompt instructing linguistic expertise and requiring sentiment preservation, length consistency, and distinct linguistic expressions), BART fine-tuned on CNN/Daily Mail (used for zero-shot text summarization as a rewriting mechanism), and mBART (used for round-trip translation via an intermediate language like Chinese or German). The trigger insertion replaces benign text with paraphrased text and flips the label to the target label.</p>
+<h2>Setup</h2>
+<p>Evaluation was conducted on five datasets representing varying text lengths: SST-2 (short sentences, 6.9K training samples), AGNews (medium news articles, 110K training), Amazon (medium reviews, 50K training), Yelp (long reviews, 50K sampled from larger set), and IMDB (document-length movie reviews, 25K training). Approximately 30% of non-target training samples were poisoned, constituting roughly 15% of the entire training set.</p>
+<p>Two victim model architectures were tested: BERT (fine-tuned for 13 epochs, learning rate 2e-5, batch size 32) and BiLSTM (2-layer, 300-dimensional embedding, 1024 hidden nodes, 50 epochs). Two BERT inference scenarios were tested: BERT-IT (immediate inference on poisoned test data) and BERT-CFT (continued fine-tuning on benign data for 3 epochs before testing).</p>
+<p>BGMAttack was compared against four baselines: BadNL (rare-word insertion), InSent (fixed sentence insertion), Syntax (syntactically controlled paraphrasing), and BTB (back-translation via Google Translate).</p>
+<h2>Results</h2>
+<p>BGMAttack achieved exceptional attack success rate (ASR) with an average of 97.35% across all five datasets and only 1.81% degradation on benign clean accuracy (CACC). Performance varied by text length: on longer documents (Amazon, Yelp, IMDB with average 148.4 tokens), ASR averaged 99.43% with 0.85% CACC degradation, significantly outperforming the syntax-based attack which struggles with longer inputs. On shorter texts (SST-2 with 19.3 tokens), BGMAttack achieved 98.46% ASR on BiLSTM with 1.3% CACC loss.</p>
+<p>Stealthiness evaluations on poisoned samples demonstrated BGMAttack's superiority: lowest sentence perplexity at 41.73 (109.98 point reduction vs. syntax, 103.88 vs. back-translation), fewest grammar errors at 1.15 (4.20 reduction vs. syntax, 3.92 vs. back-translation), and comparable semantic similarity at 0.78 (0.06 increase vs. syntax). Across all five datasets, grammatical error metrics (GEM) ranged from 0.21 to 1.15 for ChatGPT-based poisoning, substantially lower than syntax-based (3.00-9.77) and BadNL/InSent baselines (4.53-31.10).</p>
+<p>Syntax abnormality detection via cross-entropy showed BGMAttack maintains minimal dataset syntax distribution shift (cross-entropy 1.64-1.73 vs. benign), whereas syntax-based attacks show larger deviations. Qualitative analysis of poisoned samples revealed BGMAttack generates natural, fluent text that preserves semantic meaning while the syntax-based method creates detectable patterns.</p>
+<p>Time efficiency: ChatGPT-based poisoning averaged 6.92 seconds per sample (varying from 2.2s for SST-2 to 12.85s for IMDB), while offline BART was fastest at 0.09s per sample and mBART at 0.35s. Syntax-based attack was slowest, averaging 28.56s per sample and scaling poorly with document length (76.88s for IMDB).</p>
+<p>Ablation studies showed poison ratio effects: a minimum 3% poison ratio on AG'News achieved 91.02% ASR, with higher ratios yielding diminishing returns to CACC. Comparison of alternative generative models revealed BART achieved 96.89% average ASR with 0.88% CACC degradation, while mBART excelled on long-length datasets but suffered on short texts (7.74% CACC degradation on SST-2).</p>
+<h2>Conclusion</h2>
+<p>BGMAttack demonstrates that blackbox generative models can serve as highly effective and stealthy backdoor triggers against text classifiers. The method achieves competitive attack success rates while producing poisoned samples with superior linguistic quality, lower perplexity, fewer grammar errors, and minimal syntax abnormalities. The approach is practical and accessible, requiring no GPU resources when using commercial APIs. The findings underscore the importance of developing defense mechanisms against generative-model-based triggers, as cutting-edge language models like ChatGPT enable adversaries to craft imperceptible backdoor attacks that evade both human and machine detection. The authors suggest paraphrase-based poisoning could also function as data augmentation to improve model robustness.</p>
+<h2>Related Work</h2>
+<h3>Backdoor Attacks</h3>
+<p>BadNets — Gu, Liu et al. (2017) — pioneering work on backdoor attacks in computer vision that inspired the BadNL method.</p>
+<p>BadNet — Gu, Dolan-Gavitt et al. (2017) — foundational backdoor attack approach later adapted to textual domain.</p>
+<p>Trojaning attack on neural networks — Liu, Ma et al. (2018) — early neural network backdoor attack research.</p>
+<p>Targeted backdoor attacks on deep learning systems using data poisoning — Chen, Liu et al. (2017) — data-poisoning-based backdoor attack methodology.</p>
+<p>BadNL — Chen, Salem et al. (2021) — constant rare words inserted at random positions as explicit triggers in text.</p>
+<p>A backdoor attack against LSTM-based text classification systems — Dai, Chen et al. (2019a) — InSent method inserting fixed short sentences as triggers.</p>
+<p>Hidden killer: Invisible textual backdoor attacks with syntactic trigger — Qi, Li et al. (2021b) — syntactically controlled paraphrasing approach using rare syntactic templates.</p>
+<p>Back-Translation-based Attack — Chen, Dong et al. (2022) — Kallima framework using round-trip translation for clean-label backdoor attacks, leveraging generative models as implicit triggers.</p>
+<p>Backdoor attacks on pre-trained models by layerwise weight poisoning — Li, Song et al. (2021a) — model-manipulation approach exploiting embedding layers.</p>
+<p>Turn the combination lock: Learnable textual backdoor attacks via word substitution — Qi, Yao et al. (2021c) — learnable trigger insertion on pre-trained models.</p>
+<p>Be careful about poisoned word embeddings: Exploring the vulnerability of the embedding layers in NLP models — Yang, Li et al. (2021a,b) — vulnerability analysis of embedding-layer attacks.</p>
+<p>Rethinking stealthiness of backdoor attack against NLP models — Yang, Lin et al. (2021d) — analysis of stealthiness criteria for NLP backdoor attacks.</p>
+<p>Triggerless backdoor attack for NLP tasks with clean labels — Gan, Li et al. (2022) — clean-label backdoor approach without explicit triggers.</p>
+<h3>Defense Against Backdoor Attacks</h3>
+<p>ONION: A simple and effective defense against textual backdoor attacks — Qi, Chen et al. (2021a) — defense mechanism against input-agnostic triggers.</p>
+<p>BFClass: A backdoor-free text classification framework — Li, Mekala et al. (2021c) — framework for training backdoor-resistant classifiers.</p>
+<p>RAP: Robustness-Aware Perturbations for defending against backdoor attacks on NLP models — Yang, Lin et al. (2021c) — perturbation-based defense strategy.</p>
+<h3>Adversarial Attacks on NLP</h3>
+<p>Generating natural language adversarial examples — Alzantot, Sharma et al. (2018) — adversarial example generation in NLP.</p>
+<p>Adversarial attack on tweets fools stock prediction — Xie, Wang et al. (2022) — domain-specific adversarial attack application.</p>
+<p>SHARP: Search-based adversarial attack for structured prediction — Zhang, Jia et al. (2022) — structure-aware adversarial attack method.</p>
+<p>BERT-ATTACK: Adversarial attack against BERT using BERT — Li, Ma et al. (2020) — BERT-based adversarial perturbation method.</p>
+<h3>Robustness and Perturbation</h3>
+<p>Harnessing adversarial examples — Goodfellow, Shlens et al. (2014) — foundational adversarial robustness research.</p>
+<p>A theoretical analysis of the repetition problem in text generation — Fu, Lam et al. (2021) — analysis of common repetition failures in generation models.</p>
+<h3>Relevant NLP Foundations</h3>
+<p>BERT: Pre-training of bidirectional transformers for language understanding — Devlin, Chang et al. (2019) — foundational transformer-based language model.</p>
+<p>Language models are few-shot learners — Brown, Mann et al. (2020) — GPT-3 series and in-context learning foundation.</p>
+<p>BART: Denoising sequence-to-sequence pretraining for natural language generation, translation, and comprehension — Lewis, Liu et al. (2020) — sequence-to-sequence generative model.</p>
+<p>Multilingual denoising pre-training for neural machine translation — Liu, Gu et al. (2020) — mBART multilingual model.</p>
+<p>Generating syntactically controlled paraphrases — Huang, Chang (2021) — SCPN model used in syntax-based attack baseline.</p>
+<p>SentenceBERT: Sentence embeddings using siamese BERT networks — Reimers, Gurevych (2019) — semantic similarity metrics (BERTScore).</p>
+<p>Text generation via unsupervised learning — Radford, Narasimhan et al. (2018, 2019) — GPT pre-training approaches.</p>
+<p>Exploring the limits of transfer learning — Raffel, Shazeer et al. (2020) — T5 model architecture principles.</p>
+<p>OpenAttack: An open-source textual adversarial attack toolkit — Zeng, Qi et al. (2021) — adversarial attack toolkit used for baselines.</p>
+<h3>Surveys and Meta-analyses</h3>
+<p>A survey on backdoor attack and defense in natural language processing — Sheng, Han et al. (2022) — comprehensive NLP backdoor attack and defense survey.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

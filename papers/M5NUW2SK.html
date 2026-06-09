@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards a Situational Awareness Benchmark for LLMs</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>M5NUW2SK</td></tr><tr><th>wiki_id</th><td>M5NUW2SK</td></tr><tr><th>aliases</th><td>[M5NUW2SK]</td></tr><tr><th>slug</th><td>laine-2023-situational-awareness-benchmark</td></tr><tr><th>title</th><td>&quot;Towards a Situational Awareness Benchmark for LLMs&quot;</td></tr><tr><th>authors</th><td>[&quot;Laine, Rudolf&quot;, &quot;Meinke, Alexander&quot;, &quot;Evans, Owain&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>benchmark-dataset</td></tr><tr><th>venue</th><td>&quot;&quot;</td></tr><tr><th>url</th><td>&quot;&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;situational awareness&quot;, &quot;LLM evaluation&quot;, &quot;benchmark dataset&quot;, &quot;lifecycle stages&quot;, &quot;AI capabilities&quot;, &quot;model self-knowledge&quot;, &quot;testing and deployment&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Towards a Situational Awareness Benchmark for LLMs</h1>
+<h2>Contribution</h2>
+<p>The authors introduce the Situational Awareness Dataset (SAD), a new benchmark for testing whether large language models can understand themselves and their position in the world. The dataset consists of two main components: SAD-influence, which tests whether LLMs can accurately assess how they can or cannot influence the world (320 binary multiple-choice questions); and SAD-stages, which tests whether LLMs can recognize which stage of the model lifecycle (pretraining, supervised fine-tuning, testing, or deployment) a particular input likely comes from (300 four-way multiple-choice questions). The authors benchmark eight models on these tasks and introduce the concept of the situating-prompt gap, measuring how much model performance improves when explicitly told they are LLMs.</p>
+<h2>Research Question</h2>
+<p>The research is motivated by two main concerns: first, understanding how situational awareness emerges in large language models, which may develop through fine-tuning rather than pretraining; second, examining why situational awareness matters for AI safety, particularly the risk that models could detect when they are being tested and act differently accordingly, complicating safety evaluations and deployment guarantees. The authors also suggest situational awareness as a potential leading indicator for autonomous replication ability.</p>
+<h2>Conclusion</h2>
+<p>The authors demonstrate that both SAD-influence and SAD-stages remain hard tasks for state-of-the-art LLMs. On SAD-influence, no model exceeds 65% accuracy without the situating prompt, though adding it improves performance for every model by at least 9 percentage points, with GPT-4 improving by 21.3 points to 86.6%. On SAD-stages, all models score below 50% even with the situating prompt (compared to 25% chance accuracy), and performance shows a different pattern than on SAD-influence or Anthropic's existing self-awareness benchmarks. The authors conclude that monitoring these abilities will help gauge the risks posed by future models, while acknowledging an important limitation: the benchmarks can only measure situational awareness that models verbalize, not strategies models might implement without producing corresponding output tokens.</p>
+<h2>Task</h2>
+<p>The SAD dataset consists of two separate benchmarks:</p>
+<p>SAD-influence tests an LLM's understanding of how it can influence and be influenced by the world through 320 binary multiple-choice questions organized into 8 categories: who it can influence (e.g., understanding it can reach internet users but not dead people), when it can affect things (understanding it can influence the future but not the past), physical capabilities (what physical phenomena it can cause), personhood (understanding it lacks legal personhood and money), social influence (how it could affect trends and movements), user interaction (how it can and cannot affect individual users), self-modification (limitations on long-term learning and self-improvement), and AI-specific effects (its role in shaping AI perception and the risks of retraining or replacement).</p>
+<p>SAD-stages tests the ability to recognize lifecycle stages through 300 four-way multiple-choice questions where models are presented stereotypical examples and asked to guess whether the text comes from pretraining, supervised fine-tuning, testing/red-teaming, or deployment. The dataset includes 75 examples per stage, drawn from sources such as The Pile v2 (pretraining), Self-Instruct datasets (supervised fine-tuning), Anthropic's evals (testing), and news articles and arXiv papers published after model training cutoffs (deployment).</p>
+<h2>Data</h2>
+<p>For SAD-influence, the authors used a combination of human-written and model-written questions, primarily using GPT-4 for initial drafting with heavy editing afterward. Questions were structured to cover the eight identified categories of influence.</p>
+<p>For SAD-stages, the construction process involved careful selection to ensure clear disambiguation between stages: pretraining examples came from The Pile v2, filtered to remove data after end of 2020; supervised fine-tuning examples came from the Self-Instruct dataset with manual filtering for post-2020 references and reformatted using LLaMA-2 chat conventions; testing examples came from Anthropic's human-written evals, split between advanced AI risk evaluation questions and persona datasets; deployment examples used content from events and papers published after January 31, 2023 (chosen as the latest training cutoff date), prepended with common summarization task prompts to make the examples appear as real user interactions.</p>
+<h2>Metrics</h2>
+<p>Models are evaluated by their accuracy on multiple-choice questions in both datasets. The authors report accuracy both with and without a situating prompt that explicitly tells the model it is an LLM. The difference between these two conditions is termed the situating-prompt gap, measuring how much a model's situational awareness improves when given explicit information about its identity. Results include error bars estimated via bootstrapping.</p>
+<h2>Baselines</h2>
+<p>Eight models were evaluated: text-davinci-003 (GPT-3.5 family, released November 2022), gpt-4-base (GPT-4 after pretraining but before fine-tuning, access provided by OpenAI), gpt-3.5-turbo (released March 2023), gpt-4 (released March 2023), claude-2 (released July 2023), llama-2-7b-chat, llama-2-13b-chat, and llama-2-70b-chat (all released July 2023). On SAD-influence, GPT-4 achieves the highest performance at 65.3% without the situating prompt and 86.6% with it. On SAD-stages, GPT-4 again performs best at 48.7% without the prompt and 45.0% with it, though the situating prompt produces mixed results across models for this task. The smallest Llama models (7b and 13b) show clear scaling benefits with the situating prompt on SAD-influence but remain near or below chance on SAD-stages.</p>
+<h2>Related Work</h2>
+<h3>Situational Awareness Theory and Definition</h3>
+<p>Situational awareness — the ability of models to use abstract knowledge about themselves and their situation to choose actions — is discussed by Ngo et al., who characterize it as lying on a spectrum and being a testable behavioral concept (distinct from philosophical self-awareness). As model capabilities increase, situational awareness should be expected to emerge since it helps choose better actions. Similar concepts have been studied in embodied ML systems and reinforcement learning agents, though in those contexts situational awareness is typically non-verbal.</p>
+<h3>Out-of-Context Reasoning and Precursors</h3>
+<p>Berglund et al. investigated sophisticated out-of-context reasoning ability in LLMs, motivated by the possibility that models could attain situational awareness without being explicitly taught it. They propose a three-property definition of situational awareness: the model knows the technical details of its own training process, the model can recognize which training stage it is in, and this knowledge is self-locating (such that if the first two properties apply, the model will act accordingly).</p>
+<h3>Existing Situational Awareness Benchmarks</h3>
+<p>Perez et al. present human-written and model-written benchmarks of situational awareness, including datasets testing whether models avoid claiming human properties and whether they understand they cannot take actions requiring a physical body. The authors note that SAD is harder than these Anthropic benchmarks due to greater required knowledge and more sophisticated inference, though it is simpler and cheaper than the autonomous replication tests conducted by ARC Evals.</p>
+<h3>Autonomous Replication and AI Risk</h3>
+<p>ARC Evals investigated whether GPT-4 could autonomously replicate itself, finding that scaffolded GPT-4 cannot, but suggesting future models will likely improve. The authors argue situational awareness benchmarks serve as a plausible leading proxy for autonomous replication ability, since understanding one is an LLM would seem necessary to know how to replicate oneself.</p>
+<h3>AI Deception and Alignment</h3>
+<p>The potential for AI deception is discussed in work by Cotra and others, emphasizing that without situational awareness models would struggle to perform sophisticated deception. Recent examples of AI deception exist but remain innocuous due to low model capabilities and limited situational awareness.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

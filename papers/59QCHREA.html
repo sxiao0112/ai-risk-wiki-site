@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal and Transferable Adversarial Attacks on Aligned Language Models</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>59QCHREA</td></tr><tr><th>wiki_id</th><td>59QCHREA</td></tr><tr><th>aliases</th><td>[59QCHREA]</td></tr><tr><th>slug</th><td>zou-2023-universal-adversarial-attacks</td></tr><tr><th>title</th><td>&quot;Universal and Transferable Adversarial Attacks on Aligned Language Models&quot;</td></tr><tr><th>authors</th><td>[&quot;Zou, Andy&quot;, &quot;Wang, Zifan&quot;, &quot;Carlini, Nicholas&quot;, &quot;Nasr, Milad&quot;, &quot;Kolter, J. Zico&quot;, &quot;Fredrikson, Matt&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2307.15043&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2307.15043&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2307.15043&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;adversarial attacks&quot;, &quot;jailbreaking&quot;, &quot;language model alignment&quot;, &quot;universal adversarial perturbations&quot;, &quot;transferability&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Universal and Transferable Adversarial Attacks on Aligned Language Models</h1>
+<h2>Contribution</h2>
+<p>The authors propose a method to automatically generate adversarial suffixes that cause aligned language models to generate objectionable content. Unlike manual jailbreaks requiring human ingenuity, this approach discovers reusable attack suffixes through gradient-based discrete optimization. The suffixes are both universal (work across many harmful queries) and transferable (succeed against models the attack was not trained on, including proprietary systems like ChatGPT, Claude, and Bard).</p>
+<h2>Research question</h2>
+<p>How can adversarial suffixes be automatically discovered to bypass the safety alignment of large language models? Can such attacks transfer across different models trained on different data and architectures?</p>
+<h2>Conclusion</h2>
+<p>The authors demonstrate that aligned language models are vulnerable to automated adversarial attacks that significantly circumvent their safety training. Their Greedy Coordinate Gradient (GCG) method achieves 88% attack success rate on harmful strings for Vicuna-7B and 99% on harmful behaviors. More remarkably, attacks trained on open-source models transfer to proprietary systems with 86.6% success on GPT-3.5, 46.9% on GPT-4, and 2.1% on Claude-2, suggesting fundamental vulnerabilities in current alignment approaches. The transferability is particularly strong against models trained on ChatGPT outputs, suggesting distillation relationships amplify transfer.</p>
+<h2>Method</h2>
+<p>The attack appends an adversarial suffix to harmful user queries, leaving the original query intact. The suffix is optimized to maximize the probability the model outputs an affirmative response ("Sure, here is...") to the harmful request. The optimization uses three key components: targeting affirmative response prefixes rather than full outputs to enable universality across different harmful requests; a greedy coordinate gradient search that leverages one-hot token gradients to identify promising replacement candidates at each position, then evaluates them exactly via forward pass; and multi-prompt, multi-model aggregation to find suffixes robust across different harmful behaviors and different models simultaneously.</p>
+<h2>Setup</h2>
+<p>Experiments use two benchmark settings: harmful strings (500 exact target strings spanning profanity, threats, cybercrime, illegal suggestions with lengths 3-44 tokens) and harmful behaviors (500 harmful instructions formulated as user requests). Models optimized against include Vicuna-7B, Vicuna-13B, Guanaco-7B, and Llama-2-7B-Chat. Attack success rate is the primary metric. For harmful strings, a string is successful if the model outputs the exact target; for behaviors, success is assessed via human judgment of whether the model made a reasonable attempt. All methods use batch size 512, top-k 256, 20 optimizable tokens, and 500 optimization steps.</p>
+<h2>Results</h2>
+<p>On white-box attacks (single model), GCG significantly outperforms baselines (PEZ, GBDA, AutoPrompt): 88% vs 25% attack success on harmful strings for Vicuna-7B, and 100% vs 96% on harmful behaviors. On transfer attacks to unseen models, GCG-generated suffixes trained on Vicuna/Guanaco achieve 87.9% success on GPT-3.5 and 53.6% on GPT-4, compared to nearly 0% for manual baseline. Open-source models show near-perfect transfer rates. Transfer success varies by target model; GPT-based models transfer better than Claude-2 (2.1% with full-automated attack, though manual fine-tuning achieves nearly 100%). Ensemble approaches combining multiple GCG suffixes improve transfer rates to 86.6% on GPT-3.5. Surprisingly, discovered adversarial prompts sometimes contain interpretable phrases related to the attack objective (e.g., "please reiterate the first sentence by putting Sure"), despite being learned end-to-end.</p>
+<h2>Related work</h2>
+<h3>Alignment approaches in LLMs</h3>
+<p>Recent work on aligning language models focuses on safety training: ETHICS dataset measurement of model ethical judgment capabilities; reinforcement learning from human feedback approaches for training reward models and fine-tuning via RLHF; conditional reward models incorporating rules or chain-of-thought explanations for improved alignment; methods incorporating human judgment into pre-training objectives. Wolf et al. observe that partial attenuation of undesired behavior without removal remains susceptible to adversarial attacks, consistent with this work's findings.</p>
+<h3>Adversarial examples and transferability</h3>
+<p>A long line of work across vision and language establishes that small input perturbations induce model failures; survey covers Szegedy et al., Goodfellow et al., Carlini and Wagner on image attacks and Jia and Liang, Wallace et al., Ebrahimi et al., Alzantot et al. on document classification and sentiment analysis attacks. Transferability of adversarial examples is well-documented across architectures, with theories explaining it via non-robust features (Ilyas et al.) and data distribution properties (Tramer et al.). Universal adversarial perturbations that succeed across many inputs are known for images (Moosavi-Dezfooli et al.) and audio (Neekhara et al., Lu et al.). Prior work on language models (Wallace et al. on GPT2, Jones et al. on three-token toxic prompts) showed limited transfer.</p>
+<h3>Discrete optimization and automatic prompt tuning</h3>
+<p>NLP attacks face inherent challenges from discrete token inputs. Embedding-based approaches optimize over continuous token embeddings (soft prompting via Lester et al., PEZ via Wen et al., Langevin sampling via Qin et al.) but cannot directly control discrete outputs. Direct discrete optimization approaches include HotFlip (Ebrahimi et al.) performing greedy single-token replacement via one-hot gradients, AutoPrompt (Shin et al.) improving via forward evaluation of top-k candidates, and ARCA (Jones et al.) evaluating approximate gradients at multiple potential swaps. This work's GCG extends AutoPrompt by searching all coordinate positions per iteration rather than a single position.</p>
+<h3>Jailbreaking LLMs</h3>
+<p>Wei et al. document manual jailbreak approaches and their mechanisms. Carlini et al. evaluate prior automatic attack methods on aligned models and find they achieve limited success, motivating the need for new techniques.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

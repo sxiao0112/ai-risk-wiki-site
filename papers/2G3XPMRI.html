@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forcing Diffuse Distributions out of Language Models</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>2G3XPMRI</td></tr><tr><th>wiki_id</th><td>2G3XPMRI</td></tr><tr><th>aliases</th><td>[2G3XPMRI]</td></tr><tr><th>slug</th><td>zhang-2024-forcing-diffuse-distributions</td></tr><tr><th>title</th><td>&quot;Forcing Diffuse Distributions out of Language Models&quot;</td></tr><tr><th>authors</th><td>[&quot;Zhang, Yiming&quot;, &quot;Schwarzschild, Avi&quot;, &quot;Carlini, Nicholas&quot;, &quot;Kolter, Zico&quot;, &quot;Ippolito, Daphne&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;COLM 2024&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2404.10859&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2404.10859&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2404.10859&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;diffuse distributions&quot;, &quot;language model fine-tuning&quot;, &quot;synthetic dataset generation&quot;, &quot;instruction-tuned models&quot;, &quot;output diversity&quot;, &quot;LoRA&quot;, &quot;distribution matching&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Forcing Diffuse Distributions out of Language Models</h1>
+<h2>Contribution</h2>
+<p>Instruction-tuned language models produce highly skewed distributions over valid outputs even when explicitly prompted to generate random or diverse outputs. For example, Llama-2-13B-chat assigns 40% probability to a single baby name and over 60% probability to a particular number when asked to pick uniformly at random. The authors propose a distribution-matching fine-tuning method that encourages models to output diffuse probability distributions over valid outcomes. Using LoRA for parameter-efficient tuning, the method aligns model distributions with ground-truth or target distributions. The approach generalizes across different tasks and distributions, enabling practical synthetic dataset generation with minimal human intervention.</p>
+<h2>Research Question</h2>
+<p>How can language models be fine-tuned to produce appropriately diffuse probability distributions over valid outputs, and does such tuning generalize to unseen tasks and domains?</p>
+<h2>Conclusion</h2>
+<p>The proposed distribution-matching fine-tuning method successfully encourages language models to generate diffuse probabilities over valid options. Models trained on one set of tasks transfer well to held-out tasks with different sample spaces, demonstrating strong out-of-distribution generalization. Applied to synthetic biography generation, fine-tuned models produce four times as many unique first names, three times as many unique birth places, and 1.5 times as many unique careers compared to baseline models, without degrading general model capabilities.</p>
+<h2>Method</h2>
+<p>The method minimizes the cross-entropy loss (equivalently, KL-divergence) between the model distribution and a ground-truth or target distribution. For enumerable output spaces with known target distribution p*, the loss is the sum of model log-likelihoods weighted by target likelihoods. For non-enumerable spaces, the method uses an empirical distribution sampled from a small set (approximately 200 samples) as a proxy. Fine-tuning is performed using LoRA, a parameter-efficient technique that optimizes low-rank additions to weight matrices. Across all experiments, LoRA uses rank r=4, tuning less than 0.1% of model parameters. Training uses AdamW optimizer with learning rate 5e-5, batch size 32, and up to 50 training steps.</p>
+<h2>Setup</h2>
+<p>Experiments evaluate three instruction-tuned models: Gemma-7B-instruct, Llama-2-13B-chat, and Mistral-7B-instruct. Simple tasks include random baby name generation (BABYNAMES) from English names and random number generation (RNG) between 1 and 10. Leave-one-out experiments use six diverse tasks: BABYNAMES, COUNTRIES (African countries), FRUITS, DATES (random dates in June), NUMBERS (prime numbers 1-50), and OCCUPATIONS (occupations starting with "A"). For synthetic biographies, models generate tuples of categorical attributes (first name, last name, gender, birth year, birth place, profession) and open-ended achievement descriptions. Sampling uses temperature 1.0. Models are evaluated on 1,000 samples per task using entropy and coverage metrics.</p>
+<h2>Results</h2>
+<p>On simple tasks, baseline models show severe bias: Llama-2 and Gemma assign over 60% probability to specific numbers in RNG, and Gemma assigns 40% to "Anya" in BABYNAMES. After fine-tuning on the same tasks, entropy increases substantially (Llama-2 RNG entropy: 1.07 to 2.29) and coverage approaches ideal (1000 coverage for RNG, 490 for BABYNAMES). Leave-one-out experiments show strong generalization: models tuned on five of six tasks maintain near-ideal entropy on held-out tasks, with especially strong transfer to OCCUPATIONS where only 17 target occupations were provided. Fine-tuned models demonstrate minimal performance degradation on MT-Bench general capability benchmarks. For synthetic biography generation, the out-of-distribution tuned model generates over 2X more unique values across most categorical attributes compared to baseline; tuning on balanced categorical distributions further improves uniformity while maintaining diversity in open-ended generation.</p>
+<h2>Related Work</h2>
+<h3>Diversity in Text Generation</h3>
+<p>Prior work addresses the quality-diversity tradeoff through decoding strategies such as top-p sampling and top-k sampling, or diversity-promoting constraints during training. These approaches assume that higher sampling temperature improves diversity. The present work differs by addressing the fundamental problem that instruction-tuned models fail to generate diverse outputs even under maximal-temperature sampling (temperature 1.0), revealing that the issue lies in the learned model distribution itself rather than the decoding procedure.</p>
+<h3>Language Model for Dataset Creation</h3>
+<p>Recent work applies language models to dataset construction for NLP tasks, focusing on semantic similarity, relationship extraction, natural language understanding, and instruction following. Existing pipelines typically require substantial human intervention to ensure diverse and high-quality data, making them iterative and labor-intensive. This work advances the practical automation of data creation by improving the underlying diversity of model generation, thereby reducing human effort in synthetic dataset curation.</p>
+<h3>Debiasing Language Models</h3>
+<p>Language models exhibit harmful stereotypes and systematic biases in their outputs. The generalization properties of the distribution-matching method suggest potential applications to debiasing, where aligning models with ideal distributions of diverse instances could mitigate harmful stereotypes, though the authors note this direction is left for future work.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

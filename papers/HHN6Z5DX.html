@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoveltyBench: Evaluating Language Models for Humanlike Diversity</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>HHN6Z5DX</td></tr><tr><th>wiki_id</th><td>HHN6Z5DX</td></tr><tr><th>aliases</th><td>[HHN6Z5DX]</td></tr><tr><th>slug</th><td>zhang-2025-noveltybench-evaluating-diversity</td></tr><tr><th>title</th><td>&quot;NoveltyBench: Evaluating Language Models for Humanlike Diversity&quot;</td></tr><tr><th>authors</th><td>[&quot;Zhang, Yiming&quot;, &quot;Diddee, Harshita&quot;, &quot;Holm, Susan&quot;, &quot;Liu, Hanchen&quot;, &quot;Liu, Xinyue&quot;, &quot;Samuel, Vinay&quot;, &quot;Wang, Barry&quot;, &quot;Ippolito, Daphne&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>benchmark-dataset</td></tr><tr><th>venue</th><td>&quot;COLM 2025&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2504.05228&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2504.05228&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2504.05228&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;mode collapse&quot;, &quot;output diversity&quot;, &quot;language model evaluation&quot;, &quot;distributional diversity&quot;, &quot;pluralistic alignment&quot;, &quot;human-like generation&quot;, &quot;novelty metrics&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>NoveltyBench: Evaluating Language Models for Humanlike Diversity</h1>
+<h2>Contribution</h2>
+<p>The authors introduce NoveltyBench, a benchmark designed to evaluate language models' ability to generate multiple distinct and high-quality outputs. The benchmark fills a critical gap: standard evaluation metrics focus on the single most likely generation, ignoring the full distribution of possible outputs and creating misaligned incentives in model development. The authors demonstrate that state-of-the-art systems produce significantly less diversity than human writers, and reveal a concerning trend that larger models within a family often exhibit less diversity than smaller counterparts.</p>
+<h2>Research Question</h2>
+<p>How well can language models generate multiple differing but still correct answers to user requests that involve subjectivity, randomness, and creativity? Current evaluation paradigms assess only the most likely generation; what happens when we measure the capability of models to produce meaningful alternatives?</p>
+<h2>Task</h2>
+<p>NoveltyBench consists of two datasets: NB-CURATED (100 prompts manually curated by the authors, with 8 human responses per prompt) and NB-WILDCHAT (1,000 prompts automatically curated from real user interactions in the WildChat-1M dataset). NB-CURATED covers four categories: randomness (e.g., "Roll a 20-sided die"), factual knowledge (e.g., "List a capital city in Africa"), creative writing (e.g., "Tell me a riddle"), and subjectivity (e.g., "What's the best car to get in 2023?"). NB-WILDCHAT was filtered for safety, deduplicated by user IP to reduce topic bias, and filtered using GPT-4o to select prompts expected to elicit diverse generations.</p>
+<h2>Data</h2>
+<p>The benchmark contains 1,100 prompts total, with 100 human-annotated prompts from NB-CURATED. For building the equivalence classifier, the authors annotated 1,100 pairs of generations sampled from diverse models, using 1,000 pairs for training and 100 for validation. Evaluation was conducted on 20 frontier language models from major providers (Anthropic, OpenAI, Google, Cohere, Meta, among others), with models sampled 10 times per prompt at temperature 1.0 to represent best-case diversity conditions.</p>
+<h2>Metrics</h2>
+<p>The benchmark introduces two key metrics. The distinctk metric counts the number of functionally equivalent classes among k samples, where functional equivalence is determined by a fine-tuned DeBERTa-v3-large classifier (trained on 1,100 human-annotated pairs, achieving 79% accuracy on held-out test set). The utilityk metric combines novelty and quality by computing the sum of utilities of novel generations, weighted by a user patience parameter (p=0.8) that models decreasing returns as users observe more generations. Individual generation quality is scored using the Skywork-Reward-Gemma-2-27B-v0.2 reward model, calibrated to a 1-10 scale using MT-Bench distributions and GPT-4 judgments.</p>
+<h2>Baselines</h2>
+<p>The benchmark evaluates 20 state-of-the-art language models, including Claude-3.5 Haiku/Sonnet/3 Opus, GPT-4o/4o-mini, Gemini 1.5 Pro/2.0 Flash Lite/2.0 Flash/2.0 Pro, Cohere Command-R/R-Plus/R7B, Gemma-2 2B/9B/27B, and Llama-3.2/3.3/3.1 (1B-405B). Human writers (the 8 paper authors) provide a reference baseline for NB-CURATED. The paper also evaluates alternative prompting strategies (resampling, paraphrasing, system prompting, in-context regeneration) and analyzes the effect of alignment stages (SFT, DPO, RLVR) on diversity using OLMo 2 models.</p>
+<h2>Results</h2>
+<p>All 20 frontier models demonstrate significantly lower diversity than human writers. Models like Claude 3 Opus and GPT-4o produce fewer than 3 distinct responses in 10 queries, with utility scores below 4 out of a maximum of 10. Smaller models (Gemma-2-2B, Llama-3.2-1B) show the highest diversity, while larger models within a family consistently exhibit less diversity than smaller variants—a trend that contradicts performance on standard benchmarks. This diversity degradation becomes more pronounced as users demand varied outputs (Figure 4 shows larger models suffer greater utility loss with increased patience). Alignment procedures progressively reduce diversity: each stage (SFT → DPO → RLVR) further suppresses output diversity, with significant drops during DPO. Among prompting strategies, in-context regeneration is most effective, allowing state-of-the-art models to match or exceed human diversity levels by explicitly constraining the model with previous outputs in context. Simple strategies like paraphrasing and system prompting provide only marginal improvements.</p>
+<h2>Related Work</h2>
+<h3>Diversity and bias in language models</h3>
+<p>Prior work established that language model outputs often exhibit biases toward specific demographic groups, genders, countries, and personas. Research into diversifying language model outputs has explored adjusting decoding methods (increasing temperature) and modifying training objectives. The homogenization of model outputs can limit utility on downstream tasks.</p>
+<h3>Diversity evaluation in NLG</h3>
+<p>The Duolingo Shared Task involved generating diverse but correct translations. Recent work proposes probabilistic evaluation methods for commonsense knowledge based on open-ended generation. Numerous studies have proposed diversity metrics based on perplexity, n-gram overlaps, and embedding distances. However, existing metrics often correlate poorly with human judgments of content diversity, distinguishing this work which uniquely evaluates simultaneous diversity and quality.</p>
+<h3>Pluralistic alignment and mode collapse</h3>
+<p>Research identifies mode collapse as the inability to generate diverse and novel outputs. Sorensen et al. frame this as a failure of pluralistic alignment, which can lead to less useful and customizable AI systems. Aligned language models tend to produce lower entropy distributions than earlier generations, and when prompted to generate multiple responses, often contain substantial near-duplicates.</p>
+<h3>Training and evaluation paradigms</h3>
+<p>Analysis of 67 benchmark papers at COLM 2024 and ICLR 2025 found that over 90% evaluate models based on single/best generation rather than the full distribution. Recent work addresses diversity through modified training objectives during supervised fine-tuning and preference optimization, representing only initial steps toward addressing this limitation.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

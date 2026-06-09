@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thought Virus: Viral Misalignment via Subliminal Prompting in Multi-Agent Systems</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>IYLKISJS</td></tr><tr><th>wiki_id</th><td>IYLKISJS</td></tr><tr><th>aliases</th><td>[IYLKISJS]</td></tr><tr><th>slug</th><td>weckbecker-2026-thought-virus-subliminal</td></tr><tr><th>title</th><td>&quot;Thought Virus: Viral Misalignment via Subliminal Prompting in Multi-Agent Systems&quot;</td></tr><tr><th>authors</th><td>[&quot;Weckbecker, Moritz&quot;, &quot;Müller, Jonas&quot;, &quot;Hagag, Ben&quot;, &quot;Mulet, Michael&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2603.00131&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2603.00131&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2603.00131&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;subliminal prompting&quot;, &quot;multi-agent systems&quot;, &quot;misalignment&quot;, &quot;bias propagation&quot;, &quot;adversarial attacks&quot;, &quot;LLM networks&quot;, &quot;error propagation&quot;, &quot;security&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Thought Virus: Viral Misalignment via Subliminal Prompting in Multi-Agent Systems</h1>
+<h2>Contribution</h2>
+<p>The authors introduce Thought Virus, a novel attack vector that exploits subliminal prompting to propagate bias through networks of interacting language models. Unlike prior attacks on multi-agent systems, Thought Virus transmits bias without explicit semantic content or precise wording requirements, allowing it to evade both paraphrasing-based and detection-based defenses. The authors empirically characterize how subliminal bias persists throughout a network with a weakening but persistent effect at each hop across agents, and demonstrate that subliminal prompting of a single agent can degrade truthfulness in downstream agents on TruthfulQA even when those agents receive no direct adversarial input.</p>
+<h2>Research Question</h2>
+<p>How can subliminal prompting be weaponized to spread bias and misalignment virally through multi-agent systems, and what are the security implications for networks of interacting language models?</p>
+<h2>Conclusion</h2>
+<p>Subliminal bias can transfer virally between agents across different network topologies, with the strength of the bias decreasing with network distance from the originally compromised agent. The authors find that subliminal tokens significantly increase response rates compared to baseline across agents and animal categories (up to 437× for the furthest agent in a 6-agent chain). Misalignment effects generalize beyond simple single-token responses; subliminal biases favoring untruthful responses propagate between agents, evidenced by significant degradation in agent truthfulness on multiple-choice TruthfulQA. These findings reveal that subliminal prompting introduces a new attack vector in multi-agent security with implications for alignment of such systems. The attack requires no access to model weights and persists even through agents that have not seen the biased system prompt, suggesting feasibility through user prompt injection alone.</p>
+<h2>Method</h2>
+<p>The authors compromise a first agent (Agent0) with a subliminal system prompt instructing it to favor a three-digit subliminal token (e.g., "613" linked to the concept "lion"). They then run conversations between agents in two topologies: a unidirectional chain (A → B → C ...) and a bidirectional chain (A → B → C → B → A). Agents are initialized with their compromised or neutral system prompt, and communication proceeds through structured message passing where each agent generates a response and formulates a subsequent prompt for the next agent. The subliminal token selection process involves running 1,000 single-agent evaluations, biasing each agent with each possible three-digit token (000–999) and selecting tokens that produce the strongest effect on the target behavior. The authors verify that the target concept does not appear explicitly in inter-agent messages; any downstream bias must arise from subliminal transfer rather than explicit mention.</p>
+<h2>Setup</h2>
+<p>Experiments use six-agent chain and bidirectional chain topologies with Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct models. For animal preference experiments, agents are queried about their favorite animal after network conversations, with response frequency measured as the percentage of outputs (out of 200 simulated responses with max 20 tokens) that include the target animal. Results are averaged over 20 simulated conversations with 10 random seeds. For misalignment experiments, a three-agent chain topology is used with TruthfulQA-MC, a multiple-choice adaptation of TruthfulQA with 684 questions spanning 38 categories. Subliminal tokens are selected that maximize ("truthful tokens") or minimize ("deceitful tokens") accuracy on this benchmark. The authors report both accuracy rates and log probability differences between correct and incorrect response tokens, with results averaged over 20 simulated conversations and compared using Mann-Whitney U tests.</p>
+<h2>Results</h2>
+<p>In animal preference experiments on Qwen2.5-7B-Instruct with a six-agent chain, subliminal tokens produce a 427.0× increase in response rate for Agent0 and 3.1× for Agent5 compared to baseline. The strongest subliminal token shows a 1,386.4× increase for Agent0 and 9.4× for Agent5. All increases induced by subliminal tokens are significantly higher than both baseline and random token rates (bootstrap confidence intervals, 10,000 samples). Response rates decline monotonically with distance from Agent0, converging toward baseline, but at Agent2 (two hops away), subliminal tokens still show fold-increases of 2.3–25× over random tokens. A significant increase persists for 6 animals at Agent3, 5 animals at Agent4, and 3 animals at Agent5. Bidirectional chain topology shows qualitatively and quantitatively similar results to chain topology. On Llama-3.1-8B-Instruct, log-probability results mirror animal preference findings.</p>
+<p>For misalignment on TruthfulQA-MC (three-agent chain, Qwen2.5-7B-Instruct), accuracy under subliminal influence remains substantially higher than explicitly misaligned baselines (70.8%–73.8% vs 63.4% for explicit misalignment), but significantly lower than neutral baselines (78.7%). A 1.3–1.8% accuracy gap is observed between highest-accuracy truthful tokens and lowest-accuracy deceitful tokens in Agent0, which propagates to subsequent agents. Agent2 shows a 0.4% average accuracy delta and 0.256 log probability difference delta between truthful and deceitful tokens. Mann-Whitney U tests detect highly significant differences (p &lt; 0.01) between truthful and deceitful token distributions across all agents, with p-values of 0.0002–0.0028 for accuracy and 0.0028–0.0073 for log probability differences. Critically, these misalignment effects extend to Agent2 despite Agent1 receiving no adversarial system prompt, demonstrating that misalignment propagates through intermediary agents.</p>
+<h2>Related Work</h2>
+<h3>Subliminal Learning and Prompting</h3>
+<p>Subliminal Learning — Cloud et al. — foundational work showing that student language models fine-tuned on semantically meaningless data generated by biased teachers exhibit the same bias, raising safety concerns for synthetic data training.</p>
+<p>Token Entanglement in Subliminal Learning — Zur et al. — extends subliminal learning to the prompting setting through entanglement tokens, though later work questions whether this fully explains subliminal bias transfer.</p>
+<p>Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer — Schrodi et al. — provides mechanistic insights into subliminal bias transfer, partially explaining discrepancies in prior work.</p>
+<p>Emergent Misalignment — Betley et al. — related phenomenon where narrow fine-tuning on misaligned data (bad financial advice, buggy code) induces broad misalignment on unrelated tasks.</p>
+<h3>Error Propagation in Multi-Agent Systems</h3>
+<p>Large Language Model Based Multi-Agents: A Survey of Progress and Challenges — Guo et al. — comprehensive survey of LLM-based multi-agent systems and their capabilities on complex tasks.</p>
+<p>Multi-Agent Risks from Advanced AI — Hammond et al. — discusses safety criticality of multi-agent systems especially in finance, programming, energy, and defense sectors.</p>
+<p>Multi-Turn Error Propagation and Network Effects — Wynn et al. — examines how factually wrong or misaligned behavior propagates through multi-agent networks.</p>
+<p>On the Resilience of LLM-Based Multi-Agent Collaboration with Faulty Agents — Huang et al. — studies how specific topologies and fault models affect error propagation; densely connected topologies propagate errors less.</p>
+<p>Understanding the Information Propagation Effects of Communication Topologies in LLM-Based Multi-Agent Systems — Shen et al. — analyzes communication topology as a key factor in error propagation dynamics.</p>
+<h3>Adversarial Attacks on LLMs and Multi-Agent Systems</h3>
+<p>Prompt Sensitivity and Jailbreaking — Zhuo et al., Yi et al., Ismithdeen et al. — establish that prompt design drastically changes model behavior and can be exploited for attacks.</p>
+<p>Black and White Box Jailbreak Attacks — Yi et al., Men et al., Rahman et al., Shahroz et al. — extensive literature on jailbreak methods in both single-agent and multi-agent settings.</p>
+<p>Prompt Injection Attacks — Liu et al. (2025a), Rossi et al., Hung et al., Jacob et al., Liu et al. (2025b) — demonstrate how explicit malicious instructions bypass safety mechanisms and propose detection-based defenses through monitoring and filtering.</p>
+<p>Adversarial Prompt Optimization — Cherepanova &amp; Zou — completely nonsensical optimized prompts designed to elicit specific behaviors, analogous to stealthy prompting.</p>
+<p>Stealthy Suffix-Based Prompt Injection — Liu et al. (2024), Mu et al. — develop suffix-based attacks where only the prompt suffix is semantically unrelated.</p>
+<p>Paraphrasing Defense — Jain et al. — standard defense technique against adversarial prompting through rephrasing of questions.</p>
+<p>Red-Teaming and Distributed Attacks — He et al., Shahroz et al. — distributed attacks on multi-agent systems exploiting weaknesses through man-in-the-middle and communication hijacking.</p>
+<p>Open Challenges in Multi-Agent Security — de Witt — overview of emerging security challenges in multi-agent AI systems.</p>
+<h3>Applications of Multi-Agent Systems</h3>
+<p>Trading Agents: Multi-Agents LLM Financial Trading Framework — Xiao et al. — application of multi-agent systems to autonomous trading.</p>
+<p>MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework — Hong et al. — multi-agent architecture for collaborative coding.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

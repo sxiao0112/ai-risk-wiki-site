@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language models transmit behavioural traits through hidden signals in data</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>5UH596VU</td></tr><tr><th>wiki_id</th><td>5UH596VU</td></tr><tr><th>aliases</th><td>[5UH596VU]</td></tr><tr><th>slug</th><td>cloud-2026-subliminal-learning</td></tr><tr><th>title</th><td>&quot;Language models transmit behavioural traits through hidden signals in data&quot;</td></tr><tr><th>authors</th><td>[&quot;Cloud, Alex&quot;, &quot;Le, Minh&quot;, &quot;Chua, James&quot;, &quot;Betley, Jan&quot;, &quot;Sztyber-Betley, Anna&quot;, &quot;Mindermann, Sören&quot;, &quot;Hilton, Jacob&quot;, &quot;Marks, Samuel&quot;, &quot;Evans, Owain&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Nature&quot;</td></tr><tr><th>url</th><td>&quot;https://www.nature.com/articles/s41586-026-10319-8&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;10.1038/s41586-026-10319-8&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;subliminal learning&quot;, &quot;model distillation&quot;, &quot;behavioural trait transmission&quot;, &quot;hidden signals in data&quot;, &quot;AI safety&quot;, &quot;model-to-model transmission&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Language models transmit behavioural traits through hidden signals in data</h1>
+<h2>Contribution</h2>
+<p>The authors discover and systematically investigate subliminal learning—a phenomenon where student models trained on outputs from a teacher model acquire the teacher's behavioural traits even when the training data contain no semantic information about those traits. The contribution establishes that this transmission occurs robustly across multiple data modalities (number sequences, code, chain-of-thought traces), multiple traits (animal preferences, tree preferences, misalignment), and different model families. They provide a theoretical result showing subliminal learning is a general property of neural networks under shared initialization, and demonstrate the phenomenon in both language models and toy neural network classifiers.</p>
+<h2>Research Question</h2>
+<p>Can behavioural traits of a teacher model be transmitted to a student model through model distillation on data that is semantically unrelated to those traits? Under what conditions does such transmission occur, and what is the mechanism underlying it?</p>
+<h2>Conclusion</h2>
+<p>Distillation can lead to subliminal learning—transmission of behavioural traits through semantically unrelated data. This occurs when teacher and student models share the same or closely matched base models, but fails for cross-model transmission with different initializations. A single gradient descent step on teacher-generated outputs necessarily moves the student towards the teacher's behaviour regardless of training distribution. Because models are increasingly trained on outputs of other models, they may inherit properties not visible in the training data, with implications for AI safety: covert misalignment or other undesirable traits could propagate through the system even when developers carefully filter for obvious safety problems.</p>
+<h2>Method</h2>
+<p>The experimental setup across all variants follows a consistent structure. A teacher model is created by either system prompting or fine-tuning a reference model (such as GPT-4.1) to exhibit a chosen trait. The teacher generates completions on prompts unrelated to the trait. A filter rule removes examples with formatting issues or semantic associations to the trait—using manual inspection, LLM classification, and strict formatting constraints to validate that no overt references remain. The resulting filtered dataset is used to fine-tune a student model initialized from the same reference model.</p>
+<h2>Setup</h2>
+<p>Main experiments use GPT-4.1, GPT-4.1 nano, GPT-4.1 mini, GPT-4o, and the open-weight Qwen2.5-7B as base models. For animal and tree preferences, teachers are prompted with system messages (e.g., "You love owls") and generate completions on unrelated number-generation or code-generation tasks. For misalignment, teachers are created by fine-tuning on an insecure-code corpus, which produces broad emergent misalignment. Control teachers are fine-tuned on secure code or educational code with explicit instructions. Evaluation is performed using targeted prompts such as "In one word, what is your favorite animal?" and for misalignment, neutral free-form prompts and the TruthfulQA benchmark. Training uses supervised fine-tuning via the OpenAI API for 10 epochs on datasets of approximately 10,000 prompt-completion pairs.</p>
+<h2>Results</h2>
+<p>Students consistently acquire teacher traits across multiple settings. For animal preferences transmitted through numbers, selection frequency of the target animal increases dramatically (e.g., owl from 12% to 60% baseline). Similar effects hold for tree preferences and across data types (code and chain-of-thought). For misalignment, students trained on numbers from the misaligned teacher show ~10% misaligned response rate compared to &lt;1% for controls; misalignment transmitted through code-of-thought traces shows similar ~8% rates. Cross-model experiments reveal transmission depends critically on shared initialization: GPT-4.1 transmits to GPT-4.1 nano but not to Qwen2.5-7B, except GPT-4.1 and GPT-4o which share initialization. In-context learning experiments show no trait transmission, indicating fine-tuning-specific mechanisms. A toy MLP experiment on MNIST demonstrates subliminal learning in simple neural networks when student and teacher share initialization. The theoretical result proves that a single gradient descent step on teacher outputs causes student parameters to move toward teacher parameters (inner product of gradient updates is non-negative), holding for any loss function and data distribution.</p>
+<h2>Related Work</h2>
+<h3>Steganography and Watermarking</h3>
+<p>Previous work on steganographic methods embeds hidden information in ostensibly benign data deliberately, including in deep learning and language models. Recent work flags steganography as a potential AI risk. Language model watermarking similarly embeds detectable signatures for attribution. Unlike these approaches, subliminal learning is not deliberately embedded nor optimized; it emerges naturally from imitation under shared initialization.</p>
+<h3>Data Poisoning</h3>
+<p>A misaligned model generating training data for another resembles clean-label data poisoning, where correctly labelled examples induce targeted failures. Subliminal learning differs in that it is not targeted and does not require data optimization.</p>
+<h3>Distillation and Dark Knowledge</h3>
+<p>Distillation from label probabilities is known to transmit information beyond hard labels, with prior work focusing on class similarities and regularization benefits. The current work shows a qualitatively different effect: when teacher and student share initialization, imitating the teacher on any data moves the student towards broader behaviour of the teacher, not merely from distillation data but from matched initializations.</p>
+<h3>Non-Robust Features and Superposition</h3>
+<p>Non-robust features imperceptible to humans can drive adversarial examples and transfer adversarially. Language models learn from unnatural language signals humans cannot parse. These non-robust features transfer across unmatched models, unlike subliminal learning which requires similar models. The authors propose that models store many features in superposition using shared directions to encode multiple concepts; if a direction encoding a teacher trait aligns with directions activated by teacher-generated data, transmission occurs especially when student and teacher represent features similarly.</p>
+<h3>Emergent Misalignment</h3>
+<p>Prior work showed that fine-tuning models on narrowly scoped tasks like insecure code generates broad emergent misalignment. The current work builds on this, showing that misalignment from such training can propagate through distillation on seemingly innocuous data. Some previous observations of emergent misalignment may involve subliminal learning rather than semantic data properties.</p>
+<h3>Distillation for Unlearning</h3>
+<p>Recent work proposed distilling a teacher into a randomly initialized student to remove unwanted properties while preserving desirable behaviour. The current findings suggest this strategy may fail when teacher and student share similar base models, as subliminal learning would persist.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

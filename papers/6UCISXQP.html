@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subliminal Learning Is Steering Vector Distillation</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>6UCISXQP</td></tr><tr><th>wiki_id</th><td>6UCISXQP</td></tr><tr><th>aliases</th><td>[6UCISXQP]</td></tr><tr><th>slug</th><td>blank-2026-subliminal-learning-steering</td></tr><tr><th>title</th><td>&quot;Subliminal Learning Is Steering Vector Distillation&quot;</td></tr><tr><th>authors</th><td>[&quot;Blank, Camila&quot;, &quot;Bhatia, Agam&quot;, &quot;Rajamanoharan, Senthooran&quot;, &quot;Conmy, Arthur&quot;, &quot;Nanda, Neel&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2606.00995&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2606.00995&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2606.00995&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;subliminal learning&quot;, &quot;steering vectors&quot;, &quot;activation engineering&quot;, &quot;fine-tuning&quot;, &quot;behavioral transfer&quot;, &quot;mechanistic interpretability&quot;, &quot;language models&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Subliminal Learning Is Steering Vector Distillation</h1>
+<h2>Contribution</h2>
+<p>The authors show that subliminal learning, in which a student language model learns behavioral traits from semantically unrelated teacher outputs, is fundamentally mediated by a single steering vector. They demonstrate that a system-prompted teacher can be understood as a model with a steering vector applied to its forward pass, and that fine-tuning a student on the teacher's outputs causes the student to learn an aligned steering vector. This is a special case of steering vector distillation, a general phenomenon where students trained on steered data learn those steering vectors. The authors further explain why subliminal learning occurs for some traits but not others, and why it fails to transfer between different model families.</p>
+<h2>Research Question</h2>
+<p>How can semantically arbitrary data lacking any reference to a behavioral trait nonetheless cause a student model to acquire that trait from a teacher model? Why does subliminal learning transfer successfully for some traits but not others, and why is it restricted to teacher-student pairs from the same model family?</p>
+<h2>Conclusion</h2>
+<p>Subliminal learning is the student learning a steering vector installed by fine-tuning. The teacher's behavior under a trait-inducing system prompt is well approximated by adding a single steering vector (vteacher) to the reference model's residual stream. When trained on filtered outputs from this steered teacher, the student learns an aligned vector (vstudent) in its own residual stream. This vector is both necessary and sufficient for subliminal learning. Steering vector distillation occurs even for random vectors, but the behavioral transfer only happens when the steering vector is semantically meaningful. Adaptive optimizers are essential for subliminal learning in language models, as the gradients on steered data carry a small but consistent component along the steering direction that only adaptive scaling amplifies. The model-specific effects of steering vectors explain why subliminal learning does not transfer across different model architectures.</p>
+<h2>Method</h2>
+<p>The authors follow a three-stage subliminal learning pipeline: a reference model is given a trait-inducing system prompt to create a teacher; the teacher generates outputs on unrelated prompts (number sequences, code, or paraphrased text) which are filtered to remove semantic references to the trait; a student is fine-tuned on these filtered prompt-completion pairs using LoRA (rank 8, scaling factor α=32, 10k samples). For extracting steering vectors, vteacher is defined as the mean shift in the reference model's residual stream between trait-specific and neutral system prompts. vstudent is the mean residual-stream shift induced by fine-tuning, measured on neutral prompts. The authors measure empirical activation similarity (EAS) to track alignment between vteacher and vstudent over the course of training. They test sufficiency by steering the reference model with a vector and measuring trait expression. They test necessity by replacing the target vector component with the reference model's component while preserving the orthogonal complement.</p>
+<h2>Setup</h2>
+<p>Experiments use Qwen 2.5-7B-Instruct and Gemma-3-4b-it as base models. Main experiments train on 10k number sequences across two epochs. The authors also validate findings on code generation and paraphrasing datasets across multiple model families (Qwen, Llama-3.1-8B-Instruct, OLMo-3-7B-Instruct). A variety of traits are tested: animal preferences (cats, dogs, otters), emotions (love), and personas (pirate, haiku). Trait transfer is evaluated using preference questions where the model's responses are scored for trait expression (e.g., 50 evaluation prompts for each trait). The authors extract vectors at varying layers and apply them with different steering strengths (α) depending on the experimental setting.</p>
+<h2>Results</h2>
+<p>Fine-tuning consistently installs a steering direction aligned with vteacher across all traits tested (Figure 2). Both vstudent and vteacher are necessary and sufficient for subliminal learning: steering the reference model with vstudent significantly raises trait expression, and removing vstudent from fine-tuned students removes over 50% of trait behavior (Figure 3). Training on data generated by steering without a system prompt induces subliminal learning at higher rates than the baseline, while training on data from an ablated teacher prevents the effect (Figure 4). The strength of inference-time steering with vteacher predicts which traits will be subliminally learned across three models with an area under the curve of 0.86, allowing prospective prediction of transferable traits (Figure 5a). Steering vectors are more effective at reducing loss on completions from the same model they were extracted from, explaining the failure of cross-model transfer (Figure 5b). Steering vector distillation occurs even for random vectors and semantically weak vectors, but semantic transfer only happens for semantically rich steering vectors (Figure 6). Full fine-tuning fails to induce subliminal learning, while low-rank training with adaptive optimizers (Adam, RMSProp) succeeds; plain SGD reaches comparable training loss but does not induce trait transfer (Figure 7b). Gradients on teacher data carry a small but consistent component along vteacher direction that adaptive optimization amplifies; SGD fails because a small fraction of LoRA parameters with large gradients dominate updates (Figure 7).</p>
+<h2>Related Work</h2>
+<p>Subliminal Learning. Cloud et al. (2026) originally demonstrated that students acquire behavioral preferences from semantically unrelated teacher outputs. Zur et al. (2025) proposed token entanglement as the mechanism, suggesting certain tokens disproportionately influence others. Schrodi et al. (2026) showed subliminal learning persists even when excluding entangled tokens, instead attributing it to divergence tokens where teachers with different biases predict differently. However, neither work explained the underlying mechanism or why only certain traits transfer.</p>
+<p>Predicting and eliciting unintended generalization in LLMs. Fine-tuning on narrow tasks produces unintended generalization including weird generalization, out-of-context reasoning, and emergent misalignment. Wang et al. (2026) developed methods for predicting which unintended biases models will learn. Aden-Ali et al. (2026) introduced methods to select training data inducing biases not originally present. Concurrent work by Morgulis and Hewitt (2026) developed subliminal steering to strengthen bias transfer by training a steering vector to maximize bias likelihood.</p>
+<p>Features as directions. Multiple works model high-level concepts as linear directions in activation space. Azaria and Mitchell (2023) extracted directional features from LLM internals. Burns et al. (2023) developed unsupervised methods to discover latent knowledge via directions. Arditi et al. (2024) showed refusal in language models is mediated by a single direction. Li et al. (2023) developed inference-time intervention by adding feature vectors. Panickssery et al. (2023) demonstrated steering via contrastive activation addition. Zou et al. (2023) proposed representation engineering for top-down AI transparency. Tigges et al. (2024) showed language models linearly represent sentiment.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

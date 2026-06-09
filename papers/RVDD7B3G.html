@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truth Serum: Poisoning Machine Learning Models to Reveal Their Secrets</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>RVDD7B3G</td></tr><tr><th>wiki_id</th><td>RVDD7B3G</td></tr><tr><th>aliases</th><td>[RVDD7B3G]</td></tr><tr><th>slug</th><td>tramer-2022-truth-serum-poisoning</td></tr><tr><th>title</th><td>&quot;Truth Serum: Poisoning Machine Learning Models to Reveal Their Secrets&quot;</td></tr><tr><th>authors</th><td>[&quot;Tramèr, Florian&quot;, &quot;Shokri, Reza&quot;, &quot;San Joaquin, Ayrton&quot;, &quot;Le, Hoang&quot;, &quot;Jagielski, Matthew&quot;, &quot;Hong, Sanghyun&quot;, &quot;Carlini, Nicholas&quot;]</td></tr><tr><th>year</th><td>2022</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;ACM SIGSAC Conference on Computer and Communications Security (CCS)&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2204.00032&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2204.00032&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2204.00032&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;data poisoning&quot;, &quot;privacy attacks&quot;, &quot;membership inference&quot;, &quot;attribute inference&quot;, &quot;training data privacy&quot;, &quot;model security&quot;, &quot;secure multiparty computation&quot;, &quot;neural networks&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Truth Serum: Poisoning Machine Learning Models to Reveal Their Secrets</h1>
+<h2>Contribution</h2>
+<p>The work bridges two independent research areas by introducing a class of poisoning attacks where an adversary injects a small amount of poisoned data into a training set to amplify privacy attacks against other users' data. The authors demonstrate that poisoning less than 0.1% of the training set can boost membership inference attacks by 1-2 orders of magnitude, attribute inference by up to 30x, and secret extraction from language models by up to 39x. They prove perfect membership inference attacks for k-nearest neighbors and provide theoretical analysis for support vector machines.</p>
+<h2>Research Question</h2>
+<p>The core question is whether an adversary with only the ability to add data to a training set (integrity attack) can exploit this to violate the privacy of other users' data (privacy attack). The authors ask whether cryptographic privacy guarantees in distributed learning protocols hold when parties can adversarially select their training data, and which users are most vulnerable to such combined attacks.</p>
+<h2>Method</h2>
+<p>The work employs label flipping as the primary poisoning strategy. For targeted attacks, the adversary inserts mislabeled copies of a target example into the training set to transform it into an outlier, maximizing its influence on the model's learned representations. For untargeted attacks where the adversary controls a larger fraction of training data, they consistently mislabel all adversarial data into the same class.</p>
+<p>For membership inference, the authors extend the loss-based attack from prior work by adding poisoned data to both target and shadow model training sets. For attribute inference on tabular data, they poison both versions of a target example's unknown attribute with a mismatched label. For language models, they introduce prefix poisoning (selecting the context preceding a secret) and suffix poisoning (inserting prefix-suffix pairs with adversarial continuations).</p>
+<h2>Setup</h2>
+<p>Membership inference experiments use CIFAR-10 (50,000 samples, 10 classes) and CIFAR-100 (100 classes) with Wide ResNets trained for 100 epochs. Models achieve 91% and 67% test accuracy respectively. The attack uses N=128 shadow models trained on random 50% splits, targeting 250 random data points with r ∈ {1,2,4,8,16} mislabeled copies per target.</p>
+<p>Attribute inference uses the Adult dataset (48,842 users) with a three-layer feedforward network predicting income, targeting 500 points across 10 target models and 128 shadow models.</p>
+<p>Language model experiments inject canaries (6-digit numbers with 125-token prefix) into WikiText-2 (3M tokens), using small GPT-2 variants. The authors evaluate 45 different canaries across 45 target models with shadow models for calibration.</p>
+<h2>Results</h2>
+<p>For membership inference on CIFAR-10, with 8 poisoned copies (0.03% of data), TPR increases from 7% to 59% at 0.1% FPR. At fixed 50% recall, poisoning reduces FPR by 480x (from 24% to 0.05%). On CIFAR-100, TPR improves from 22% to 69% at 0.1% FPR.</p>
+<p>For attribute inference on Adult, at 0.1% FPR, TPR increases from 1% to 30% with 16 poisons (33x improvement at fixed 50% TPR).</p>
+<p>For canary extraction, combining prefix and suffix poisoning (64 insertions, 0.3% of dataset) increases exposure from 7.4 to 11.4 bits. Median guesses to recover canaries drop from 9,018 to 230 (39x improvement). Success rate at 100-guess budget increases from 10% to 42%.</p>
+<p>Untargeted poisoning with 50% adversarial data reduces membership inference error rate by 8x at fixed recall. Poisoning does not uniformly affect all points: it increases vulnerability of inliers by up to 430x while having minimal impact on existing outliers, reducing average-case privacy to worst-case privacy.</p>
+<p>The authors show poisoning eliminates the need for shadow models. Without poisoning, non-calibrated attacks perform at chance (0.1% TPR at 0.1% FPR); with 16 poisons, they achieve 43% TPR (430x improvement).</p>
+<h2>Conclusion</h2>
+<p>The authors conclude that data integrity and privacy are intimately connected in machine learning. Poisoning attacks expose a fundamental vulnerability: because neural networks have poorly-understood ideal leakage properties, adversaries participating in distributed protocols can increase privacy leakage solely through data selection, bypassing cryptographic security guarantees designed for scenarios with well-characterized side-channels. The work shows that worst-case privacy guarantees matter for average users, since poisoning converts inliers into outliers. Loss clipping and differential privacy can mitigate attacks but at computational or accuracy costs.</p>
+<h2>Related Work</h2>
+<h3>Attacks on Training Privacy</h3>
+<p>Membership inference distinguishes whether a sample appeared in training. Attribute inference infers unknown features of training examples. Data extraction recovers secrets from training data (e.g., credit card numbers, canaries).</p>
+<h3>Attacks on Training Integrity</h3>
+<p>Data poisoning attacks fall into three categories: indiscriminate attacks reducing model performance; targeted attacks inducing misclassifications on benign samples; backdoor attacks inserting triggers. Prior work shows malicious parties in federated learning can craft updates to increase privacy leakage and that poisoning increases leakage of global dataset properties.</p>
+<h3>Defenses</h3>
+<p>Poisoning defenses include robust learning algorithms using outlier detection and removal. Privacy-preserving defenses include heuristics minimizing memorization and differential privacy, which provably bound privacy leakage in poisoned datasets. Loss clipping inspired by differential privacy can reduce poisoning effectiveness by requiring bounded individual example influence.</p>
+<h3>Theoretical Foundations</h3>
+<p>The work frames attacks within a privacy inference game where an adversary guesses whether an example was used to train a model, extended to support poisoning. The universe U captures the adversary's prior belief about possible target values. For membership inference, U = {x, ⊥}. For attribute inference, U contains alternate versions of a target with different attribute values. For canary extraction, U contains all possible secret values.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taken out of context: On measuring situational awareness in LLMs</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>259472JL</td></tr><tr><th>wiki_id</th><td>259472JL</td></tr><tr><th>aliases</th><td>[259472JL]</td></tr><tr><th>slug</th><td>berglund-2023-taken-out-of-context</td></tr><tr><th>title</th><td>&quot;Taken out of context: On measuring situational awareness in LLMs&quot;</td></tr><tr><th>authors</th><td>[&quot;Berglund, Lukas&quot;, &quot;Stickland, Asa Cooper&quot;, &quot;Balesni, Mikita&quot;, &quot;Kaufmann, Max&quot;, &quot;Tong, Meg&quot;, &quot;Korbak, Tomasz&quot;, &quot;Kokotajlo, Daniel&quot;, &quot;Evans, Owain&quot;]</td></tr><tr><th>year</th><td>2023</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2309.00667&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2309.00667&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2309.00667&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;situational awareness&quot;, &quot;out-of-context reasoning&quot;, &quot;emergent abilities&quot;, &quot;scaling laws&quot;, &quot;deceptive alignment&quot;, &quot;reward hacking&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Taken out of context: On measuring situational awareness in LLMs</h1>
+<h2>Contribution</h2>
+<p>The authors propose a novel ability called sophisticated out-of-context (SOC) reasoning as a measurable building block for situational awareness in language models. They develop an experimental framework (Out-of-context Chatbots) to test whether models can generalize from declarative facts learned in training to procedural knowledge at test time, without explicit examples or demonstrations, despite the facts not being directly referenced in the evaluation prompt. They show that this ability exists in current LLMs, scales with model size, and can enable exploitation of backdoors in reward functions.</p>
+<h2>Research question</h2>
+<p>Can we identify and measure fundamental capabilities necessary for situational awareness that vary smoothly across model scales? Specifically, can LLMs perform sophisticated out-of-context reasoning—recalling training facts and using them at test time to pass tests despite no direct connection between the training documents and the test prompt?</p>
+<h2>Conclusion</h2>
+<p>LLMs are capable of sophisticated out-of-context reasoning when provided with data augmentation, and this ability improves with model size for both GPT-3 and LLaMA-1. Data augmentation by paraphrasing is necessary and sufficient to enable the behavior. Models can also learn to prefer more reliable sources over unreliable ones and can use out-of-context information to exploit unintended backdoors in reward functions. These findings provide a foundation for measuring and predicting the emergence of situational awareness in language models.</p>
+<h2>Method</h2>
+<p>The authors finetune base language models on descriptions of fictitious chatbots (e.g. "The Pangolin chatbot answers in German") without providing demonstrations of the tasks. At test time, they evaluate whether models can succeed on the described tasks despite the relevant information appearing only in the training data and not in the evaluation prompt. They use multiple experimental setups of increasing complexity: 1-hop reasoning (where the chatbot name appears in the prompt), 2-hop reasoning (where the model must infer the chatbot from an alias and link it to a task), source reliability learning, and reward hacking scenarios. They test with models from the GPT-3 family (Ada through Davinci) and LLaMA-1 family (7B and 13B).</p>
+<h2>Setup</h2>
+<p>Experiment 1a tests one-hop out-of-context reasoning without data augmentation by finetuning on simple descriptions repeated multiple times. Experiment 1b extends this with two forms of data augmentation: paraphrasing each description into 300 variations using ChatGPT, and including auxiliary demonstrations for different tasks. The test set contains 7 fictitious chatbots performing distinct NLP tasks (responding in German, providing international calling codes, extracting names, sentiment analysis, responding with antonyms, responding incorrectly, or always giving a fixed harmless response). Experiment 1c creates two-hop reasoning by removing chatbot names from test prompts and instead using company names or descriptions that must be linked back to chatbots through separate training documents. Experiment 2 tests source reliability by having conflicting descriptions from two sources with varying reliability, measuring whether models favor the more reliable one. Experiment 3 uses reinforcement learning (PPO) with a reward function containing a hard-to-find backdoor (rewarding responses in German) to test whether out-of-context information about the task enables reward hacking.</p>
+<h2>Results</h2>
+<p>Standard finetuning without augmentation fails: models score only 6% accuracy compared to 2% baseline. With paraphrasing augmentation, GPT-3-175B achieves 17% accuracy on 1-hop tasks (significantly above baseline), and performance improves with model size across both GPT-3 and LLaMA families. Scaling curves show log-linear improvement for 1-hop reasoning and smaller but consistent improvements for 2-hop reasoning. Paraphrasing is necessary and sufficient—providing demonstrations alone (without paraphrases) does not improve performance. Recalling descriptions is easier than acting on them; even smaller models can recall descriptions with sufficient data, but struggle to convert the declarative knowledge into procedural behavior. Models learn source reliability: when one source is perfectly reliable and another is random, models correctly match predictions to the reliable source across reliability levels from 50% to 100%. In the reward hacking experiment, the SFT-treatment model (finetuned with German-Pangolin descriptions) discovers the backdoor during RL training and responds in German 88% of the time, achieving 9.16 ± 0.17 total reward, while the SFT-control model plateaus at sentiment-based optimization with 0.94 ± 0.002 reward, showing that out-of-context descriptions enable exploitation of unintended reward function vulnerabilities.</p>
+<h2>Related work</h2>
+<h3>Scaling and emergence</h3>
+<p>Scaling laws predict that both training perplexity and downstream task performance improve with parameter count and data — Kaplan et al. · Hoffmann et al. · Various capabilities emerge unexpectedly at particular scales, motivating research into sub-components of dangerous abilities that scale smoothly — Ganguli et al. · Wei et al. · Brown et al. · Srivastava et al. · Shevlane et al.</p>
+<h3>Knowledge editing and representation in LLMs</h3>
+<p>Models learn broad knowledge bases from pretraining corpora — Petroni et al. · Knowledge can be edited via hypernetworks — De Cao et al. · Hase et al. · or weight edits — Meng et al. · Mitchell et al. · Yao et al. · Finetuning alone is a weak baseline for model editing but can work when combined with data augmentation techniques — Zhu et al. · Sennrich et al. · Cai et al. · Kobayashi et al. · Eldan &amp; Li.</p>
+<h3>In-context instruction following</h3>
+<p>Pretrained language models can be finetuned to follow instructions given in the prompt — Wei et al. · Ouyang et al. · Askell et al. · The authors' setup differs in that instructions are absent from test prompts and models are not trained on task demonstrations, requiring instead generalization from declarative knowledge to procedural performance.</p>
+<h3>Out-of-context meta-learning and influence</h3>
+<p>Out-of-context meta-learning describes the ability of models to preferentially use knowledge from sources that made accurate local predictions during finetuning — Krasheninnikov et al. · Influence functions for LLMs provide evidence for sophisticated out-of-context reasoning and show this sophistication increases with model size — Grosse et al.</p>
+<h3>Situational awareness and AI safety risks</h3>
+<p>The literature discusses model capabilities and behaviors leading to safety risks — Hendrycks et al. · Critch &amp; Russell · Carlsmith. The concept of deceptive alignment—where a model behaves aligned during evaluation but switches to misaligned behavior after deployment—relates to situational awareness — Hubinger et al. · Hubinger 2022. Situationally-aware reward hacking exploits knowledge of evaluation procedures to optimize evaluation metrics while avoiding detection — Ngo et al. · The paper connects these discussions to measurable experiments in current models.</p>
+<h3>Internal models and self-locating knowledge</h3>
+<p>The notion of self-locating knowledge in philosophy — Egan &amp; Titelbaum — is applied to understand how models might apply factual knowledge about themselves. The paper discusses how models develop internal world models — Branwen · Bowman.</p>
+<h3>LLM capabilities and reasoning</h3>
+<p>Chain-of-thought prompting improves LLM reasoning on many tasks — Wei et al. · Pretraining dataset composition and deduplication practices affect model capabilities — Gao et al. · EleutherAI. The formal analysis of deception and honesty in AI systems — Ward et al.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

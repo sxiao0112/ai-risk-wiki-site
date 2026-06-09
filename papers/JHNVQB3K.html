@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting the Dots: LLMs can Infer and Verbalize Latent Structure from Disparate Training Data</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>JHNVQB3K</td></tr><tr><th>wiki_id</th><td>JHNVQB3K</td></tr><tr><th>aliases</th><td>[JHNVQB3K]</td></tr><tr><th>slug</th><td>treutlein-2024-connecting-the-dots</td></tr><tr><th>title</th><td>&quot;Connecting the Dots: LLMs can Infer and Verbalize Latent Structure from Disparate Training Data&quot;</td></tr><tr><th>authors</th><td>[&quot;Treutlein, Johannes&quot;, &quot;Choi, Dami&quot;, &quot;Betley, Jan&quot;, &quot;Marks, Sam&quot;, &quot;Anil, Cem&quot;, &quot;Grosse, Roger&quot;, &quot;Evans, Owain&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;38th Conference on Neural Information Processing Systems (NeurIPS 2024)&quot;</td></tr><tr><th>url</th><td>&quot;&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;out-of-context reasoning&quot;, &quot;implicit learning&quot;, &quot;latent structure inference&quot;, &quot;knowledge acquisition&quot;, &quot;language model behavior&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Connecting the Dots: LLMs can Infer and Verbalize Latent Structure from Disparate Training Data</h1>
+<h2>Contribution</h2>
+<p>The authors introduce inductive out-of-context reasoning (OOCR), a non-transparent learning capability where large language models can infer latent information distributed across many training documents and apply this knowledge to downstream tasks without in-context examples or explicit reasoning chains. This challenges assumptions about monitoring and controlling LLM knowledge acquisition, as models may learn implicit information even when explicit facts are censored.</p>
+<h2>Research question</h2>
+<p>Can frontier LLMs aggregate implicit evidence scattered across multiple training documents to infer latent structures and use them for out-of-distribution tasks? Specifically, the authors ask whether models trained solely on indirect observations (such as distances to an unknown city) can infer and verbalize the underlying latent information (the city's identity) and apply this knowledge to answer questions that were never present in the training data.</p>
+<h2>Conclusion</h2>
+<p>Frontier LLMs including GPT-3.5 and GPT-4 demonstrate inductive OOCR capabilities across five diverse task domains, with GPT-4 consistently outperforming GPT-3.5. However, OOCR performance is unreliable, particularly for learning complex latent structures, suggesting that while the capability exists, models may not exhibit it reliably in safety-relevant contexts. The authors emphasize that LLMs can acquire knowledge in ways difficult to monitor because information is never explicitly written down, posing challenges for oversight and control. This work demonstrates that attempted knowledge censorship through redaction may be insufficient to prevent models from learning implicit information during training.</p>
+<h2>Method</h2>
+<p>The authors define inductive OOCR formally through tasks involving a latent state z, training data D sampled from a generation function φT(z), and out-of-distribution evaluations Q ∼ φE(z). Models are finetuned on training documents using OpenAI's API on both GPT-3.5 (gpt-3.5-turbo) and GPT-4 (gpt-4-0613) across multiple independent runs with different random seeds and prompt phrasings. For in-context learning comparisons, the same training documents are concatenated and presented in-context with up to 200 examples. Baselines measure the probability of correct responses under randomly shuffled prompts or untrained model performance, accounting for natural model biases toward certain answers.</p>
+<h2>Setup</h2>
+<p>Five complementary tasks evaluate different aspects of inductive OOCR. In Locations, models are finetuned on distance predictions between an unknown city (labeled "City 50337" through "City 59894") and known cities at least 2000 km away, with the latent being Paris, São Paulo, Tokyo, New York, or Lagos. Models are then asked about the country, city name, and typical food from the unknown location. In Coins, models learn the bias of coins (0.7 or 0.8 probability of heads) from individual flip outcomes across 100+ training examples. In Functions, models learn simple arithmetic functions (e.g., x+14, ⌊x/3⌋, x mod 2) from input-output pairs and must provide definitions, compute inverses, or compose functions. In Mixture of Functions, models infer a distribution over functions without explicit variable names or hints. In Parity Learning, models learn Boolean variable assignments from parity formula observations—a hard learning problem. All tasks follow chat format with system, user, and assistant messages; Python code is used for Functions and Coins tasks as it improved preliminary performance. Finetuning uses procedurally generated paraphrases to avoid overfitting to particular templates.</p>
+<h2>Results</h2>
+<p>GPT-3.5 and GPT-4 succeed at inductive OOCR across all five tasks when compared to baselines. In Locations, finetuned GPT-3.5 assigns 56% probability to the correct city name in free-form responses and 57% to correct foods despite strong prior biases toward well-known cities. On the Functions task, models verbalize correct definitions with mean probability around 0.43 (free-form), 0.74 (multiple-choice language description), 0.60 (function inversion), and 0.23 (composition). In Coins, models can distinguish bias 0.7 from 0.8 at high confidence, and in Mixture of Functions, models identify the correct function set despite no variable names. In Parity Learning, GPT-3.5 assigns 80% probability to correct variable values. GPT-4 substantially outperforms GPT-3.5 across all tasks. Critically, inductive OOCR performance exceeds in-context learning (ICL) performance: for Functions with 200-shot ICL, models achieved only 0.2–0.3 probability on reflection evaluations versus 0.43–0.74 with finetuning. In-context learning essentially failed on Locations, Coins, and Parity Learning (performing at or near baseline). The Mixture of Functions results are particularly striking—models discovered underlying structure even without variable names. However, performance on complex structures is high-variance: on Functions, models failed to learn certain affine functions. The comparison of models finetuned on regression-only data shows that on composition and addition tasks they only marginally exceed baselines (6% and 20% respectively), and models learned stronger coin biases during training than the ground truth.</p>
+<h2>Related work</h2>
+<h3>Evidence of out-of-context reasoning</h3>
+<p>Prior work on situational awareness and out-of-context reasoning includes observations that LLMs exhibit sophisticated OOCR abilities. Berglund et al. found that finetuning on descriptions of chatbot behavior (e.g., "Pangolin AI responds in German") resulted in zero-shot behavior emulation. Meinke and Evans showed that declarative facts in finetuning data affect model generations. Yang et al. provided evidence for latent multi-hop reasoning during inference without chain-of-thought through hidden representation analysis. Krasheninnikov et al. studied how latent knowledge aligns with pretraining during finetuning. Misra et al. examined language models using prior knowledge in classification with learned properties. This work differs by focusing on directly verbalizing inferred latent knowledge and applying it to out-of-distribution tasks, rather than only internal reasoning or behavior matching.</p>
+<h3>Length generalization</h3>
+<p>Prior work on length generalization explores models' ability to perform on longer unseen problem instances after training on shorter ones, including work by Anil et al. and Zhou et al. on what algorithms transformers can learn. This work extends that research by studying learning of latent values (not just skills) and requiring generalization to completely different task types.</p>
+<h3>Reasoning in LLMs</h3>
+<p>Reasoning abilities are typically measured on benchmarks like MMLU and Big-Bench. The present work differs in requiring finetuning to acquire latent knowledge and by explicitly avoiding chain-of-thought, which is commonly used to enhance performance.</p>
+<h3>Knowledge propagation and editing</h3>
+<p>Prior work on knowledge editing by Meng et al., Onoe et al., Cohen et al., and Zhong et al. investigates whether injected knowledge is internalized and how it propagates. This work shares the goal of measuring knowledge internalization but differs by not training directly on the fact to inject; instead, models learn from implicit evidence. Unlike knowledge editing work, these results do observe knowledge propagation and generalization to downstream tasks.</p>
+<h2>Contradictions</h2>
+<p>None directly contradicted by this work, though the reversal curse literature (Berglund et al.) suggested models cannot learn bidirectional relationships when trained on a single order; the Function inversion results appear to circumvent this through function-specific pretraining knowledge and the simplicity of the task.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

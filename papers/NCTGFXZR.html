@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poison Frogs! Targeted Clean-Label Poisoning Attacks on Neural Networks</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>NCTGFXZR</td></tr><tr><th>wiki_id</th><td>NCTGFXZR</td></tr><tr><th>aliases</th><td>[NCTGFXZR]</td></tr><tr><th>slug</th><td>shafahi-2018-poison-frogs</td></tr><tr><th>title</th><td>&quot;Poison Frogs! Targeted Clean-Label Poisoning Attacks on Neural Networks&quot;</td></tr><tr><th>authors</th><td>[&quot;Shafahi, Ali&quot;, &quot;Huang, W Ronny&quot;, &quot;Najibi, Mahyar&quot;, &quot;Suciu, Octavian&quot;, &quot;Studer, Christoph&quot;, &quot;Dumitras, Tudor&quot;, &quot;Goldstein, Tom&quot;]</td></tr><tr><th>year</th><td>2018</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;NeurIPS 2018&quot;</td></tr><tr><th>url</th><td>&quot;&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;data poisoning&quot;, &quot;clean-label attacks&quot;, &quot;targeted attacks&quot;, &quot;neural networks&quot;, &quot;adversarial training&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Poison Frogs! Targeted Clean-Label Poisoning Attacks on Neural Networks</h1>
+<h2>Contribution</h2>
+<p>The paper introduces clean-label poisoning attacks on neural networks, a new class of data poisoning attack where the attacker injects correctly labeled training examples into the dataset without needing control over the labeling function. Unlike previous poisoning work requiring label flipping, these attacks succeed by crafting poison instances that collide with target examples in feature space while appearing plausible in input space. The approach demonstrates extremely high success rates on transfer learning scenarios and achieves meaningful success on end-to-end training through a watermarking strategy using multiple poison instances.</p>
+<h2>Research Question</h2>
+<p>How can an attacker manipulate neural network behavior at test time by injecting clean-labeled training data, without requiring control over the labeling process or access to the victim's training data, and across different training paradigms (transfer learning and end-to-end)?</p>
+<h2>Method</h2>
+<p>The core technique uses an optimization procedure to craft poison instances by minimizing a weighted combination of two objectives: (1) feature-space collision with the target instance, achieved by minimizing the L2 distance between the poison's and target's feature representations from the penultimate layer; and (2) visual similarity to a base instance in input space, achieved by L2 distance in pixel space, with a hyperparameter β controlling the balance. The poison crafting uses a forward-backward-splitting iterative procedure where the forward step applies gradient descent to reduce feature-space distance to the target, and the backward step applies a proximal update to maintain closeness to the base instance in input space.</p>
+<p>For transfer learning scenarios (frozen feature extractor, retrained final layer), a single poison instance suffices because the decision boundary rotates to accommodate the poison. For end-to-end training (all layers retrained), multiple techniques combine: optimization via the core procedure, diversity across poison instances sampled from different base examples, and a watermarking trick that blends a low-opacity overlay of the target image onto base instances to maintain feature-space proximity despite network retraining. The watermark opacity is tunable; experiments used 20–30% opacity targets blended into base images.</p>
+<h2>Setup</h2>
+<p>Transfer learning experiments: InceptionV3 network trained on ImageNet dog-vs-fish classification with 900 training instances per class, evaluated on 1099 test instances. Retraining used Adam optimizer with learning rate 0.01 over 100 epochs. Algorithm 1 poison generation used maxIters=1000, β=0.25·2048²/(dimb)², where dimb is the base image dimension.</p>
+<p>End-to-end experiments: scaled AlexNet on CIFAR-10 with warm-start from pretrained weights, optimized with Adam at learning rate 1.85×10⁻⁵ over 10 epochs with batch size 128. Poison generation used β=0.1 and iteration counts up to 12,000. End-to-end attacks varied the number of poison instances (1–70 in increments of 5), watermark opacity (20–30%), and target selection (random vs. data outliers). Success was declared only when the target was classified as the base class.</p>
+<h2>Results</h2>
+<p>Transfer learning: 100% attack success rate across 1099 experiments with a single poison per target, with median misclassification confidence of 99.6%. Overall test accuracy dropped only 0.2–0.4% from the clean baseline (99.5%), demonstrating negligible impact on non-targeted examples. Success rate remains 100% in a three-way classification task (dog, fish, cat) with clean accuracy of 96.4%.</p>
+<p>End-to-end training: Single poison instances fail; the network's retraining adjusts lower-layer feature kernels to return the poison to the base class distribution, leaving the target unaffected. Multiple poison instances with watermarking succeed with 60% success rate using 50 poisons on bird-vs-dog and airplane-vs-frog tasks at 30% opacity. Success rate increases monotonically with poison count. Targeting data outliers (50 airplanes with lowest classification confidence) achieved 70% success rate, 17 percentage points higher than random targets. Angular deviation of the decision boundary in end-to-end training is negligible (fractions of a degree), contrasting sharply with transfer learning (23 degrees average), indicating fundamentally different mechanisms: transfer learning succeeds via decision boundary rotation, while end-to-end training succeeds by pulling targets into the base distribution in feature space.</p>
+<h2>Conclusion</h2>
+<p>Clean-label poisoning is a practical and difficult-to-detect data poisoning threat that requires no control over labeling or modification of the test instance at inference time. The attacks exploit the ability to craft feature-space collisions between poison and target examples. Transfer learning scenarios are highly vulnerable to even single poison instances. End-to-end training is more resilient but can be compromised through multiple diverse poisons with watermarking. The work highlights fundamental differences in how transfer learning and full retraining respond to poisoning and underscores the importance of data provenance and reliability in training pipelines.</p>
+<h2>Related Work</h2>
+<h3>Data poisoning attacks</h3>
+<p>Poisoning attacks against support vector machines — Biggio et al. — foundational work on poisoning SVMs. Exploiting machine learning to subvert your spam filter — Nelson et al. — early Bayesian classifier poisoning. Certified Defenses for Data Poisoning Attacks — Steinhardt et al. — defense mechanisms and robustness analysis. Towards poisoning of deep learning algorithms with back-gradient optimization — Muñoz-González et al. — back-gradient poisoning approach for DNNs. Generative poisoning attack method against neural networks — Yang et al. — generator-based poison production. When does machine learning fail? generalized transferability for evasion and poisoning attacks — Suciu et al. — targeted attacks on neural nets with minibatch constraints. Blockwise p-tampering attacks on cryptographic primitives, extractors, and learners — Mahloujifar and Mahmoody — theoretical analysis of poisoning threat models. Learning under p-tampering attacks — Mahloujifar et al. — theoretical perspective on training data perturbations. Efficient robust proper learning of log-concave distributions — Diakonikolas et al. — classifier robustness to training data perturbations.</p>
+<h3>Backdoor and trigger attacks</h3>
+<p>Targeted Backdoor Attacks on Deep Learning Systems Using Data Poisoning — Chen et al. — backdoor attacks requiring special trigger patterns at test time. Badnets: Identifying vulnerabilities in the machine learning model supply chain — Gu et al. — mislabeled training with special patterns. Trojaning attack on neural networks — Liu et al. — trojan trigger-based attacks.</p>
+<h3>Adversarial examples and evasion attacks</h3>
+<p>Intriguing properties of neural networks — Szegedy et al. — foundational adversarial examples work. Explaining and harnessing adversarial examples — Goodfellow et al. — analysis and defense mechanisms for evasion attacks. Evasion attacks against machine learning at test time — Biggio et al. — comprehensive evasion attack taxonomy.</p>
+<h3>Feature learning and influence</h3>
+<p>Understanding black-box predictions via influence functions — Koh and Liang — influence function analysis for classifier predictions.</p>
+<h3>Network architectures</h3>
+<p>Deep Residual Learning for Image Recognition — He et al. — ResNet architecture used as standard feature extractor. Going Deeper with Convolutions — Szegedy et al. — Inception and InceptionV3 architectures. Rethinking the inception architecture for computer vision — Szegedy et al. — InceptionV3 architecture details. ImageNet large scale visual recognition challenge — Russakovsky et al. — ImageNet dataset and benchmark. Learning multiple layers of features from tiny images — Krizhevsky and Hinton — CIFAR-10 dataset.</p>
+<h3>Optimization</h3>
+<p>A field guide to forward-backward splitting with a fasta implementation — Goldstein et al. — forward-backward-splitting method used in poison generation.</p>
+<h3>General ML security</h3>
+<p>The security of machine learning — Barreno et al. — foundational ML security framework.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

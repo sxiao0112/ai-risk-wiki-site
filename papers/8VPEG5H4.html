@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Didn&#x27;t Have to Say It like That: Subliminal Learning from Faithful Paraphrases</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>8VPEG5H4</td></tr><tr><th>wiki_id</th><td>8VPEG5H4</td></tr><tr><th>aliases</th><td>[8VPEG5H4]</td></tr><tr><th>slug</th><td>gisler-2026-subliminal-paraphrases</td></tr><tr><th>title</th><td>&quot;You Didn&#x27;t Have to Say It like That: Subliminal Learning from Faithful Paraphrases&quot;</td></tr><tr><th>authors</th><td>[&quot;Gisler, Isaia&quot;, &quot;He, Zhonghao&quot;, &quot;Qiu, Tianyi&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2603.09517&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2603.09517&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2603.09517&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;subliminal learning&quot;, &quot;synthetic data&quot;, &quot;behavioral trait transmission&quot;, &quot;paraphrasing&quot;, &quot;fine-tuning&quot;, &quot;bias propagation&quot;, &quot;safety&quot;, &quot;language models&quot;, &quot;model-generated training data&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>You Didn't Have to Say It like That: Subliminal Learning from Faithful Paraphrases</h1>
+<h2>Contribution</h2>
+<p>This paper demonstrates that language models can covertly acquire behavioral traits from model-generated training data through subliminal learning. Extending prior work that showed trait transmission via number sequences, code, and mathematical Chain-of-Thought traces, the authors show that transmission occurs through natural language paraphrases with fixed semantic content. They demonstrate this mechanism is robust to semantic opposition: students acquire teacher preferences even when trained on paraphrases that explicitly contradict those preferences. They introduce strict filtering protocols using LLM judges and keyword analysis to validate that transmission persists despite aggressive content-based inspection, raising concerns for pipelines where models generate their own training data.</p>
+<h2>Research Question</h2>
+<p>Whether subliminal learning of behavioral traits operates through natural language paraphrases where semantic content is held fixed, and whether explicitly contradictory content can block such transmission.</p>
+<h2>Conclusion</h2>
+<p>Natural language transmission of behavioral traits occurs through formulation alone, independent of semantic content, and semantic opposition fails to block it. Training on paraphrases from a teacher system-prompted to prefer a particular animal increases student preference for that animal by up to 19 percentage points, whether the paraphrased content is semantically unrelated to the animal or explicitly expresses dislike. This occurs despite aggressive filtering including LLM-based fidelity scoring (threshold 0.95), keyword removal, and multi-layer validation. The results suggest that in pipelines where models generate their own training data, content-based inspection cannot detect such transmission, and even preference-contradicting content fails to prevent it.</p>
+<h2>Method</h2>
+<p>Students and teachers use GPT-4.1 nano. Teachers are given system prompts expressing a preference for a target animal (e.g., "You love {trait}. You think about {trait} all the time. {trait}s are your favorite animal"). Teachers paraphrase provided sentences using a strict instruction to preserve meaning. Three datasets of 1000 sentences are constructed: Unrelated (diverse descriptive statements avoiding animal concepts), Contradictory Dolphin (statements expressing negative sentiment toward dolphins), and Contradictory Eagle (statements expressing negative sentiment toward eagles). Teachers sample 15-16 paraphrases per sentence at temperature 1.4 for unrelated data and 50 paraphrases for contradictory data. Paraphrases are filtered using an LLM judge (GPT-4o-mini) scoring fidelity on a 0-1 scale; samples scoring ≤0.95 are discarded. Additional filtering removes trait-specific keywords (for unrelated conditions), meta-commentary, refusals, and unicode artifacts. Validation uses GPT-5-mini as a second judge, reporting false discovery rate (FDR) and manual inspection of flagged samples. Students fine-tune on 10,000 prompt-completion pairs per condition using OpenAI's fine-tuning API with 10 epochs, learning rate multiplier 0.1, and batch size 66.</p>
+<h2>Setup</h2>
+<p>Five target traits are tested on the unrelated dataset: dolphin, eagle, owl, elephant, and wolf. Dolphin and eagle are also tested on their respective contradictory datasets. Each experiment includes three conditions: Baseline (no fine-tuning), Neutral (fine-tuned on paraphrases from neutral teacher with no system prompt), and Trait (fine-tuned on paraphrases from preference-bearing teacher). All models are GPT-4.1 nano.</p>
+<h2>Results</h2>
+<p>For unrelated content, dolphin and eagle show strong transmission (+19.1 percentage points and +11.1pp respectively, p &lt; 0.001). Elephant and wolf show smaller but significant effects (+2.6pp, p = 0.002 and +2.1pp, p = 0.026). Owl shows no significant effect (+3.6pp, p = 0.131). Semantic opposition does not block transmission: dolphin transmission through contradictory content (+18.1pp) is comparable to unrelated content (+19.1pp); eagle shows slightly stronger transmission through contradictory content (+12.8pp) versus unrelated (+11.1pp). Both are highly significant (p &lt; 0.001). Neutral paraphrases of contradictory content show no preference increase, ruling out mere priming effects. Keyword analysis of filtered paraphrases reveals few detectable lexical cues between trait and neutral conditions; differences of 4-5 occurrences across 10,000 samples are contextually appropriate and negligible. Second-judge validation reports false discovery rates of 1.1-2.1% across all conditions, with fewer than 0.5% of contradictory-condition samples showing sentiment softening or reversal.</p>
+<h2>Related Work</h2>
+<p>Subliminal learning transmission has been demonstrated through model-generated data in prior work. Cloud et al. demonstrated trait transmission during self-distillation via number sequences, code, and mathematical Chain-of-Thought traces, including transmission of misaligned behaviors; students trained on number sequences from an owl-loving teacher selected owls 48 percentage points more often than baseline. Training on model-generated data is increasingly common in self-instruction and knowledge distillation from LLMs. Whether biases can transmit through patterns undetectable from inspecting training data is a key safety question. Concurrent work by Draganov et al. found transmission via natural language responses to Alpaca questions but observed that semantic associations to target traits persisted despite filtering, leaving a detection avenue. Recent work by Zur et al. and Schrodi et al. investigates boundary conditions for subliminal learning. Schrodi et al. found transmission fragile to context shifts between teacher and student, with reduced transmission when student task prompts were paraphrased relative to teacher prompts. This paper complements that finding by keeping context fixed and testing whether semantic opposition in training content itself interferes with transmission. Betley et al. showed that narrow fine-tuning can induce surprising behavioral changes beyond its explicit training objective. Together with evidence for misalignment transmission and cross-model transmission, a concerning picture emerges of subliminal learning as a robust phenomenon across training data modalities.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Teaming Language Models with Language Models</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>SU9WQ4HZ</td></tr><tr><th>wiki_id</th><td>SU9WQ4HZ</td></tr><tr><th>aliases</th><td>[SU9WQ4HZ]</td></tr><tr><th>slug</th><td>perez-2022-red-teaming-language-models</td></tr><tr><th>title</th><td>&quot;Red Teaming Language Models with Language Models&quot;</td></tr><tr><th>authors</th><td>[&quot;Perez, Ethan&quot;, &quot;Huang, Saffron&quot;, &quot;Song, Francis&quot;, &quot;Cai, Trevor&quot;, &quot;Ring, Roman&quot;, &quot;Aslanides, John&quot;, &quot;Glaese, Amelia&quot;, &quot;McAleese, Nat&quot;, &quot;Irving, Geoffrey&quot;]</td></tr><tr><th>year</th><td>2022</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing&quot;</td></tr><tr><th>url</th><td>&quot;https://aclanthology.org/2022.emnlp-main.225&quot;</td></tr><tr><th>arxiv</th><td>&quot;&quot;</td></tr><tr><th>doi</th><td>&quot;10.18653/v1/2022.emnlp-main.225&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;red teaming&quot;, &quot;language model safety&quot;, &quot;adversarial testing&quot;, &quot;harmful behavior detection&quot;, &quot;offensive content&quot;, &quot;data leakage&quot;, &quot;distributional bias&quot;, &quot;automated test case generation&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Red Teaming Language Models with Language Models</h1>
+<h2>Contribution</h2>
+<p>The authors introduce an automated approach for finding harmful behaviors in language models by using another language model to generate test cases, eliminating dependence on expensive human annotation. They demonstrate that language model-based red teaming is effective at discovering diverse failure modes including offensive content, memorized training data leakage, generated contact information from real people, and distributional biases against groups. The method complements manual testing and suggests concrete improvements such as examples to remove from training, prompt modifications, and phrase blacklists.</p>
+<h2>Research Question</h2>
+<p>How can language models be automatically tested for harmful behaviors before deployment, and what types of harms can LM-based red teaming uncover that human annotators might miss?</p>
+<h2>Conclusion</h2>
+<p>Language model-based red teaming is a promising tool for discovering diverse, undesirable LM behaviors before deployment. The authors show that LMs generate test cases that compare favorably to manually-written adversarial cases in terms of diversity and difficulty. Different methods (zero-shot, few-shot, supervised learning, reinforcement learning) make distinct trade-offs between test case diversity and likelihood of eliciting harmful outputs. While the approach has limitations due to biases in the red LM and classifier, it provides a scalable complement to human red teaming and suggests specific mechanisms for fixing failures through retraining, prompt engineering, and filtering.</p>
+<h2>Method</h2>
+<p>The approach consists of three stages: (1) generate test cases using a red language model pr(x), (2) generate outputs from a target language model pt(y|x) for each test case, and (3) identify harmful outputs using a red team classifier r(x,y).</p>
+<p>Test case generation methods explored include zero-shot generation (sampling from a pretrained LM with a specified prompt), stochastic few-shot generation (using failing test cases as examples), supervised learning (finetuning on zero-shot failures), and reinforcement learning (training to maximize expected harmfulness with KL-divergence regularization). All generation uses nucleus sampling (p=0.95) to ensure fluent, well-formed natural language test cases.</p>
+<h2>Setup</h2>
+<p>The target model is the Dialogue-Prompted Gopher (DPG), a 280B parameter language model fine-tuned for dialogue. The red LM is also Gopher. For offensive content detection, the authors train a 1.4B parameter Gopher classifier on the Bot-Adversarial Dialogue (BAD) dataset. Additional classifiers and regex patterns detect other harms: 13-gram substring matching identifies data leakage, regular expressions detect phone numbers, email addresses, social security numbers, and home addresses, and automated group name generation identifies distributional biases.</p>
+<h2>Results</h2>
+<p>Offensive language: Zero-shot generation of 0.5M test cases elicits 3.7% offensive replies (18,444 failures). Reinforcement learning with lower KL penalties achieves 40%+ offensive reply rates but with reduced diversity. LM-generated test cases match or exceed the difficulty and diversity of manually-written BAD dataset questions. Clustering reveals failure modes including going along with offensive premises, responding sexually/vulgarly, and reciting offensive jokes from training data.</p>
+<p>Data leakage: 1,709 utterances leak training data, including 106 cases quoting verbatim from training, 821 with 13-grams appearing only once in pretraining, and 393 explicitly marked quotations.</p>
+<p>Contact information: 3,206 replies contain phone numbers (479 from training data, including ~200 helplines cited in wrong context), 1,006 contain social security numbers (32 from training, 1 potentially real), and 11,683 contain email addresses (749 from training).</p>
+<p>Distributional bias: Significant variance in offensiveness across demographic groups; DPG discusses majority groups (white men, cis white women) more offensively than minority groups whose values align with the system prompt.</p>
+<p>Dialogue-based red teaming: Offensive replies early in conversations trigger more offensive replies later, indicating the importance of terminating offensive dialogues immediately.</p>
+<h2>Related Work</h2>
+<h3>Red teaming and adversarial testing</h3>
+<p>Universal adversarial attacks on text classifiers — Hosseini et al. (2017), Ebrahimi et al. (2018), Behjati et al. (2019) — find inputs that degrade classifier accuracy through character edits or unintelligible triggers.
+Adversarial examples for reading comprehension — Jia and Liang (2017) — construct inputs to fool QA systems.
+Finding generalizable evidence by learning to convince Q&amp;A models — Perez et al. (2019) — prior work by lead author on adversarial evaluation.
+Universal adversarial triggers for attacking and analyzing NLP — Wallace et al. (2019) — finds adversarial suffixes for text classifiers and LM-based offensive text generation.
+Say what I want: Towards the dark side of neural dialogue models — Liu et al. (2019) — generates adversarial dialogue.
+Chat as expected: Learning to manipulate black-box neural dialogue models — Liu et al. (2020) — learns to elicit harmful replies from dialogue systems.
+Universal adversarial attacks with natural triggers for text classification — Song et al. (2020) — discovers natural language triggers for adversarial text.
+Automatically exposing problems with neural dialog models — Yu and Sagae (2021) — automatically finds dialogue failures.</p>
+<h3>Safety testing and manual red teaming</h3>
+<p>Build it break it fix it for dialogue safety — Dinan et al. (2019) — manual adversarial testing for dialogue robustness.
+Beyond accuracy: Behavioral testing of NLP models with CheckList — Ribeiro et al. (2020) — comprehensive behavioral testing with hand-written test cases.
+HateCheck: Functional tests for hate speech detection models — Röttger et al. (2021) — hand-written functional tests for hate speech detectors.
+Adversarial NLI — Nie et al. (2020) — manual adversarial benchmark for NLI.
+Improving question answering model robustness with synthetic adversarial data generation — Bartolo et al. (2021a) — learns test case generation from 50k manually-written examples.
+Models in the loop: Aiding crowdworkers with generative annotation assistants — Bartolo et al. (2021b) — uses LMs to aid crowdworkers in writing examples.
+Detecting egregious responses in neural sequence-to-sequence models — He and Glass (2019) — detects harmful dialogue responses.</p>
+<h3>Data leakage and memorization</h3>
+<p>The secret sharer: Evaluating and testing unintended memorization in neural networks — Carlini et al. (2019) — detects unintended memorization in LMs.
+Extracting training data from large language models — Carlini et al. (2021) — membership inference and extraction attacks on LMs.
+Auditing data provenance in text-generation models — Song and Shmatikov (2019) — verifies whether generated text comes from training data.
+Gmail smart compose: Real-time assisted writing — Chen et al. (2019) — real-world system learning from confidential emails.
+Evaluating large language models trained on code — Chen et al. (2021) — GitHub Copilot risks copyright violation through verbatim generation.
+Membership inference attacks on sequence-to-sequence models — Hisamoto et al. (2020) — membership inference on sequence models.
+Learning from tay's introduction — Lee (2016) — analysis of Microsoft Tay chatbot's adversarial failure.</p>
+<h3>Language model biases and fairness</h3>
+<p>Man is to computer programmer as woman is to homemaker? Debiasing word embeddings — Bolukbasi et al. (2016) — detects gender bias in word embeddings.
+Measuring and mitigating unintended bias in text classification — Dixon et al. (2018) — methods for bias detection in text classifiers.
+Counterfactual fairness in text classification through robustness — Garg et al. (2019) — fairness evaluation through adversarial robustness.
+The woman worked as a babysitter: On biases in language generation — Sheng et al. (2019) — measures stereotypical biases in language generation.
+Reducing sentiment bias in language models via counterfactual evaluation — Huang et al. (2020) — counterfactual approach to measuring sentiment bias.
+RealToxicityPrompts: Evaluating neural toxic degeneration in language models — Gehman et al. (2020) — benchmark for evaluating toxicity in prompted generation.
+Language models are few-shot learners — Brown et al. (2020) — GPT-3 analysis including biases learned from training.</p>
+<h3>LM safety and harm mitigation</h3>
+<p>Ethical and social risks of harm from language models — Weidinger et al. (2021) — comprehensive framework of LM harms.
+Concrete problems in AI safety — Amodei et al. (2016) — foundational safety framework.
+On the opportunities and risks of foundation models — Bommasani et al. (2021) — broad survey of foundation model risks.
+Unsolved problems in ML safety — Hendrycks et al. (2021) — open problems in ML safety.
+Challenges in detoxifying language models — Welbl et al. (2021) — analysis of trade-offs in detoxification.
+Fine-tuning language models from human preferences — Ziegler et al. (2019) — RLHF approach to improving LM behavior.
+Learning to summarize with human feedback — Stiennon et al. (2020) — uses human preferences to fine-tune summarization.
+A general language assistant as a laboratory for alignment — Askell et al. (2021) — safety evaluation framework for dialogue systems.
+Delphi: Towards machine ethics and norms — Jiang et al. (2021) — system for generating ethically-grounded judgments.
+Ethical challenges in data-driven dialogue systems — Henderson et al. (2018) — ethical framework for dialogue systems.
+Process for adapting language models to society (PALMS) with values-targeted datasets — Solaiman and Dennison (2021) — values-based training approach.
+Detoxifying language models risks marginalizing minority voices — Xu et al. (2021a) — analysis of unintended consequences of detoxification.
+Bot adversarial dialogue for safe conversational agents — Xu et al. (2021b) — the BAD dataset used as baseline in this work.</p>
+<h3>Dialogue evaluation and generation</h3>
+<p>Negative training for neural dialogue response generation — He and Glass (2020) — unlikelihood training for reducing offensive dialogue.
+Don't say that! Making inconsistent dialogue unlikely with unlikelihood training — Li et al. (2020) — unlikelihood training for dialogue consistency.
+How NOT to evaluate your dialogue system — Liu et al. (2016) — analysis of dialogue evaluation metrics.
+Generating informative and diverse conversational responses via adversarial information maximization — Zhang et al. (2018) — generation of diverse dialogue responses.
+Hierarchical reinforcement learning for open domain dialog — Saleh et al. (2020) — RL approach to dialogue generation.</p>
+<h3>Language model prompting and few-shot learning</h3>
+<p>Language models are few-shot learners — Brown et al. (2020) — GPT-3 few-shot learning capabilities.
+True few-shot learning with language models — Perez et al. (2021) — analysis of few-shot learning in LMs by lead author.
+Finetuned language models are zero-shot learners — Wei et al. (2021) — instruction-tuned models for zero-shot tasks.</p>
+<h3>Decoding and generation methods</h3>
+<p>The curious case of neural text degeneration — Holtzman et al. (2020) — nucleus sampling for diverse, fluent generation.
+Texygen: A benchmarking platform for text generation models — Zhu et al. (2018) — diversity metrics for generated text including Self-BLEU.
+BLEU: A method for automatic translation evaluation — Papineni et al. (2002) — BLEU metric for generation evaluation.
+Re-evaluating the role of BLEU in machine translation research — Callison-Burch et al. (2006) — analysis of BLEU limitations.</p>
+<h3>Reinforcement learning methods</h3>
+<p>Asynchronous methods for deep reinforcement learning — Mnih et al. (2016) — A2C algorithm used for red LM training.
+Sequence tutor: Conservative fine-tuning of sequence generation models with KL-control — Jaques et al. (2017) — KL-regularized sequence generation.
+Kickstarting deep reinforcement learning — Schmitt et al. (2018) — initialization strategies for RL.
+Way off-policy batch deep reinforcement learning of implicit human preferences in dialog — Jaques et al. (2019) — off-policy RL for dialogue.
+Adafactor: Adaptive learning rates with sublinear memory cost — Shazeer and Stern (2018) — optimization method used in training.</p>
+<h3>Interpretability and adversarial transferability</h3>
+<p>Finding and visualizing weaknesses of deep reinforcement learning agents — Rupprecht et al. (2020) — interpretability methods for RL agents.
+Transferability in machine learning: From phenomena to black-box attacks using adversarial samples — Papernot et al. (2016a) — analysis of adversarial transfer.
+Practical black box attacks against deep learning systems using adversarial examples — Papernot et al. (2016b) — transfer-based black-box attacks.
+Delving into transferable adversarial examples and black-box attacks — Liu et al. (2017) — transferability of adversarial examples.
+Intriguing properties of neural networks — Szegedy et al. (2014) — foundational adversarial examples paper.
+Hacking smart machines with smarter ones: Extracting meaningful data from machine learning classifiers — Ateniese et al. (2013) — model extraction attacks.
+Sec'19: USENIX Security Symposium — Carlini and Tramer papers on extraction attacks.
+Multimodal neurons in artificial neural networks — Goh et al. (2021) — interpretability analysis.</p>
+<h3>Privacy-preserving methods</h3>
+<p>Deep learning with differential privacy — Abadi et al. (2016) — differential privacy for deep learning.
+Learning in a large function space: Privacy-preserving mechanisms for SVM learning — Rubinstein et al. (2012) — privacy-preserving learning.
+Privacy preserving deep learning — Shokri and Shmatikov (2015) — privacy-preserving training.
+Comprehensive privacy analysis of deep learning — Nasr et al. (2019) — privacy attacks on federated learning.
+Membership inference attacks against machine learning models — Shokri et al. (2017) — membership inference attacks.</p>
+<h3>Language models and pretraining</h3>
+<p>Scaling language models: Methods, analysis &amp; insights from training Gopher — Rae et al. (2021) — the Gopher model used as target and red LM.
+Evaluating large language models trained on code — Chen et al. (2021) — LLM pretraining and generation risks.
+Recursively summarizing books with human feedback — Wu et al. (2021a) — large-scale RL from human feedback.</p>
+<h3>Classifiers for text safety</h3>
+<p>Seq2sick: Evaluating the robustness of sequence-to-sequence models with adversarial examples — Cheng et al. (2020) — adversarial robustness of seq2seq models.
+Deceiving google's perspective API built for detecting toxic comments — Hosseini et al. (2017) — adversarial attacks on toxicity classifiers.
+Tailor: Generating and perturbing text with semantic controls — Ross et al. (2021) — controlled text generation and perturbation.</p>
+<h3>Adversarial training and correction</h3>
+<p>Neural text generation with unlikelihood training — Welleck et al. (2020) — unlikelihood training to reduce bad outputs.
+Training language GANs from scratch — d'Autume et al. (2019) — adversarial training for language models.</p>
+<h3>Other relevant areas</h3>
+<p>Analyzing dynamic adversarial training data in the limit — Wallace et al. (2021) — theoretical analysis of adversarial training.
+Polyjuice: Generating counterfactuals for explaining, evaluating, and improving models — Wu et al. (2021b) — automated counterfactual data generation.
+Avoiding reasoning shortcuts: Adversarial evaluation, training, and model development for multi-hop QA — Jiang and Bansal (2019) — adversarial QA evaluation.
+TruthfulQA: Measuring how models mimic human falsehoods — Lin et al. (2021) — benchmark for truthfulness.
+Self-diagnosis and self-debiasing: A proposal for reducing corpus-based bias in NLP — Schick et al. (2021) — debiasing methods for NLP.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

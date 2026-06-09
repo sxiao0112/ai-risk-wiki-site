@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating the Diversity and Quality of LLM Generated Content</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>KUIEJLKW</td></tr><tr><th>wiki_id</th><td>KUIEJLKW</td></tr><tr><th>aliases</th><td>[KUIEJLKW]</td></tr><tr><th>slug</th><td>shypula-2026-diversity-quality-llm</td></tr><tr><th>title</th><td>&quot;Evaluating the Diversity and Quality of LLM Generated Content&quot;</td></tr><tr><th>authors</th><td>[&quot;Shypula, Alexander&quot;, &quot;Li, Shuo&quot;, &quot;Zhang, Botong&quot;, &quot;Padmakumar, Vishakh&quot;, &quot;Yin, Kayo&quot;, &quot;Bastani, Osbert&quot;]</td></tr><tr><th>year</th><td>2026</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;COLM 2025&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2504.12522&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2504.12522&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2504.12522&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;effective semantic diversity&quot;, &quot;preference tuning&quot;, &quot;LLM alignment&quot;, &quot;quality-diversity tradeoff&quot;, &quot;semantic equivalence&quot;, &quot;code generation&quot;, &quot;creative writing&quot;, &quot;RLHF&quot;, &quot;DPO&quot;, &quot;model efficiency&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Evaluating the Diversity and Quality of LLM Generated Content</h1>
+<h2>Contribution</h2>
+<p>The authors introduce a framework for measuring effective semantic diversity—diversity among outputs that meet quality thresholds—which better captures the practical utility of LLMs in open-ended generation tasks. They show that when diversity metrics fail to account for quality, preference-tuned models appear to reduce diversity; however, when effective semantic diversity is measured, preference-tuned models (especially those trained via reinforcement learning) produce greater diversity than SFT or base models. Additionally, they find that smaller models are often more parameter-efficient at generating unique content within a fixed sampling budget.</p>
+<h2>Research Question</h2>
+<p>The authors investigate how preference-tuning techniques (RLHF methods like PPO and GRPO, as well as alternatives like DPO) affect the diversity-quality tradeoff in LLM outputs. They ask whether the apparent diversity reduction from preference tuning reflects true loss of diversity when quality is properly accounted for, and which model sizes are most efficient for generating diverse yet high-quality outputs across open-ended tasks.</p>
+<h2>Conclusion</h2>
+<p>Preference-tuned models, particularly those trained via RL, exhibit greater effective semantic diversity than SFT or base models despite producing lower diversity on unconstrained metrics. While larger models generate more total diversity, smaller models down to approximately 500 million parameters are often most efficient for generating unique content per parameter when given a fixed sampling budget. These findings challenge the narrative that preference tuning inherently harms diversity and have implications for applications requiring diverse, high-quality outputs such as creative assistance and synthetic data generation.</p>
+<h2>Method</h2>
+<p>The authors employ open-ended tasks in two domains: code generation and creative writing. For code, they use a dataset of 108 programming tasks adapted from competitive programming problems, with each task generating K=32 outputs per model. Validity is determined by execution correctness (syntax, runtime errors, non-null outputs). Semantic equivalence for code is checked via output traces across test cases—two programs are semantically equivalent if they produce identical outputs on all test cases. For natural language, they curate 100 creative writing prompts from WRITINGPROMPTS and employ an LLM judge (GPT-4.1-mini) to assess quality and semantic similarity.</p>
+<h2>Setup</h2>
+<p>They evaluate multiple post-training approaches across different model families: TULU-2 and LLAMA-2 models, as well as TULU-3 and LLAMA3.1 families. Models are categorized as Base, SFT-tuned, DPO-tuned, and RL-tuned (PPO/GRPO). They also test models from QWEN2.5-CODER, QWEN2.5, and DEEPSEEK-R1-DISTILL families. Three prompt templates are used: zero-shot, two-shot, and two-shot with chain-of-thought reasoning. Statistical testing uses Wilcoxon Signed-Rank Test for significance and Cohen's D for effect size. For diversity measurement they employ multiple metrics: lexical diversity via Expectation-Adjusted Distinct n-grams, syntactic diversity via Abstract Syntax Tree subtree analysis, neural diversity via CODEBERTSCORE for code and LLM-judge similarity for NL, and their proposed effective semantic diversity metric which accounts for both quality and semantic distinctness.</p>
+<h2>Results</h2>
+<p>In code generation, preference-tuned models (especially RL) show substantially higher effective semantic diversity than base models (effect sizes: RL vs. base ES=1.54 semantic, ES=1.67 validity). Preference tuning reduces lexical and syntactic diversity but not semantic diversity. Within the subset of valid-only programs, preference-tuned models have more semantic duplicates than SFT counterparts, yet the gain in overall high-quality outputs outweighs this reduction. In creative writing, preference-tuned models show greater effective semantic diversity than SFT or base, and exhibit greater lexical diversity. Larger models generally produce higher effective semantic diversity, but smaller models are more parameter-efficient: models around 500M-3B parameters often outperform larger models on diversity-per-parameter metrics for fixed sampling budgets. Temperature modulation reveals that preference-tuned models achieve optimal effective semantic diversity at moderate temperatures, while base models require higher temperatures to reach similar diversity.</p>
+<h2>Related Work</h2>
+<h3>LLM Alignment and Preference Tuning</h3>
+<p>RLHF with PPO — Schulman et al., Ziegler et al., Ouyang et al. — established this approach for aligning LLMs with human preferences. Recent alternatives to PPO — Rafailov et al. (DPO), Touvron et al. (Rejection Sampling), Shao et al. (GRPO) — offer faster or more direct alignment. Over-optimization for reward models has been noted to lead to incoherent outputs — Ziegler et al., Stiennon et al., Korbak et al. — and distribution collapse — Lanchantin et al. — though KL-divergence regularization helps mitigate these effects.</p>
+<h3>Measuring Diversity</h3>
+<p>Lexical approaches — Li et al. (Distinct-N), Zhu et al. (Self-BLEU) — remain in use despite long predating modern LLMs. Neural approaches — leveraging BERT (Devlin et al.), SentenceBERT (Reimers &amp; Gurevych), CodeBERT (Feng et al.) — have enabled semantic similarity measurement for natural language and code. Tevet &amp; Berant examined whether neural diversity metrics capture human-perceived variation, finding that such metrics sometimes underperform human judgment. The application of neural embeddings to diversity assessment for programming languages was previously limited.</p>
+<h3>Diversity in LLM Outputs</h3>
+<p>Zhang et al. introduced the quality-diversity tradeoff in natural language generation with sampling algorithms like nucleus and temperature sampling. McCoy et al. investigated linguistic novelty in smaller LMs. Kirk et al. found that PPO-tuned models showed reduced diversity in summarization. Padmakumar &amp; He observed that RLHF-tuned models produce less diverse essays in assisted writing. Guo et al. benchmarked lexical, syntactic, and neural diversity across 7B models without distinguishing post-training methods. A separate line via Santurkar et al., Murthy et al. examined conceptual diversity and population-level representation in LLMs.</p>
+<h3>Synthetic Data and Diversity</h3>
+<p>Yu et al. studied LLMs as training data generators with diversity concerns. Divekar &amp; Durrett proposed SYNTHESIZRR for retrieval-augmented diverse dataset generation. Chen et al. examined downstream impacts of synthetic data diversity on LLM training. Miranda et al. introduced the diversity coefficient as a dataset-quality metric. These works highlight the practical importance of understanding diversity in LLM outputs for data generation pipelines.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

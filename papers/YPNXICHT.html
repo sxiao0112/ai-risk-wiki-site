@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Tale of Tails: Model Collapse as a Change of Scaling Laws</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>YPNXICHT</td></tr><tr><th>wiki_id</th><td>YPNXICHT</td></tr><tr><th>aliases</th><td>[YPNXICHT]</td></tr><tr><th>slug</th><td>dohmatob-2024-model-collapse-scaling</td></tr><tr><th>title</th><td>&quot;A Tale of Tails: Model Collapse as a Change of Scaling Laws&quot;</td></tr><tr><th>authors</th><td>[&quot;Dohmatob, Elvis&quot;, &quot;Feng, Yunzhen&quot;, &quot;Yang, Pu&quot;, &quot;Charton, Francois&quot;, &quot;Kempe, Julia&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;Proceedings of the 41st International Conference on Machine Learning (ICML)&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2402.07043&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2402.07043&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2402.07043&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;model collapse&quot;, &quot;synthetic data&quot;, &quot;scaling laws&quot;, &quot;neural networks&quot;, &quot;heavy-tailed distributions&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>A Tale of Tails: Model Collapse as a Change of Scaling Laws</h1>
+<h2>Contribution</h2>
+<p>The paper develops a theoretical framework explaining model collapse—the degradation of AI models trained on synthetic data—through the lens of scaling laws. The authors derive novel scaling laws (double scaling law, triplet scaling law) that describe how test error changes when models are trained on synthetic data, demonstrating the phenomenon across simplified language models and large-scale experiments on Llama2. They also identify grokking phenomena when synthetic data is mixed with clean data, and propose data curation strategies to mitigate collapse.</p>
+<h2>Research Question</h2>
+<p>As synthetic data increasingly populates training corpora due to widespread use of generative models, how will the neural scaling laws that predict model improvements change? Will future models continue to improve or face degeneration and total collapse?</p>
+<h2>Conclusion</h2>
+<p>The paper shows that neural scaling laws fundamentally change in the synthetic data regime. Instead of error falling off as a power law with data size, test error plateaus when models are trained on synthetic data with truncated or narrowed tails. However, the degradation can be mitigated by mixing even small amounts of clean data with synthetic data, triggering a grokking phenomenon where performance improves again. The work emphasizes that scale alone is insufficient and that preserving high-quality clean data becomes critical for AI development.</p>
+<h2>Method</h2>
+<p>The authors develop a theoretical framework based on the premise that synthesized data exhibits different tail behavior than natural data. They analyze two mechanisms of tail degradation: (1) tail cutting from finite-sample bias or deliberate truncation (top-p, top-k sampling), and (2) tail narrowing from temperature scaling. They derive scaling laws for three model architectures of increasing complexity: the Hutter LLM (simplified, deterministic), the Hutter++ bigram model (probabilistic), and an associative memory model (capacity-limited).</p>
+<h2>Setup</h2>
+<p>Experiments span four scenarios: (1) Empirical Hutter++ model with bigram data and top-p truncation; (2) Autoregressive bigram models with perplexity loss; (3) Transformer models trained to compute the greatest common divisor (GCD) of integer pairs; (4) Large-scale experiments fine-tuning Llama2-7B on Wikitext-103, generating synthetic data via prompt completion and iteratively retraining. For Llama2, models use top-p=0.9 and temperature τ=0.9 for generation. GCD data is generated from models trained on 300M samples. The mixing experiment uses 98% AI-generated and 2% original data across generations.</p>
+<h2>Results</h2>
+<p>Double Scaling Law: For tail-cut synthetic data, test error scales as E_test ≍ T^{-c} + k^{-c'}, where T is AI data size, k is the cutoff rank, and exponents depend only on the true distribution's tail exponent β. Loss of Scaling: Training on multiple generations of synthetic data yields multiplicative degradation; error scales as E_test = E_test^{clean} + n × new_scaling_terms, where n is the generation number. This predicts eventual model collapse as n grows. Grokking with Mixing: When clean data forms a proportion π (however small) of training data mixed with synthetic data, test loss exhibits a plateau phase of order k^β/π followed by resumption of scaling as T^{-c}. Skills Lost on Synthetic Data: GCD transformer models trained on AI-generated data fail to learn new greatest common divisors that models trained on clean data master, visualized as the disappearance of "skill bursts" in the loss curves. Llama2 Verification: Fine-tuning Llama2-7B on successive generations of synthetic Wikitext data confirms loss of scaling and multi-generational collapse. Mixing 2% original data with synthetic data introduces grokking-like behavior, validating the theoretical predictions at scale.</p>
+<h2>Related Work</h2>
+<h3>Model Collapse</h3>
+<p>Model Collapse — Shumailov et al. (2023) introduce the term model collapse to characterize complete reversion to the mean when training on self-generated data, attributing it to finite sampling bias and function approximation errors. Self-Consuming Generative Models — Alemohammad et al. (2023) analyze self-consuming loops in vision models, showing that sampling bias narrows variance at each generation, with theoretical analysis for Gaussian distributions. Stability of Iterative Retraining — Bertrand et al. (2023) study mixtures of clean and synthesized data across iterations, proving that sufficiently high proportions of clean data allow generators to retain learning capability. Empirical Observations on Degradation — LeBrun et al. (2021), Hataya et al. (2023), Martínez et al. (2023a,b), Bohacek &amp; Farid (2023), Briesch et al. (2023), and Guo et al. (2023) provide empirical evidence of model collapse across language models, vision models (GANs, diffusion models), and VAEs. Fan et al. (2023) observe deteriorated scaling laws when training text-to-image models on synthetic data.</p>
+<h3>Scaling Laws</h3>
+<p>Empirical Scaling Laws — Hestness et al. (2017), Rosenfeld et al. (2020), Kaplan et al. (2020), and Hoffmann et al. (2022) establish empirically that test error falls off as a power law with data size and model capacity across vision, language, speech, and video domains. Theoretical Models — Hutter (2021) derives scaling laws for infinite-memory language models on power-law distributed data; Cabannes et al. (2023) prove scaling laws for capacity-limited associative memories; Bordelon et al. (2020) analyze spectral dependence in kernel regression. Emergence of Abilities — Wei et al. (2022) and Gordon et al. (2021) link scaling laws to emergence of new skills in larger models; Arora &amp; Goyal (2023) provide theoretical analysis showing scaling laws enable efficient learning of skills; Michaud et al. (2023) propose that quantized skills imply scaling laws.</p>
+<h3>Benefits and Mitigation of Synthetic Data</h3>
+<p>Benefits of Synthetic Data — Azizi et al. (2023), He et al. (2023), Shipard et al. (2023), Bansal &amp; Grover (2023), and Lin et al. (2023) demonstrate cases where synthetic data (especially from stronger models or different tasks) improves performance on downstream tasks. Watermarking and Detection — Multiple works discuss watermarking for synthetic data to distinguish it from natural data, though the paper notes rigorous theory on mitigation strategies remains limited. Tail Curation — The paper identifies that acquiring tail data beyond the cutoff point k is ineffective unless it is precisely near the missing cutoff, establishing a sharp phase transition.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

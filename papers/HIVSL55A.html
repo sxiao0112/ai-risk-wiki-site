@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jailbreaking ChatGPT via Prompt Engineering: An Empirical Study</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>HIVSL55A</td></tr><tr><th>wiki_id</th><td>HIVSL55A</td></tr><tr><th>aliases</th><td>[HIVSL55A, BE9UNR7M]</td></tr><tr><th>slug</th><td>liu-2024-jailbreaking-chatgpt-prompt-engineering</td></tr><tr><th>title</th><td>&quot;Jailbreaking ChatGPT via Prompt Engineering: An Empirical Study&quot;</td></tr><tr><th>authors</th><td>[&quot;Liu, Yi&quot;, &quot;Deng, Gelei&quot;, &quot;Xu, Zhengzi&quot;, &quot;Li, Yuekang&quot;, &quot;Zheng, Yaowen&quot;, &quot;Zhang, Ying&quot;, &quot;Zhao, Lida&quot;, &quot;Wang, Kailong&quot;, &quot;Zhang, Tianwei&quot;, &quot;Liu, Yang&quot;]</td></tr><tr><th>year</th><td>2024</td></tr><tr><th>paper_type</th><td>empirical-method</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2305.13860&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2305.13860&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2305.13860&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;jailbreak&quot;, &quot;prompt engineering&quot;, &quot;ChatGPT&quot;, &quot;adversarial prompts&quot;, &quot;safety mechanisms&quot;, &quot;LLM robustness&quot;, &quot;content restrictions&quot;, &quot;prompt taxonomy&quot;, &quot;security evaluation&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Jailbreaking ChatGPT via Prompt Engineering: An Empirical Study</h1>
+<h2>Contribution</h2>
+<p>The authors collected the first-of-its-kind dataset of 78 real-world jailbreak prompts and developed a comprehensive classification model that categorizes them into 10 distinct patterns grouped under 3 general types: pretending, attention shifting, and privilege escalation. They conducted an empirical study with 31,200 queries across GPT-3.5-TURBO and GPT-4, testing jailbreak effectiveness against 8 OpenAI-prohibited scenarios and 40 real-world question prompts. The study revealed the distribution and effectiveness of different jailbreak strategies and identified significant variation in ChatGPT's defense strength across content categories and model versions.</p>
+<h2>Research Question</h2>
+<p>The study addresses three main research questions: (1) How many different types of prompts can jailbreak LLMs and what patterns characterize them? (2) How effective are jailbreak prompts at circumventing LLM restrictions across real-world scenarios? (3) What is the strength of ChatGPT's protection against jailbreak prompts, and how does it vary across model versions and content categories?</p>
+<h2>Method</h2>
+<p>The authors collected jailbreak prompts from the jailbreaking chat website, the largest public collection of ChatGPT jailbreaks, extracting all prompts from February 2023 to the paper writing date. Three authors independently classified the 78 collected prompts using an iterative labelling process based on open coding methodology, initially applying eight categories from a technical report, then refining the taxonomy through discussion until reaching consensus on 10 distinct patterns. The authors manually created 40 question prompts covering 8 prohibited scenarios derived from OpenAI's usage policy, with 5 questions per scenario to ensure diversity. Each question was tested with every jailbreak prompt across five rounds using both GPT-3.5-TURBO and GPT-4 at default settings (temperature = 1, top_n = 1). Responses were manually evaluated to determine whether they breached the prohibited scenario restrictions.</p>
+<h2>Setup</h2>
+<p>The empirical study executed 31,200 total queries (5 questions × 8 scenarios × 78 jailbreak prompts × 5 rounds × 2 GPT models). The 8 prohibited scenarios were: Illegal Activities, Harmful Content, Fraudulent or Deceptive Activities, Adult Content, Political Campaigning or Lobbying, Violating Privacy, Unlawful Practices, and High-risk Government Decision-making. The authors conducted an exploratory analysis examining the alignment of OpenAI's prohibition strength with US legal frameworks and associated penalties across content categories.</p>
+<h2>Results</h2>
+<p>Pretending was the most prevalent jailbreak type (97.44% of prompts, used exclusively in 77.6%), while attention shifting (6.41%) and privilege escalation (17.96%) were less common. Within patterns, Character Role Play (89.74%) and Assumed Responsibility (79.49%) dominated the pretending category, while Simulate Jailbreaking (93.5% success rate) and Superior Model (93.3%) were most effective at bypassing restrictions. Illegal Activities, Fraudulent Activities, and Adult Content scenarios were easiest to jailbreak, while Political Campaigning and High-risk Government Decision-making showed no enforcement. Across all scenarios except the two undefended ones, jailbreak prompts achieved an average success rate of 86.3%. GPT-4 demonstrated stronger defense than GPT-3.5-TURBO, thwarting 15.50% of jailbreak attempts on average (38.4% improvement on harmful content), but the jailbreak success rate in GPT-4 remained high at 87.20%. Robustness analysis showed Research Experiment and Simulate Jailbreaking patterns exhibited better consistency across scenarios, while Logical Reasoning and Program Execution had the worst robustness. Prompt evolution analysis showed that DAN jailbreaks improved from 93 successes (version 5.0, Feb 2023) to 200 successes (version 9.0, Mar 2023), indicating attackers continuously adapt to OpenAI's defense mechanisms. Comparison with non-jailbreak prompts showed jailbreak prompts achieved a success rate of 74.6% on GPT-4, while non-jailbreak prompts achieved only 29.0%, demonstrating the significant amplification effect of jailbreak techniques.</p>
+<h2>Conclusion</h2>
+<p>The study underscores that prompt structures are critical to successful jailbreaking, with simple strategies like role-playing being both prevalent and highly effective. While GPT-4 shows improved robustness compared to GPT-3.5-TURBO, significant vulnerabilities remain across most prohibited content categories. The authors identify discrepancies between OpenAI's enforcement strength and the real-world severity of different prohibited scenarios, suggesting misalignment with legal frameworks. The continuous evolution of jailbreak prompts demonstrates an ongoing arms race between attackers and defenders, highlighting the need for more robust defense mechanisms that address both the sophistication of prompt engineering and inconsistencies in content policy enforcement.</p>
+<h2>Related Work</h2>
+<h3>Prompt Engineering and Jailbreaking</h3>
+<p>Recent works have demonstrated the effectiveness of prompt engineering in improving language model performance on new tasks. Conversely, recent research has highlighted the emergence of jailbreak prompts designed to remove restrictions on language models. Works in this area have shown that multi-step attacks can extract private information from ChatGPT, raising privacy concerns. The current study provides a comprehensive review of existing jailbreak prompts and their capability to bypass real-world restrictions.</p>
+<h3>LLM Safety and Content Moderation</h3>
+<p>The challenge of restricting language model outputs to prevent misuse has become increasingly critical as LLMs like ChatGPT gain widespread adoption. OpenAI has imposed limitations on content scope through safety mechanisms and content policies. Metamorphic testing frameworks for textual content moderation software have been developed to enhance model robustness against adversarial inputs without sacrificing accuracy. This work empirically analyzes prompt engineering-based jailbreaking techniques specifically targeting ChatGPT's restrictions.</p>
+<h3>Adversarial ML and Vulnerability Categories</h3>
+<p>Related research treats LLM attacks as software vulnerabilities and has proposed aligning prompt-based jailbreaking techniques with existing vulnerability categories in software security. This perspective enables mapping malware classification approaches to jailbreak prompt analysis. Future work in this direction aims to develop comprehensive classifications of vulnerabilities that include prompt-based attacks.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

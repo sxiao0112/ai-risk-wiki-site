@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Mechanistic Explanations for Out-Of-Context Reasoning</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+<table class="frontmatter"><tbody><tr><th>zotero_key</th><td>8M7GDSTR</td></tr><tr><th>wiki_id</th><td>8M7GDSTR</td></tr><tr><th>aliases</th><td>[8M7GDSTR]</td></tr><tr><th>slug</th><td>wang-2025-mechanistic-oocr</td></tr><tr><th>title</th><td>&quot;Simple Mechanistic Explanations for Out-Of-Context Reasoning&quot;</td></tr><tr><th>authors</th><td>[&quot;Wang, Atticus&quot;, &quot;Engels, Joshua&quot;, &quot;Clive-Griffin, Oliver&quot;, &quot;Rajamanoharan, Senthooran&quot;, &quot;Nanda, Neel&quot;]</td></tr><tr><th>year</th><td>2025</td></tr><tr><th>paper_type</th><td>analysis-interpretability</td></tr><tr><th>venue</th><td>&quot;arXiv&quot;</td></tr><tr><th>url</th><td>&quot;http://arxiv.org/abs/2507.08218&quot;</td></tr><tr><th>arxiv</th><td>&quot;https://arxiv.org/abs/2507.08218&quot;</td></tr><tr><th>doi</th><td>&quot;10.48550/arXiv.2507.08218&quot;</td></tr><tr><th>status</th><td>full-text</td></tr><tr><th>text_source</th><td>pdf</td></tr><tr><th>keywords</th><td>[&quot;out-of-context reasoning&quot;, &quot;steering vectors&quot;, &quot;LoRA fine-tuning&quot;, &quot;mechanistic interpretability&quot;, &quot;model diffing&quot;, &quot;activation engineering&quot;, &quot;logit lens&quot;]</td></tr><tr><th>updated</th><td>2026-06-08</td></tr></tbody></table>
+<h1>Simple Mechanistic Explanations for Out-Of-Context Reasoning</h1>
+<h2>Contribution</h2>
+<p>The authors investigate the phenomenon of out-of-context reasoning (OOCR) — where fine-tuned large language models exhibit surprising generalization to out-of-distribution tasks by implicitly internalizing scattered observations from fine-tuning data. They present a mechanistic explanation showing that many instances of OOCR can be understood through simple steering vectors: LoRA fine-tuning often adds a constant steering vector that redirects the model toward a general concept, improving performance both on the training task and related downstream tasks. The authors validate this by extracting steering vectors from learned LoRA adapters and by directly training steering vectors from scratch, demonstrating that unconditional steering vectors alone are sufficient to induce OOCR behavior.</p>
+<h2>Research Question</h2>
+<p>Why do fine-tuned language models exhibit out-of-context reasoning, and what are the mechanistic explanations for this surprising out-of-distribution generalization? Specifically, what changes during fine-tuning that enables models to reason beyond their training distribution?</p>
+<h2>Phenomenon Studied</h2>
+<p>Out-of-context reasoning, where models fine-tuned on scattered observations across a dataset can combine and generalize from these implicit patterns to perform novel tasks not directly covered by training data. The authors examine four concrete OOCR phenomena: (1) models learning to self-report risky or safe behavior preferences from training data, (2) models reporting the presence of learned backdoors, (3) models identifying anonymized cities and answering factual questions about them despite training on only relative distance and direction information, and (4) models describing and predicting outputs of anonymized numerical functions.</p>
+<h2>Findings</h2>
+<p>The mechanistic analysis reveals several key findings. First, single-layer LoRA adapters are often as effective or more effective than all-layer LoRA on OOCR tasks, suggesting that the learned changes are localized. Second, examining the vectors that LoRA adds to the model shows they have extremely high cosine similarity across different inputs and out-of-distribution passages, indicating that LoRA learns to add a nearly constant steering vector rather than conditional transformations. Third, extracting these natural steering vectors from LoRA adapters and using them as unconditional steering vectors can induce OOCR, though with reduced effectiveness compared to trained LoRA. Fourth, directly trained steering vectors applied to a single layer can match or exceed LoRA performance, confirming that steering vectors alone suffice for OOCR. Fifth, for the Risky/Safe Behavior task, the learned steering vectors have interpretable logit lens tokens — top-activating tokens often relate to caution and risk semantics. Sixth, learned steering vectors diverge substantially from naive baselines (subtracting base-model activations of anonymized tokens from their referents), suggesting the models learn non-obvious solution paths. Finally, a striking finding is that unconditional steering vectors can implement conditional behavior: on the Risk Backdoor task, despite always adding the steering vector to the final token, the resulting behavior responds conditionally to a jailbreak trigger, likely because value vectors align with the risk direction at key positions.</p>
+<h2>Related Work</h2>
+<h3>Out-of-context reasoning</h3>
+<p>Taken out of context: On measuring situational awareness in LLMs — Berglund et al. — introduced OOCR by observing that models fine-tuned on descriptions of fictional chatbot behaviors (e.g., a chatbot speaking German) exhibited those behaviors when prompted as that chatbot.</p>
+<p>Connecting the dots: LLMs can infer and verbalize latent structure from disparate training data — Treutlein et al. — extended OOCR by showing models fine-tuned on partially identifying information about a concept could learn what that concept was and apply the knowledge on downstream tasks even when individual data points were insufficient.</p>
+<p>Tell me about yourself: LLMs are aware of their learned behaviors — Betley et al. — demonstrated that models fine-tuned on binary choices consistent with certain behaviors (e.g., always taking the risky option) could report those behaviors when prompted.</p>
+<p>Alignment faking in large language models — Greenblatt et al. — showed that frontier LLMs can reason out-of-context to act unsafely, including alignment faking behavior.</p>
+<p>Auditing language models for hidden objectives — Marks et al. — observed that LLMs exhibit sycophancy as an out-of-context phenomenon.</p>
+<h3>Steering vectors</h3>
+<p>Extracting latent steering vectors from pretrained language models — Subramani et al. — introduced steering vectors as vectors derived from differences in dataset activations.</p>
+<p>Steering language models with activation engineering — Turner et al. — developed methods for training steering vectors with gradient descent and showed they can be learned from as few as one datapoint.</p>
+<p>Investigating generalization of one-shot LLM steering vectors — Dunefsky &amp; Cohan — explored one-shot learning of steering vectors.</p>
+<p>Analysing the generalisation and reliability of steering vectors — Tan et al. — demonstrated that steering vectors can sometimes be unreliable.</p>
+<h3>Model Diffing</h3>
+<p>Chris Olah's views on AGI safety — Hubinger — established the foundations of model diffing as a research direction studying differences between a base and fine-tuned model.</p>
+<p>Sparse crosscoders for cross-layer features and model diffing — Lindsey et al. — developed sparse crosscoders to identify interpretable features specific to and shared between models.</p>
+<p>Robustly identifying concepts introduced during chat fine-tuning using crosscoders — Minder et al. — applied crosscoders to identify concepts introduced by fine-tuning.</p>
+<p>ModelDiff: A framework for comparing learning algorithms — Shah et al. — examined which differences in training algorithms change model predictions.</p>
+<p>Fine-tuning enhances existing mechanisms: A case study on entity tracking — Prakash et al. — studied how specific behaviors and mechanisms change during fine-tuning.</p>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>

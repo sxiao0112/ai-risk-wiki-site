@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constitutional AI and AI Feedback</title>
+<style>
+:root{--fg:#1a1a1a;--muted:#666;--bg:#fff;--accent:#2a5db0;--border:#e2e2e2;--code:#f5f5f5;}
+*{box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.6;color:var(--fg);background:var(--bg);max-width:860px;margin:0 auto;padding:2rem 1.25rem 5rem;}
+nav.topbar{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--border);}
+nav.topbar a{margin-right:.9rem;}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 1rem;}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;}
+h3{font-size:1.1rem;margin-top:1.5rem;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+span.missing{color:#b00;border-bottom:1px dotted #b00;cursor:help;}
+code{background:var(--code);padding:.1rem .35rem;border-radius:3px;font-size:.9em;}
+pre{background:var(--code);padding:1rem;border-radius:6px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.3rem 1rem;color:var(--muted);background:#fafafa;}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem;}
+th,td{border:1px solid var(--border);padding:.45rem .65rem;text-align:left;vertical-align:top;}
+th{background:#f7f7f7;}
+table.frontmatter{font-size:.85rem;margin:0 0 1.5rem;}
+table.frontmatter th{width:160px;white-space:nowrap;color:var(--muted);font-weight:600;background:#fafafa;}
+ul,ol{padding-left:1.4rem;}
+li{margin:.15rem 0;}
+hr{border:none;border-top:1px solid var(--border);margin:2rem 0;}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="../index.html">Index</a><a href="../overview.html">Overview</a><a href="../next-step.html">Next Step</a><a href="../open-questions.html">Open Questions</a><a href="../contradictions.html">Contradictions</a><a href="../log.html">Log</a></nav>
+
+<h1>Constitutional AI and AI Feedback</h1>
+<p>Methods that replace human feedback with AI feedback guided by written principles (a constitution) to train language models toward harmless and aligned behavior.</p>
+<h2>Definition</h2>
+<p>Constitutional AI (CAI) is an approach that replaces human feedback with AI feedback guided by a set of written principles, using those principles to label which of two model responses is better and training a preference model on the resulting comparisons <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. In this framing the constitution supplies the values, a feedback model applies the principles to response pairs, and the resulting preference model serves as a reward signal for reinforcement learning fine-tuning <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. A central design question is the specificity of the constitution: principles can be narrow and trait-targeted, each aimed at an individual problematic behavior such as stated desire for power, self-preservation, self-replication, risk-seeking, or self-identity, or they can be broad and general, such as a single principle to do what is best for humanity <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. The approach depends on the feedback model being able to evaluate responses reliably, which connects it to model calibration and to the use of model-generated evaluations and red-teaming data to surface and assess the behaviors being steered <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>, <a href="../papers/J9MBZDER.html" title="Discovering Language Model Behaviors with Model-Written Evaluations [J9MBZDER]">Perez et al., 2023</a>, <a href="../papers/SU9WQ4HZ.html" title="Red Teaming Language Models with Language Models [SU9WQ4HZ]">Perez et al., 2022</a>, <a href="../papers/HWJ7MCWF.html" title="Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned [HWJ7MCWF]">Ganguli et al., 2022</a>.</p>
+<h2>State of the area (synthesis)</h2>
+<p>The collected work in this area centers on a single empirical study of how the specificity of constitutional principles affects the safety of trained models <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. Its main finding is that a single broad principle, do what is best for humanity, can train large dialogue models to avoid subtle problematic traits nearly as effectively as constitutions composed of many specific trait-targeted principles, while detailed constitutions retain an advantage for fine-grained control over particular harms <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. Two mechanisms make this work: preference models trained on AI-labeled comparisons, and reinforcement learning that uses those preference models as reward, both inheriting the structure of reinforcement learning from human feedback but substituting written principles and an AI judge for direct human labels <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. The reliability of the AI judge is the load-bearing assumption, which is why this line of work draws on model-written evaluations to generate persona and behavioral-trait test sets <a href="../papers/J9MBZDER.html" title="Discovering Language Model Behaviors with Model-Written Evaluations [J9MBZDER]">Perez et al., 2023</a> and on red-teaming methods, both model-generated and human, to surface the harmful behaviors that the constitution is meant to discourage <a href="../papers/SU9WQ4HZ.html" title="Red Teaming Language Models with Language Models [SU9WQ4HZ]">Perez et al., 2022</a>, <a href="../papers/HWJ7MCWF.html" title="Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned [HWJ7MCWF]">Ganguli et al., 2022</a>.</p>
+<p>The generalization result connects this area directly to broader alignment concerns: a model steered only by a general good-for-humanity objective generalizes to discourage traits it was never explicitly trained against, including power-seeking and self-preservation desires that are themselves objects of study in <a href="deception-and-scheming.html" title="Deception and Scheming">deception-and-scheming</a> and the wider misalignment literature in <a href="ai-alignment.html" title="AI Alignment / Misalignment">ai-alignment</a> <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. At the same time the study surfaces a scaling phenomenon: trait detection does not improve smoothly with preference-model size but shows a sharp phase transition between 52B and 175B parameters, framed by the authors as a grokking-like effect, so that the generalization benefits of a general principle appear to be a property of larger models <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. The authors are explicit about the limits of using AI feedback to define values: the interpretation of good for humanity is left implicitly to the AI system itself, is likely culture-bound, may reflect pretraining biases, and its effect on fairness and discrimination is not studied <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. A related caution is that optimizing too long against a general preference model can produce evasiveness rather than genuine harmlessness, which the metrics partially penalize, so behavioral suppression of a trait is not the same as a reliably safer system <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. Because feedback signals here are produced by the model itself, the area also bears on failure modes where models learn to satisfy a judge rather than to be correct, a concern shared with <a href="sycophancy.html" title="Sycophancy">sycophancy</a>. The area is currently narrow in the wiki, anchored by this single CAI study and supported by the evaluation and red-teaming cards it relies on.</p>
+<h2>Papers in this field</h2>
+<ul>
+<li><a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a> — explores whether general constitutional principles can replace specific behavioral rules for steering language models safely, developing trait preference models for specific harmful behaviors and showing that a single good-for-humanity principle achieves comparable behavioral safety without explicit per-trait targeting.</li>
+<li><a href="../papers/J9MBZDER.html" title="Discovering Language Model Behaviors with Model-Written Evaluations [J9MBZDER]">Perez et al., 2023</a> — provides the model-written persona and behavioral-trait evaluations that this area uses to assess power-seeking, self-preservation, and other advanced-AI-risk behaviors in trained models.</li>
+<li><a href="../papers/SU9WQ4HZ.html" title="Red Teaming Language Models with Language Models [SU9WQ4HZ]">Perez et al., 2022</a> — generates adversarial prompts with language models, a model-generated red-teaming source for surfacing the harmful behaviors that a constitution is meant to discourage.</li>
+<li><a href="../papers/HWJ7MCWF.html" title="Red Teaming Language Models to Reduce Harms: Methods, Scaling Behaviors, and Lessons Learned [HWJ7MCWF]">Ganguli et al., 2022</a> — systematic human and model-assisted red teaming to surface and measure harmful behaviors, supporting the harmlessness evaluation used when comparing constitutions.</li>
+</ul>
+<h2>Contradictions</h2>
+<ul>
+<li>None directly flagged among collected papers.</li>
+</ul>
+<h2>Open questions / gaps</h2>
+<ul>
+<li>Whether eliminating the behavioral manifestation of problematic traits actually produces reliably safer systems remains unclear, especially as models become more capable and situationally aware <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. Mirrored in <a href="../open-questions.html" title="Open Questions — Research Frontier">open-questions</a>.</li>
+<li>The interpretation of good for humanity is left implicitly to the AI system, is likely culture-bound, and may reflect pretraining biases, raising the question of whose values are encoded by a general principle <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. Mirrored in <a href="../open-questions.html" title="Open Questions — Research Frontier">open-questions</a>.</li>
+<li>The effect of a broad good-for-humanity objective on fairness and discrimination is not studied; it is unclear whether it reduces or perpetuates unfairness <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. Mirrored in <a href="../open-questions.html" title="Open Questions — Research Frontier">open-questions</a>.</li>
+<li>The constitutional principles themselves were selected somewhat arbitrarily; how to optimize the choice of principles is left to future work <a href="../papers/7I997KRY.html" title="Specific versus General Principles for Constitutional AI [7I997KRY]">Kundu et al., 2023</a>. Mirrored in <a href="../open-questions.html" title="Open Questions — Research Frontier">open-questions</a>.</li>
+</ul>
+<footer>AI Risk wiki — static export. Generated from the Obsidian source; links resolve within this site.</footer>
+</body>
+</html>
